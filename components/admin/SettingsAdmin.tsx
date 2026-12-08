@@ -9,6 +9,8 @@ export function SettingsAdmin({ settings, reload }: { settings: Partial<Settings
   const { sb, toast } = useAdmin();
   const [b, setB] = useState(settings.booking);
   const [c, setC] = useState(settings.contact);
+  const [h, setH] = useState(settings.hours || { days: [0, 1, 2, 3, 4, 5, 6], open: '', close: '' });
+  useEffect(() => { if (settings.hours) setH(settings.hours); }, [settings.hours]);
   const [seat, setSeat] = useState((settings.booking?.seatings || []).join(', '));
   useEffect(() => { setB(settings.booking); setC(settings.contact); setSeat((settings.booking?.seatings || []).join(', ')); }, [settings]);
   if (!b || !c) return <p className="muted">{L("Loading...")}</p>;
@@ -34,6 +36,20 @@ export function SettingsAdmin({ settings, reload }: { settings: Partial<Settings
         </div>
         <p className="muted">{L("Bigger groups send a request without a table, and you join tables for them in Bookings.")}</p>
         <button className="b p" onClick={() => (seatings.length ? save('booking', { ...b, seatings }) : toast(L("Add at least one time like 20:00")))}>{L("Save booking settings")}</button>
+      </div>
+      <div className="card">
+        <h2>{L('Opening hours')}</h2>
+        <p className="muted" style={{ marginTop: 0 }}>{L('Shown in the footer, next to the map and to Google. Leave the times empty to hide them.')}</p>
+        <div className="row" style={{ marginBottom: 10 }}>
+          {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d, i) => (
+            <button key={d} className="b sm" aria-pressed={h.days.includes(i)} onClick={() => setH({ ...h, days: h.days.includes(i) ? h.days.filter((x) => x !== i) : [...h.days, i].sort() })}>{L(d)}</button>
+          ))}
+        </div>
+        <div className="grid2">
+          <label className="f">{L('Opens at')}<input className="in" type="time" value={h.open} onChange={(e) => setH({ ...h, open: e.target.value })} /></label>
+          <label className="f">{L('Closes at')}<input className="in" type="time" value={h.close} onChange={(e) => setH({ ...h, close: e.target.value })} /></label>
+        </div>
+        <button className="b p" style={{ marginTop: 10 }} onClick={() => save('hours', h.open && h.close ? h : null)}>{L('Save opening hours')}</button>
       </div>
       <div className="card">
         <h2>{L("Contact and socials")}</h2>

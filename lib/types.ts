@@ -2,7 +2,7 @@ export const LANGS = ['en', 'el', 'ro', 'tr'] as const;
 export type Lang = (typeof LANGS)[number];
 export type L10n = Partial<Record<Lang, string>>;
 
-export type Category = { id: string; slug: string; name: L10n; note: L10n | null; sort: number; visible: boolean };
+export type Category = { id: string; slug: string; name: L10n; note: L10n | null; sort: number; visible: boolean; photo?: string | null };
 export type MenuItem = { id: string; category_id: string; name: L10n; description: L10n | null; allergens: string[]; price: number | null; ask_price: boolean; sort: number; visible: boolean };
 export type Area = { id: string; name: L10n; sort: number; width: number; height: number };
 export type DiningTable = { id: string; area_id: string; label: string; seats: number; shape: 'rect' | 'round'; x: number; y: number; w: number; h: number; rotation: number; active: boolean; sort: number };
@@ -17,6 +17,8 @@ export type Settings = {
   season?: { closed: boolean; reopen: string | null };
   /** Single days (YYYY-MM-DD) with no online booking, for example a private event. */
   closed_days?: string[];
+  /** Opening hours: open days (0 = Sunday) and one time range. Not shown until Fatih fills it in. */
+  hours?: { days: number[]; open: string; close: string } | null;
   contact: { phone: string; lat: number; lng: number; facebook: string; instagram: string; tiktok: string };
   menu_pages: Record<string, string[]>;
 };

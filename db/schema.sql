@@ -198,3 +198,6 @@ create table if not exists secrets (
   value text not null,
   updated_at timestamptz not null default now()
 );
+
+-- Round 5: a photo for each menu section card (optional).
+alter table menu_categories add column if not exists photo text;

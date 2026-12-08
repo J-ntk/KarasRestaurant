@@ -17,6 +17,12 @@ const DECLINE: Record<string, (b: Booking) => string> = {
   ro: (b) => `Bună ziua ${b.name}, ne pare rău, suntem complet rezervați pe ${b.date.split('-').reverse().join('.')} la ${b.seating}. V-ar conveni altă oră sau zi?`,
   tr: (b) => `Merhaba ${b.name}, üzgünüz, ${b.date.split('-').reverse().join('.')} saat ${b.seating} için doluyuz. Başka bir saat veya gün uygun olur mu?`,
 };
+const REMIND: Record<string, (b: Booking, tables: string) => string> = {
+  en: (b, t) => `Hello ${b.name}, a reminder of your table at Karas today at ${b.seating}, ${b.guests} guests${t ? `, table ${t}` : ''}. If your plans change, just reply here. See you by the sea!`,
+  el: (b, t) => `Γεια σας ${b.name}, υπενθύμιση για το τραπέζι σας στον Καρά σήμερα στις ${b.seating}, ${b.guests} άτομα${t ? `, τραπέζι ${t}` : ''}. Αν αλλάξει κάτι, απαντήστε εδώ. Σας περιμένουμε!`,
+  ro: (b, t) => `Bună ziua ${b.name}, vă reamintim de masa la Karas astăzi la ${b.seating}, ${b.guests} persoane${t ? `, masa ${t}` : ''}. Dacă se schimbă ceva, răspundeți aici. Vă așteptăm!`,
+  tr: (b, t) => `Merhaba ${b.name}, bugün saat ${b.seating} için Karas'taki masanızı hatırlatırız, ${b.guests} kişi${t ? `, masa ${t}` : ''}. Planınız değişirse buradan yazın. Görüşmek üzere!`,
+};
 const wa = (phone: string | null, text: string) => (phone ? `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(text)}` : '');
 
 const STATUS: Record<string, string> = { pending: "Waiting", accepted: "Confirmed", declined: "Declined", cancelled: "Cancelled" };
@@ -138,6 +144,9 @@ export function Bookings({ areas, tables, settings, onPending, reload }: { areas
             {b.status === 'pending' && <button className="b ok" onClick={() => setStatus(b, 'accepted')}><Ico d="m5 12.5 4.5 4.5L19 7.5" />{L("Accept")}</button>}
             {b.status === 'pending' && <button className="b bad" onClick={() => setStatus(b, 'declined')}>{L("Decline")}</button>}
             {b.status === 'accepted' && <button className="b bad" onClick={() => setStatus(b, 'cancelled')}>{L("Cancel")}</button>}
+            {b.status === 'accepted' && b.phone && b.date === today && (
+              <a className="b wa" href={wa(b.phone, (REMIND[b.lang] || REMIND.en)(b, labels(b.table_ids)))} target="_blank" rel="noopener noreferrer">{L('Send reminder')}</a>
+            )}
             {(b.status === 'declined' || b.status === 'cancelled') && <button className="b" onClick={() => setStatus(b, 'pending')}>{L("Undo")}</button>}
             <button className="b" onClick={() => setEdit({ ...b })}>{L("Change")}</button>
             {b.phone && <a className="b wa" href={wa(b.phone, '')} target="_blank" rel="noopener noreferrer">{L("WhatsApp")}</a>}

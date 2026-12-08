@@ -254,6 +254,7 @@ export function Booking({ lang, areas, tables, settings, live }: { lang: Lang; a
                   <div className="fld"><label htmlFor="bk-note">{t.note}</label><textarea id="bk-note" className="inp" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t.notePh} maxLength={500} /></div>
                   <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)} name="website" />
                   <button className="btn btn-wa wz-send" disabled={busy}><Icon.wa /> {busy ? t.sending : t.send}</button>
+                  <p className="book-notice">{DICT[lang].x.notice.split('{privacy}')[0]}<a href={`/${lang}/privacy`}>{DICT[lang].x.privacy}</a>{DICT[lang].x.notice.split('{privacy}')[1]}</p>
                 </>
               )}
               {error && <p className="err" role="alert">{error}</p>}

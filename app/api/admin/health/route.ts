@@ -11,7 +11,10 @@ const NEEDED = ['settings', 'areas', 'dining_tables', 'bookings', 'booking_table
 async function missingTables() {
   const rows = await db()`select table_name from information_schema.tables where table_schema = current_schema()`;
   const have = new Set(rows.map((r) => r.table_name as string));
-  return NEEDED.filter((t) => !have.has(t));
+  const missing = NEEDED.filter((t) => !have.has(t));
+  const cols = await db()`select 1 from information_schema.columns where table_schema = current_schema() and table_name = 'menu_categories' and column_name = 'photo'`;
+  if (!cols.length) missing.push('menu_categories.photo');
+  return missing;
 }
 
 /** Is the database complete? Admin only. */

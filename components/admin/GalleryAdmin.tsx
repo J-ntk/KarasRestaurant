@@ -9,7 +9,7 @@ import { useAdmin } from './ui';
 const MAX_VIDEO = 50 * 1024 * 1024;
 
 /** Phone photos are often 5-10 MB: shrink to 2000 px JPEG before upload. */
-async function shrink(file: File): Promise<Blob> {
+export async function shrink(file: File): Promise<Blob> {
   if (!file.type.startsWith('image/') || file.type === 'image/gif') return file;
   try {
     const bmp = await createImageBitmap(file);

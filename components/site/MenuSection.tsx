@@ -80,8 +80,11 @@ export function MenuSection({ lang, categories, items, pages }: { lang: Lang; ca
         {showCards ? (
           <div className="cards" lang={ml}>
             {shownCats.map((c, i) => (
-              <button key={c.id} type="button" className="mcard" style={{ ['--c' as string]: catColour(c.slug, i), ['--i' as string]: i }} onClick={() => open(c.id)}>
-                {catArt(c.slug)}
+              <button key={c.id} type="button" className={`mcard ${c.photo ? 'has-photo' : ''}`} style={{ ['--c' as string]: catColour(c.slug, i), ['--i' as string]: i }} onClick={() => open(c.id)}>
+                {c.photo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="mcard-photo" src={c.photo} alt="" loading="lazy" decoding="async" />
+                ) : catArt(c.slug)}
                 <span className="mcard-t">{tr(c.name, ml)}</span>
                 <small>{fill(t.menu.dishes, { n: counts[c.id] })}</small>
               </button>

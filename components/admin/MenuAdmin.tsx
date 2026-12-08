@@ -1,4 +1,6 @@
 'use client';
+import { uploadFile } from '@/lib/adminDb';
+import { shrink } from './GalleryAdmin';
 import { useT } from './i18n';
 import { useCallback, useEffect, useState } from 'react';
 import { tr, type Category, type MenuItem } from '@/lib/types';
@@ -14,6 +16,7 @@ export function MenuAdmin() {
   const [catId, setCatId] = useState('');
   const [edit, setEdit] = useState<Partial<MenuItem> | null>(null);
   const [catEdit, setCatEdit] = useState<Partial<Category> | null>(null);
+  const [photoBusy, setPhotoBusy] = useState(false);
 
   const load = useCallback(async () => {
     const [c, i] = await Promise.all([sb.from('menu_categories').select('*').order('sort'), sb.from('menu_items').select('*').order('sort')]);
@@ -53,7 +56,7 @@ export function MenuAdmin() {
   }
   async function saveCat() {
     if (!catEdit?.name?.en?.trim()) return toast(L("Add at least the English name."));
-    const row = { name: catEdit.name, note: catEdit.note || null, visible: catEdit.visible ?? true, sort: catEdit.sort ?? cats.length, slug: catEdit.slug || catEdit.name.en.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36) };
+    const row = { name: catEdit.name, note: catEdit.note || null, photo: catEdit.photo || null, visible: catEdit.visible ?? true, sort: catEdit.sort ?? cats.length, slug: catEdit.slug || catEdit.name.en.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString(36) };
     const res = catEdit.id ? await sb.from('menu_categories').update(row).eq('id', catEdit.id) : await sb.from('menu_categories').insert(row).select().single();
     if (res.error) return toast(res.error.message);
     setCatEdit(null);
@@ -120,6 +123,29 @@ export function MenuAdmin() {
           <h2 style={{ marginTop: 0 }}>{catEdit.id ? L("Edit section") : L("New section")}</h2>
           <L10nFields label="Section name" value={catEdit.name || null} onChange={(name) => setCatEdit({ ...catEdit, name })} />
           <L10nFields label="Small note under the title (optional)" area value={catEdit.note || null} onChange={(note) => setCatEdit({ ...catEdit, note })} />
+          <div className="f" style={{ marginBottom: 10 }}>
+            <span>{L('Photo on the section card (optional)')}</span>
+            {catEdit.photo && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={catEdit.photo} alt="" style={{ width: 180, height: 120, objectFit: 'cover', borderRadius: 12 }} />
+            )}
+            <div className="row">
+              <label className="b">
+                {photoBusy ? L('Uploading...') : catEdit.photo ? L('Change photo') : L('Add a photo')}
+                <input type="file" accept="image/*" hidden onChange={async (e) => {
+                  const f = e.target.files?.[0];
+                  if (!f) return;
+                  setPhotoBusy(true);
+                  try {
+                    const url = await uploadFile(`photos/menu-${crypto.randomUUID()}.jpg`, await shrink(f), 'image/jpeg');
+                    setCatEdit((c) => (c ? { ...c, photo: url } : c));
+                  } catch { toast(L('Upload failed')); }
+                  setPhotoBusy(false);
+                }} />
+              </label>
+              {catEdit.photo && <button className="b bad" onClick={() => setCatEdit({ ...catEdit, photo: null })}>{L('Remove photo')}</button>}
+            </div>
+          </div>
           <label className="f" style={{ maxWidth: 160 }}>{L("Order")}<input className="in" type="number" value={catEdit.sort ?? cats.length} onChange={(e) => setCatEdit({ ...catEdit, sort: Number(e.target.value) })} /></label>
           <label className="check"><input type="checkbox" checked={catEdit.visible ?? true} onChange={(e) => setCatEdit({ ...catEdit, visible: e.target.checked })} /> {L("Show on the site")}</label>
           <div className="row" style={{ marginTop: 12 }}>

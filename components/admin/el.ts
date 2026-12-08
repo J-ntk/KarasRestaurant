@@ -144,6 +144,7 @@ export const EL: Record<string, string> = {
   'Agency group': 'Γκρουπ πρακτορείου',
   'Block tables': 'Δέσμευση τραπεζιών',
 
+  'Send reminder': 'Αποστολή υπενθύμισης',
   // Statistics
   'This year ({y})': 'Φέτος ({y})',
   'Last 30 days': 'Τελευταίες 30 μέρες',
@@ -232,6 +233,15 @@ export const EL: Record<string, string> = {
   'Tap a dish to change its names, ingredients, price or allergens. Leave the price empty to show no price.': 'Πατήστε ένα πιάτο για να αλλάξετε ονόματα, υλικά, τιμή ή αλλεργιογόνα. Αφήστε την τιμή κενή για να μη φαίνεται τιμή.',
   'Delete this dish? To take it off for a while, use Hide instead.': 'Διαγραφή πιάτου; Για να το βγάλετε για λίγο, πατήστε καλύτερα Απόκρυψη.',
 
+  'Photo on the section card (optional)': 'Φωτογραφία στην κάρτα της κατηγορίας (προαιρετικό)',
+  'Uploading...': 'Ανέβασμα...',
+  'Change photo': 'Αλλαγή φωτογραφίας',
+  'Add a photo': 'Προσθήκη φωτογραφίας',
+  'Remove photo': 'Αφαίρεση φωτογραφίας',
+  'Section name': 'Όνομα κατηγορίας',
+  'Small note under the title (optional)': 'Μικρή σημείωση κάτω από τον τίτλο (προαιρετικό)',
+  'Area name': 'Όνομα χώρου',
+  'Ingredients / description': 'Υλικά / περιγραφή',
   // Reviews
   'Google reviews (automatic)': 'Κριτικές Google (αυτόματα)',
   'How to get a key': 'Πώς παίρνω κλειδί',
@@ -301,6 +311,11 @@ export const EL: Record<string, string> = {
   'Remove poster': 'Αφαίρεση αφίσας',
 
   // Settings
+  'Opening hours': 'Ωράριο λειτουργίας',
+  'Shown in the footer, next to the map and to Google. Leave the times empty to hide them.': 'Φαίνεται στο κάτω μέρος, δίπλα στον χάρτη και στο Google. Αφήστε τις ώρες κενές για να μη φαίνεται.',
+  'Opens at': 'Ανοίγει στις',
+  'Closes at': 'Κλείνει στις',
+  'Save opening hours': 'Αποθήκευση ωραρίου',
   'Online booking': 'Online κρατήσεις',
   'Accept booking requests on the site': 'Δεχόμαστε αιτήματα κράτησης στη σελίδα',
   'Booking times (comma separated)': 'Ώρες κρατήσεων (με κόμμα)',

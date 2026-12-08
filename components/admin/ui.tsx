@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useState } from 'react';
 import type { AdminDb } from '@/lib/adminDb';
 import { LANGS, type L10n } from '@/lib/types';
 import { LANG_SHORT } from '@/lib/i18n';
+import { useT } from './i18n';
 
 type Ctx = { sb: AdminDb; toast: (msg: string) => void };
 export const AdminCtx = createContext<Ctx | null>(null);
@@ -17,10 +18,11 @@ export function useToast() {
 
 /** One text field per language. English first; empty languages fall back to English on the site. */
 export function L10nFields({ label, value, onChange, area }: { label: string; value: L10n | null; onChange: (v: L10n) => void; area?: boolean }) {
+  const L = useT();
   const v = value || {};
   return (
     <fieldset style={{ border: 0, padding: 0, margin: '0 0 10px' }}>
-      <legend style={{ fontWeight: 700, fontSize: 13, marginBottom: 4 }}>{label}</legend>
+      <legend style={{ fontWeight: 700, fontSize: 13, marginBottom: 4 }}>{L(label)}</legend>
       <div className="grid2">
         {LANGS.map((l) => (
           <label key={l} className="f">

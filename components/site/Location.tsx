@@ -2,8 +2,9 @@ import { Decor } from './Decor';
 import type { Lang, Settings } from '@/lib/types';
 import { DICT } from '@/lib/i18n';
 import { Icon } from '../icons';
+import { hoursText } from './Footer';
 
-export function Location({ lang, contact, whatsapp }: { lang: Lang; contact: Settings['contact']; whatsapp: string }) {
+export function Location({ lang, contact, whatsapp, hours }: { lang: Lang; contact: Settings['contact']; whatsapp: string; hours?: Settings['hours'] }) {
   const t = DICT[lang];
   const q = `${contact.lat},${contact.lng}`;
   return (
@@ -42,6 +43,7 @@ export function Location({ lang, contact, whatsapp }: { lang: Lang; contact: Set
             <a className="btn btn-wa" href={`https://wa.me/${whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer"><Icon.wa /> {t.location.whatsapp}</a>
           </div>
           <p style={{ margin: '6px 0 0' }}><a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></p>
+          {hoursText(hours, lang) && <p className="loc-hours"><b>{t.x.hours}:</b> {hoursText(hours, lang)}</p>}
           <h3 style={{ fontSize: 26, marginTop: 18 }}>{t.socials.title}</h3>
           <div className="soc">
             <a href={contact.instagram} target="_blank" rel="noopener noreferrer"><Icon.ig /> Instagram</a>
