@@ -53,7 +53,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <footer className="foot">
         <div className="wrap">
           <span>© {new Date().getFullYear()} Karas Restaurant, Limenas Thassos. {t.footer.rights}</span>
-          <a href="https://johnsnetsteam.framer.website/" target="_blank" rel="noopener noreferrer">{t.footer.made}</a>
+          <a href="https://ivan-portfolio-lake.vercel.app" target="_blank" rel="noopener noreferrer">{t.footer.made}</a>
         </div>
       </footer>
       <LivePopup lang={lang} live={s.live} />

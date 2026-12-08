@@ -116,3 +116,39 @@ label.f { font-size: 14px; }
 @media (max-width: 420px) { .ad-top h1 { font-size: 22px; } .ad-top { gap: 8px; flex-wrap: nowrap; } }
 .steps { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 6px; font-size: 15px; background: #f7f3ec; border-radius: 12px; padding: 12px 12px 12px 34px; }
 button.lrow { width: 100%; font: inherit; color: inherit; }
+.lsw { display: inline-flex; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.lsw button { border: 0; background: none; min-height: 38px; min-width: 42px; font-weight: 800; font-size: 13px; cursor: pointer; color: var(--muted); }
+.lsw button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.tip { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: start; background: #e7f0f8; color: #154a80; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; font-size: 15px; line-height: 1.45; }
+.tip svg { margin-top: 1px; }
+.tip-x { border: 0; background: #fff; color: #154a80; font-weight: 800; border-radius: 10px; min-height: 36px; padding: 0 12px; cursor: pointer; font-size: 13px; }
+.season { display: grid; gap: 10px; }
+.season.closed { border-color: var(--bad); background: #fdf3f3; }
+.season .state { font-size: 20px; font-weight: 800; }
+.season .state.open { color: var(--ok); } .season .state.closed { color: var(--bad); }
+.bars { display: grid; gap: 8px; }
+.bars .br { display: grid; grid-template-columns: 92px 1fr 64px; gap: 10px; align-items: center; font-size: 14px; }
+.bars .br i { display: block; height: 22px; border-radius: 6px; background: #eef2f6; overflow: hidden; }
+.bars .br i b { display: block; height: 100%; background: var(--sea); border-radius: 6px; }
+.bars .br.top i b { background: var(--warn); }
+.bars .br span:last-child { text-align: right; font-weight: 700; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.kpi { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.kpi b { display: block; font-size: 30px; line-height: 1.1; }
+.kpi span { color: var(--muted); font-size: 14px; }
+.toolrow { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.toolrow .b { flex: 1 1 140px; }
+.dayclosed { background: #fdf3f3; border: 1.5px solid var(--bad); color: var(--bad); border-radius: 12px; padding: 10px 14px; font-weight: 700; margin-top: 10px; }
+/* Print: only the day list */
+.print-only { display: none; }
+@media print {
+  body { background: #fff; font-size: 12pt; }
+  .ad > *:not(.printable) { display: none !important; }
+  .printable { display: block !important; }
+  .printable table { width: 100%; border-collapse: collapse; }
+  .printable th, .printable td { border-bottom: 1px solid #999; padding: 6px 4px; text-align: left; vertical-align: top; }
+  .toast { display: none; }
+}
+.bars .br { grid-template-columns: 84px 1fr auto; }
+.bars .br span:last-child { white-space: nowrap; min-width: 70px; }
+.ad-top h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

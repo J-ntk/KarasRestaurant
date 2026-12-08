@@ -513,3 +513,13 @@ body { background-color: var(--lime); background-image: url("data:image/svg+xml,
 .g-author b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .g-author small { font-size: 11px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; flex: none; }
 .g-author:hover b { text-decoration: underline; }
+
+/* Round 4: closed for the season, closed days */
+.season-note { display: inline-block; margin: 0 0 18px; padding: 10px 16px; border-radius: 14px; background: #fff; border: 1.5px solid var(--sea); color: var(--ink); font-size: 16px; box-shadow: var(--shadow); }
+.season-note b { color: var(--sea); }
+.season-card { text-align: center; max-width: 640px; margin: 0 auto; padding: clamp(28px, 5vw, 52px); }
+.season-card h2 { font-size: clamp(34px, 5vw, 52px); margin: 0 0 10px; }
+.season-card .when { font-size: 20px; font-weight: 700; color: var(--sea); margin: 0 0 8px; }
+.season-card p { color: var(--muted); margin: 0 0 20px; }
+.dgrid button:disabled { opacity: .45; cursor: not-allowed; }
+.dgrid .dclosed { color: var(--bloom, #e0588f); font-weight: 700; }

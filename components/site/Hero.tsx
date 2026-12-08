@@ -1,6 +1,6 @@
 import { Icon, Stars } from '../icons';
 import type { Lang, SiteData } from '@/lib/types';
-import { DICT, daysText, fill } from '@/lib/i18n';
+import { DICT, LOCALE, daysText, fill } from '@/lib/i18n';
 import { tr } from '@/lib/types';
 import { Bloom } from './Bloom';
 import { thumb } from '@/lib/media';
@@ -18,8 +18,16 @@ export function Hero({ lang, data, photo }: { lang: Lang; data: SiteData; photo:
           <p className="kicker" data-reveal="0">{t.hero.kicker}</p>
           <h1 data-reveal="0.05">{t.hero.title}</h1>
           <p className="lead" data-reveal="0.1">{t.hero.lead}</p>
+          {data.settings.season?.closed && (
+            <p className="season-note" data-reveal="0.12">
+              <b>{t.season.title}.</b>{' '}
+              {data.settings.season.reopen
+                ? fill(t.season.reopen, { date: new Date(data.settings.season.reopen + 'T12:00:00').toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' }) })
+                : t.season.spring}
+            </p>
+          )}
           <div className="row" data-reveal="0.15">
-            <a className="btn btn-sea" href="#book">{t.hero.book}</a>
+            {!data.settings.season?.closed && <a className="btn btn-sea" href="#book">{t.hero.book}</a>}
             <a className="btn btn-ghost" href="#menu">{t.hero.menu}</a>
           </div>
           <div className="hero-badges" data-reveal="0.2">

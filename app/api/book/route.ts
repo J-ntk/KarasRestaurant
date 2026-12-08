@@ -19,6 +19,12 @@ export async function POST(req: Request) {
   const guests = Number.isInteger(b.guests) ? b.guests : 0;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return NextResponse.json({ error: 'generic' }, { status: 400 });
   try {
+    // Closed for the season, or this single day is closed: no online requests.
+    const rows = await db()`select key, value from settings where key in ('season', 'closed_days')`;
+    const st = Object.fromEntries(rows.map((r) => [r.key as string, r.value]));
+    if ((st.season as { closed?: boolean } | undefined)?.closed || (Array.isArray(st.closed_days) && st.closed_days.includes(date))) {
+      return NextResponse.json({ error: 'closed' }, { status: 400 });
+    }
     const [row] = await db()`
       select create_booking(${date}::date, ${str(b.seating, 8)}::text, ${guests}::int, ${str(b.name, 80)}::text,
         ${str(b.phone, 30)}::text, ${str(b.note, 500)}::text, ${tableId}::uuid, ${str(b.lang, 2)}::text) as ref`;

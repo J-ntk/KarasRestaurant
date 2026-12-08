@@ -18,7 +18,8 @@ export function Booking({ lang, areas, tables, settings, live }: { lang: Lang; a
     return Array.from({ length: Math.min(45, cfg.max_days_ahead || 45) }, (_, i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() + i));
   }, [cfg.max_days_ahead]);
 
-  const [day, setDay] = useState(0);
+  const closedDays = useMemo(() => new Set(settings.closed_days || []), [settings.closed_days]);
+  const [day, setDay] = useState(() => Math.max(0, days.findIndex((d) => !closedDays.has(ymd(d)))));
   const [seating, setSeating] = useState(cfg.seatings[0] || '20:00');
   const [guests, setGuests] = useState(2);
   const [areaId, setAreaId] = useState(areas[0]?.id || '');
@@ -137,6 +138,24 @@ export function Booking({ lang, areas, tables, settings, live }: { lang: Lang; a
     go(step + 1);
   }
 
+  const season = settings.season;
+  if (season?.closed) {
+    const S = DICT[lang].season;
+    const when = season.reopen ? fill(S.reopen, { date: new Date(season.reopen + 'T12:00:00').toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric' }) }) : S.spring;
+    return (
+      <section data-anim className="sec" id="book"><Decor kind="vine" side="left" />
+        <div className="wrap">
+          <div className="panel season-card">
+            <h2>{S.title}</h2>
+            <p className="when">{when}</p>
+            <p>{S.thanks}</p>
+            <a className="btn btn-wa" href={`https://wa.me/${cfg.whatsapp.replace(/\D/g, '')}`}><Icon.wa /> WhatsApp</a>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   if (!cfg.enabled) {
     return (
       <section data-anim className="sec" id="book"><Decor kind="vine" side="left" /><div className="wrap"><div className="sec-head"><h2>{t.title}</h2><p>{t.closed}</p></div>
@@ -178,10 +197,10 @@ export function Booking({ lang, areas, tables, settings, live }: { lang: Lang; a
                   <h3 className="wz-q">{t.whenQ}</h3>
                   <div className="dgrid">
                     {days.slice(0, dayCount).map((d, i) => (
-                      <button type="button" key={i} aria-pressed={day === i} onClick={() => setDay(i)} aria-label={d.toLocaleDateString(LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long' })}>
+                      <button type="button" key={i} aria-pressed={day === i} disabled={closedDays.has(ymd(d))} onClick={() => setDay(i)} aria-label={d.toLocaleDateString(LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long' })}>
                         <small>{d.toLocaleDateString(LOCALE[lang], { weekday: 'short' })}</small>
                         <b>{d.getDate()}</b>
-                        {isLive(d) ? <i><Icon.note /> {t.liveNight}</i> : <small>{d.toLocaleDateString(LOCALE[lang], { month: 'short' })}</small>}
+                        {closedDays.has(ymd(d)) ? <small className="dclosed">{t.dayClosed}</small> : isLive(d) ? <i><Icon.note /> {t.liveNight}</i> : <small>{d.toLocaleDateString(LOCALE[lang], { month: 'short' })}</small>}
                       </button>
                     ))}
                   </div>

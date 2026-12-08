@@ -13,6 +13,10 @@ export type Settings = {
   booking: { enabled: boolean; seatings: string[]; whatsapp: string; max_days_ahead: number; max_party_online: number };
   live: { enabled: boolean; popup: boolean; days: number[]; time: string; place: string; title: L10n; text: L10n; poster_url: string | null };
   reviews: { rating: number; count: number; google_url: string; shapo_id?: string };
+  /** Closed for the season: booking stops and the site shows a notice. */
+  season?: { closed: boolean; reopen: string | null };
+  /** Single days (YYYY-MM-DD) with no online booking, for example a private event. */
+  closed_days?: string[];
   contact: { phone: string; lat: number; lng: number; facebook: string; instagram: string; tiktok: string };
   menu_pages: Record<string, string[]>;
 };

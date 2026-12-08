@@ -14,6 +14,7 @@ const en = {
     menu: 'See the menu',
     reviews: 'Google reviews',
   },
+  season: { title: 'Closed for the season', reopen: 'We open again on {date}.', spring: 'We open again in spring.', thanks: 'Thank you for a wonderful summer. See you by the sea.' },
   story: {
     title: 'A Limenas tradition',
     ch: [['The harbour', 'Tables facing the sea'], ['The kitchen', 'What guests come back for'], ['At the table', 'Ask us about']] as [string, string][],
@@ -59,6 +60,7 @@ const en = {
     liveNight: 'Live music',
     doneTitle: 'Request sent',
     doneText: 'Your booking reference is {ref}. WhatsApp should open with your request. Karas confirms there, usually within a few hours.',
+    dayClosed: 'Closed',
     openWa: 'Open WhatsApp again',
     another: 'Make another booking',
     closed: 'Online booking is closed right now. Please call or message us on WhatsApp.',
@@ -88,7 +90,7 @@ const en = {
   location: { newPort: 'New Port', oldPort: 'Old Port', title: 'Find us', sub: 'On the waterfront of the New Port, Limenas, Thassos.', directions: 'Get directions', call: 'Call us', whatsapp: 'WhatsApp' },
   socials: { title: 'Follow Karas' },
   live: { badge: 'Live music', every: 'Every {days} · {time}', book: 'Book a table', close: 'Close' },
-  footer: { rights: 'All rights reserved.', made: 'Made by Jntk' },
+  footer: { rights: 'All rights reserved.', made: 'Made by Ivan Dutca' },
   days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
   and: 'and',
 };
@@ -105,6 +107,7 @@ const el: Dict = {
     menu: 'Δείτε το μενού',
     reviews: 'κριτικές Google',
   },
+  season: { title: 'Κλειστά για τη σεζόν', reopen: 'Ανοίγουμε ξανά στις {date}.', spring: 'Ανοίγουμε ξανά την άνοιξη.', thanks: 'Ευχαριστούμε για ένα υπέροχο καλοκαίρι. Τα λέμε δίπλα στη θάλασσα.' },
   story: {
     title: 'Μια παράδοση του Λιμένα',
     ch: [['Το λιμάνι', 'Τραπέζια δίπλα στο κύμα'], ['Η κουζίνα', 'Αυτά για τα οποία επιστρέφουν'], ['Στο τραπέζι', 'Ρωτήστε μας για']] as [string, string][],
@@ -150,6 +153,7 @@ const el: Dict = {
     liveNight: 'Ζωντανή μουσική',
     doneTitle: 'Το αίτημα στάλθηκε',
     doneText: 'Ο κωδικός κράτησης είναι {ref}. Το WhatsApp θα ανοίξει με το αίτημά σας. Ο Καράς επιβεβαιώνει εκεί, συνήθως μέσα σε λίγες ώρες.',
+    dayClosed: 'Κλειστά',
     openWa: 'Άνοιγμα WhatsApp ξανά',
     another: 'Νέα κράτηση',
     closed: 'Οι online κρατήσεις είναι κλειστές αυτή τη στιγμή. Καλέστε μας ή στείλτε μήνυμα στο WhatsApp.',
@@ -179,7 +183,7 @@ const el: Dict = {
   location: { newPort: 'Νέο Λιμάνι', oldPort: 'Παλιό Λιμάνι', title: 'Πού θα μας βρείτε', sub: 'Στην παραλία του Νέου Λιμανιού, Λιμένας, Θάσος.', directions: 'Οδηγίες', call: 'Τηλέφωνο', whatsapp: 'WhatsApp' },
   socials: { title: 'Ακολουθήστε μας' },
   live: { badge: 'Ζωντανή μουσική', every: 'Κάθε {days} · {time}', book: 'Κράτηση', close: 'Κλείσιμο' },
-  footer: { rights: 'Με την επιφύλαξη παντός δικαιώματος.', made: 'Made by Jntk' },
+  footer: { rights: 'Με την επιφύλαξη παντός δικαιώματος.', made: 'Σχεδίαση: Ivan Dutca' },
   days: ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'],
   and: 'και',
 };
@@ -194,6 +198,7 @@ const ro: Dict = {
     menu: 'Vezi meniul',
     reviews: 'recenzii Google',
   },
+  season: { title: 'Închis pentru sezon', reopen: 'Redeschidem pe {date}.', spring: 'Redeschidem în primăvară.', thanks: 'Mulțumim pentru o vară minunată. Ne vedem lângă mare.' },
   story: {
     title: 'O tradiție din Limenas',
     ch: [['Portul', 'Mese cu fața la mare'], ['Bucătăria', 'Pentru ce revin oaspeții'], ['La masă', 'Întrebați-ne despre']] as [string, string][],
@@ -239,6 +244,7 @@ const ro: Dict = {
     liveNight: 'Muzică live',
     doneTitle: 'Cerere trimisă',
     doneText: 'Codul rezervării este {ref}. WhatsApp se va deschide cu cererea ta. Karas confirmă acolo, de obicei în câteva ore.',
+    dayClosed: 'Închis',
     openWa: 'Deschide din nou WhatsApp',
     another: 'Altă rezervare',
     closed: 'Rezervările online sunt închise acum. Sunați-ne sau scrieți-ne pe WhatsApp.',
@@ -268,7 +274,7 @@ const ro: Dict = {
   location: { newPort: 'Portul Nou', oldPort: 'Portul Vechi', title: 'Unde ne găsiți', sub: 'Pe faleza Portului Nou, Limenas, Thassos.', directions: 'Indicații', call: 'Sunați-ne', whatsapp: 'WhatsApp' },
   socials: { title: 'Urmăriți Karas' },
   live: { badge: 'Muzică live', every: 'În fiecare {days} · {time}', book: 'Rezervă', close: 'Închide' },
-  footer: { rights: 'Toate drepturile rezervate.', made: 'Made by Jntk' },
+  footer: { rights: 'Toate drepturile rezervate.', made: 'Realizat de Ivan Dutca' },
   days: ['duminică', 'luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă'],
   and: 'și',
 };
@@ -283,6 +289,7 @@ const trk: Dict = {
     menu: 'Menüyü gör',
     reviews: 'Google yorumu',
   },
+  season: { title: 'Sezon için kapalıyız', reopen: '{date} tarihinde yeniden açılıyoruz.', spring: 'İlkbaharda yeniden açılıyoruz.', thanks: 'Harika bir yaz için teşekkürler. Deniz kenarında görüşmek üzere.' },
   story: {
     title: 'Bir Limenas geleneği',
     ch: [['Liman', 'Denize bakan masalar'], ['Mutfak', 'Misafirlerin geri dönme sebebi'], ['Masada', 'Bize sorun']] as [string, string][],
@@ -328,6 +335,7 @@ const trk: Dict = {
     liveNight: 'Canlı müzik',
     doneTitle: 'İstek gönderildi',
     doneText: 'Rezervasyon kodunuz {ref}. WhatsApp isteğinizle açılacak. Karas genellikle birkaç saat içinde orada onaylar.',
+    dayClosed: 'Kapalı',
     openWa: 'WhatsApp\'ı tekrar aç',
     another: 'Yeni rezervasyon',
     closed: 'Online rezervasyon şu anda kapalı. Lütfen bizi arayın veya WhatsApp\'tan yazın.',
@@ -357,7 +365,7 @@ const trk: Dict = {
   location: { newPort: 'Yeni Liman', oldPort: 'Eski Liman', title: 'Bizi bulun', sub: 'Yeni Liman sahilinde, Limenas, Taşoz.', directions: 'Yol tarifi', call: 'Arayın', whatsapp: 'WhatsApp' },
   socials: { title: 'Karas\'ı takip edin' },
   live: { badge: 'Canlı müzik', every: 'Her {days} · {time}', book: 'Masa ayırt', close: 'Kapat' },
-  footer: { rights: 'Tüm hakları saklıdır.', made: 'Made by Jntk' },
+  footer: { rights: 'Tüm hakları saklıdır.', made: 'Tasarım: Ivan Dutca' },
   days: ['pazar', 'pazartesi', 'salı', 'çarşamba', 'perşembe', 'cuma', 'cumartesi'],
   and: 've',
 };

@@ -1,4 +1,5 @@
 'use client';
+import { useT } from './i18n';
 import { useCallback, useEffect, useState } from 'react';
 import type { Media } from '@/lib/types';
 import { igEmbed } from '../site/Gallery';
@@ -24,6 +25,7 @@ async function shrink(file: File): Promise<Blob> {
 }
 
 export function GalleryAdmin() {
+  const L = useT();
   const { sb, toast } = useAdmin();
   const [items, setItems] = useState<Media[]>([]);
   const [busy, setBusy] = useState('');
@@ -50,21 +52,21 @@ export function GalleryAdmin() {
       let url: string;
       try {
         url = await uploadFile(path, body, isVideo ? f.type || 'video/mp4' : 'image/jpeg', (pct) => setBusy(`Uploading ${i + 1} of ${files.length}... ${Math.round(pct)}%`));
-      } catch (e) { toast((e as Error).message || 'Upload failed'); continue; }
+      } catch (e) { toast((e as Error).message || L("Upload failed")); continue; }
       const { error } = await sb.from('media').insert({ kind: isVideo ? 'video' : 'photo', url, storage_path: url, sort: sort--, visible: true });
       if (error) toast(error.message);
     }
     setBusy('');
-    toast('Added to the gallery');
+    toast(L("Added to the gallery"));
     load();
   }
 
   async function addReel() {
-    if (!igEmbed(reel)) return toast('Paste a link like https://www.instagram.com/reel/...');
+    if (!igEmbed(reel)) return toast(L("Paste a link like https://www.instagram.com/reel/..."));
     const { error } = await sb.from('media').insert({ kind: 'instagram', url: reel.trim(), sort: nextSort(), visible: true });
     if (error) return toast(error.message);
     setReel('');
-    toast('Reel added');
+    toast(L("Reel added"));
     load();
   }
 
@@ -85,7 +87,7 @@ export function GalleryAdmin() {
     await Promise.all([sb.from('media').update({ sort: next[i].sort }).eq('id', next[i].id), sb.from('media').update({ sort: next[j].sort }).eq('id', next[j].id)]);
   }
   async function remove(m: Media) {
-    if (!window.confirm('Delete this from the gallery? This cannot be undone.')) return;
+    if (!window.confirm(L("Delete this from the gallery? This cannot be undone."))) return;
     if (m.storage_path) await removeFile(m.storage_path);
     await sb.from('media').delete().eq('id', m.id);
     load();
@@ -93,29 +95,29 @@ export function GalleryAdmin() {
   async function makeHero(m: Media) {
     await sb.from('media').update({ featured: false }).eq('kind', 'video');
     await sb.from('media').update({ featured: true }).eq('id', m.id);
-    toast('This video now plays in the big arch at the top of the site');
+    toast(L("This video now plays in the big arch at the top of the site"));
     load();
   }
 
   return (
     <>
       <div className="card">
-        <h2>Add photos or videos</h2>
-        <p className="muted" style={{ marginTop: 0 }}>Take a photo or pick from the phone&apos;s library. Photos are resized automatically. Videos up to 50 MB.</p>
+        <h2>{L("Add photos or videos")}</h2>
+        <p className="muted" style={{ marginTop: 0 }}>{L("Take a photo or pick from the phone's library. Photos are resized automatically. Videos up to 50 MB.")}</p>
         <div className="row">
           <label className="b p" style={{ position: 'relative' }}>
-            Upload photos or videos
+            {L('Upload photos or videos')}
             <input type="file" accept="image/*,video/*" multiple onChange={(e) => { upload(e.target.files); e.target.value = ''; }} style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }} />
           </label>
           {busy && <span className="muted">{busy}</span>}
         </div>
       </div>
       <div className="card">
-        <h2>Add an Instagram reel</h2>
-        <p className="muted" style={{ marginTop: 0 }}>In Instagram, open the reel, tap the three dots, then Copy link, then paste it here. It shows in the site gallery.</p>
+        <h2>{L("Add an Instagram reel")}</h2>
+        <p className="muted" style={{ marginTop: 0 }}>{L("In Instagram, open the reel, tap the three dots, then Copy link, then paste it here. It shows in the site gallery.")}</p>
         <div className="row">
-          <input className="in" style={{ flex: 1 }} type="url" placeholder="https://www.instagram.com/reel/..." value={reel} onChange={(e) => setReel(e.target.value)} />
-          <button className="b p" onClick={addReel}>Add reel</button>
+          <input className="in" style={{ flex: 1 }} type="url" placeholder={L("https://www.instagram.com/reel/...")} value={reel} onChange={(e) => setReel(e.target.value)} />
+          <button className="b p" onClick={addReel}>{L("Add reel")}</button>
         </div>
       </div>
       <div className="media-grid">
@@ -124,15 +126,15 @@ export function GalleryAdmin() {
             <div className="th">
               {m.kind === 'photo' && <img src={m.url} alt="" loading="lazy" />}
               {m.kind === 'video' && <video src={m.url} muted preload="metadata" />}
-              {m.kind === 'instagram' && <span>Instagram reel</span>}
-              {m.featured && m.kind === 'video' && <span className="pill src" style={{ position: 'absolute', top: 6, left: 6 }}>Top video</span>}
+              {m.kind === 'instagram' && <span>{L("Instagram reel")}</span>}
+              {m.featured && m.kind === 'video' && <span className="pill src" style={{ position: 'absolute', top: 6, left: 6 }}>{L("Top video")}</span>}
             </div>
             <div className="ctl">
-              <button className="b sm" onClick={() => move(i, -1)} aria-label="Move earlier"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-              <button className="b sm" onClick={() => move(i, 1)} aria-label="Move later"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-              <button className="b sm" onClick={() => patch(m, { visible: !m.visible })}>{m.visible ? 'Hide' : 'Show'}</button>
-              {m.kind === 'video' && !m.featured && <button className="b sm" onClick={() => makeHero(m)}>Top</button>}
-              <button className="b sm bad" onClick={() => remove(m)} aria-label="Delete"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+              <button className="b sm" onClick={() => move(i, -1)} aria-label={L("Move earlier")}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+              <button className="b sm" onClick={() => move(i, 1)} aria-label={L("Move later")}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+              <button className="b sm" onClick={() => patch(m, { visible: !m.visible })}>{m.visible ? L("Hide") : L("Show")}</button>
+              {m.kind === 'video' && !m.featured && <button className="b sm" onClick={() => makeHero(m)}>{L("Top")}</button>}
+              <button className="b sm bad" onClick={() => remove(m)} aria-label={L("Delete")}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
             </div>
           </div>
         ))}
