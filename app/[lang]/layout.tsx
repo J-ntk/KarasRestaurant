@@ -24,7 +24,6 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     description: m.description,
     alternates: { canonical: `/${lang}`, languages: Object.fromEntries(LANGS.map((l) => [l, `/${l}`])) },
     openGraph: { title: m.title, description: m.description, url: `/${lang}`, siteName: 'Karas Restaurant', type: 'website', images: ['https://framerusercontent.com/images/c5S6RGlrPh9VsHOIJU03weWPnA.jpeg'] },
-    icons: { icon: 'https://framerusercontent.com/images/kkpInAo0SQ9xwkl3xdwQjjpzdQ.png' },
   };
 }
 

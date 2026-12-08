@@ -8,7 +8,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .ad-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .ad-top h1 { font: 400 28px var(--font-dm), serif; margin: 0; }
 .ad-top .sp { flex: 1; }
-.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(6, 1fr); background: rgba(255, 255, 255, .92); backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: rgba(255, 255, 255, .92); backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
 .tabs button { border: 0; background: none; min-height: 56px; display: grid; justify-items: center; align-content: center; gap: 2px; font-size: 11px; font-weight: 700; color: var(--muted); border-radius: 12px; cursor: pointer; position: relative; }
 .tabs button span.i { font-size: 20px; line-height: 1; }
 .tabs button[aria-current=true] { color: var(--sea); background: #e7f0f8; }

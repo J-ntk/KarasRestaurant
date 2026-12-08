@@ -9,7 +9,7 @@ export function Hero({ lang, data, photo }: { lang: Lang; data: SiteData; photo:
   const video = data.media.find((m) => m.kind === 'video' && m.featured) || data.media.find((m) => m.kind === 'video');
   const { reviews, live } = data.settings;
   return (
-    <section className="hero" id="top">
+    <section className="hero" id="top" data-anim>
       <div className="slats l" aria-hidden="true" />
       <div className="slats r" aria-hidden="true" />
       <div className="wrap hero-grid">
@@ -38,6 +38,7 @@ export function Hero({ lang, data, photo }: { lang: Lang; data: SiteData; photo:
               // eslint-disable-next-line @next/next/no-img-element
               <img src={thumb(photo, 2048)} alt="Karas terrace by the sea" />
             )}
+            <span className="shimmer" aria-hidden="true" />
           </div>
           <Bloom />
           <Bloom className="bloom b2" />

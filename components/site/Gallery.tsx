@@ -44,7 +44,7 @@ export function Gallery({ lang, media }: { lang: Lang; media: Media[] }) {
   return (
     <section className="sec" id="gallery">
       <div className="wrap">
-        <div className="sec-head"><h2 data-reveal>{t.title}</h2><p data-reveal>{t.sub}</p></div>
+        <div className="sec-head"><h2 data-split>{t.title}</h2><p data-reveal>{t.sub}</p></div>
         <div className="gal">
           {list.map((m, i) => (
             <button key={m.id} className={m.kind === 'instagram' ? 'tall' : shape(i)} onClick={() => setOpen(i)} aria-label={m.kind === 'photo' ? `Photo ${i + 1}` : m.kind === 'video' ? t.video : t.reel}>

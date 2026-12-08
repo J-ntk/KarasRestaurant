@@ -5,7 +5,7 @@ export const LANG_SHORT: Record<Lang, string> = { en: 'EN', el: 'ΕΛ', ro: 'RO'
 export const LOCALE: Record<Lang, string> = { en: 'en-GB', el: 'el-GR', ro: 'ro-RO', tr: 'tr-TR' };
 
 const en = {
-  nav: { menu: 'Menu', book: 'Book a table', reviews: 'Reviews', gallery: 'Gallery', location: 'Location', socials: 'Socials' },
+  nav: { close: 'Close', openMenu: 'Open menu', language: 'Language', menu: 'Menu', book: 'Book a table', reviews: 'Reviews', gallery: 'Gallery', location: 'Location', socials: 'Socials' },
   hero: {
     kicker: 'Limenas · Thassos',
     title: 'Karas Restaurant',
@@ -21,6 +21,7 @@ const en = {
     sig: [['Grilled octopus', 'house favourite'], ['Shrimp saganaki', 'with feta and ouzo'], ['Fresh fish', 'ask what came in today']],
   },
   menu: {
+    back: 'All sections', dishes: '{n} dishes', results: 'Search results', 
     title: 'Menu',
     sub: 'The full menu in four languages. Allergens are listed under each dish.',
     search: 'Search the menu',
@@ -34,6 +35,7 @@ const en = {
   },
   allergens: { gluten: 'gluten', eggs: 'eggs', milk: 'milk', nuts: 'nuts', fish: 'fish', molluscs: 'molluscs', crustaceans: 'crustaceans', celery: 'celery', mustard: 'mustard', sulphites: 'sulphites', soy: 'soy', sesame: 'sesame', peanuts: 'peanuts', lupin: 'lupin' } as Record<string, string>,
   book: {
+    whenQ: 'Which evening?', timeQ: 'What time?', guestsQ: 'How many guests?', tableQ: 'Pick a free table', detailsQ: 'Your details', next: 'Next', back: 'Back', stepOf: 'Step {n} of 4', guestsN: '{n} guests', guest1: '1 guest', anyTable: 'Any table', 
     title: 'Book a table',
     sub: 'Choose your evening and see which tables are free. We send your request to Karas on WhatsApp and confirm it there.',
     date: 'Evening',
@@ -81,8 +83,8 @@ const en = {
     waAny: 'any',
   },
   gallery: { title: 'Gallery', sub: 'The terrace, the food and the nights by the sea.', more: 'Show more', reel: 'Instagram reel', video: 'Video' },
-  reviews: { title: 'What guests say', sub: 'Real reviews from Google.', basedOn: 'from {n} Google reviews', all: 'Read all reviews on Google' },
-  location: { title: 'Find us', sub: 'On the waterfront of the New Port, Limenas, Thassos.', directions: 'Get directions', call: 'Call us', whatsapp: 'WhatsApp' },
+  reviews: { empty: 'Read what our guests write on Google.', prev: 'Previous', next: 'Next', title: 'What guests say', sub: 'Real reviews from Google.', basedOn: 'from {n} Google reviews', all: 'Read all reviews on Google' },
+  location: { newPort: 'New Port', oldPort: 'Old Port', title: 'Find us', sub: 'On the waterfront of the New Port, Limenas, Thassos.', directions: 'Get directions', call: 'Call us', whatsapp: 'WhatsApp' },
   socials: { title: 'Follow Karas' },
   live: { badge: 'Live music', every: 'Every {days} · {time}', book: 'Book a table', close: 'Close' },
   footer: { rights: 'All rights reserved.', made: 'Made by Jntk' },
@@ -93,7 +95,7 @@ const en = {
 export type Dict = typeof en;
 
 const el: Dict = {
-  nav: { menu: 'Μενού', book: 'Κράτηση', reviews: 'Κριτικές', gallery: 'Φωτογραφίες', location: 'Τοποθεσία', socials: 'Social' },
+  nav: { close: 'Κλείσιμο', openMenu: 'Άνοιγμα μενού', language: 'Γλώσσα', menu: 'Μενού', book: 'Κράτηση', reviews: 'Κριτικές', gallery: 'Φωτογραφίες', location: 'Τοποθεσία', socials: 'Social' },
   hero: {
     kicker: 'Λιμένας · Θάσος',
     title: 'Εστιατόριο Καράς',
@@ -109,6 +111,7 @@ const el: Dict = {
     sig: [['Χταπόδι σχάρας', 'το αγαπημένο μας'], ['Γαρίδες σαγανάκι', 'με φέτα και ούζο'], ['Φρέσκο ψάρι', 'ρωτήστε τι ήρθε σήμερα']],
   },
   menu: {
+    back: 'Όλες οι κατηγορίες', dishes: '{n} πιάτα', results: 'Αποτελέσματα', 
     title: 'Μενού',
     sub: 'Όλο το μενού σε τέσσερις γλώσσες. Τα αλλεργιογόνα κάτω από κάθε πιάτο.',
     search: 'Αναζήτηση στο μενού',
@@ -122,6 +125,7 @@ const el: Dict = {
   },
   allergens: { gluten: 'γλουτένη', eggs: 'αυγά', milk: 'γάλα', nuts: 'ξηροί καρποί', fish: 'ψάρι', molluscs: 'μαλάκια', crustaceans: 'οστρακοειδή', celery: 'σέλινο', mustard: 'μουστάρδα', sulphites: 'θειώδη', soy: 'σόγια', sesame: 'σουσάμι', peanuts: 'αράπικα φιστίκια', lupin: 'λούπινο' },
   book: {
+    whenQ: 'Ποιο βράδυ;', timeQ: 'Τι ώρα;', guestsQ: 'Πόσα άτομα;', tableQ: 'Διαλέξτε ελεύθερο τραπέζι', detailsQ: 'Τα στοιχεία σας', next: 'Επόμενο', back: 'Πίσω', stepOf: 'Βήμα {n} από 4', guestsN: '{n} άτομα', guest1: '1 άτομο', anyTable: 'Οποιοδήποτε τραπέζι', 
     title: 'Κράτηση τραπεζιού',
     sub: 'Διαλέξτε βράδυ και δείτε ποια τραπέζια είναι ελεύθερα. Το αίτημα πηγαίνει στον Καρά στο WhatsApp και επιβεβαιώνεται εκεί.',
     date: 'Βράδυ',
@@ -169,8 +173,8 @@ const el: Dict = {
     waAny: 'οποιοδήποτε',
   },
   gallery: { title: 'Φωτογραφίες', sub: 'Η βεράντα, το φαγητό και οι βραδιές δίπλα στη θάλασσα.', more: 'Περισσότερα', reel: 'Instagram reel', video: 'Βίντεο' },
-  reviews: { title: 'Τι λένε οι επισκέπτες', sub: 'Αληθινές κριτικές από το Google.', basedOn: 'από {n} κριτικές Google', all: 'Όλες οι κριτικές στο Google' },
-  location: { title: 'Πού θα μας βρείτε', sub: 'Στην παραλία του Νέου Λιμανιού, Λιμένας, Θάσος.', directions: 'Οδηγίες', call: 'Τηλέφωνο', whatsapp: 'WhatsApp' },
+  reviews: { empty: 'Διαβάστε τι γράφουν οι επισκέπτες μας στο Google.', prev: 'Προηγούμενη', next: 'Επόμενη', title: 'Τι λένε οι επισκέπτες', sub: 'Αληθινές κριτικές από το Google.', basedOn: 'από {n} κριτικές Google', all: 'Όλες οι κριτικές στο Google' },
+  location: { newPort: 'Νέο Λιμάνι', oldPort: 'Παλιό Λιμάνι', title: 'Πού θα μας βρείτε', sub: 'Στην παραλία του Νέου Λιμανιού, Λιμένας, Θάσος.', directions: 'Οδηγίες', call: 'Τηλέφωνο', whatsapp: 'WhatsApp' },
   socials: { title: 'Ακολουθήστε μας' },
   live: { badge: 'Ζωντανή μουσική', every: 'Κάθε {days} · {time}', book: 'Κράτηση', close: 'Κλείσιμο' },
   footer: { rights: 'Με την επιφύλαξη παντός δικαιώματος.', made: 'Made by Jntk' },
@@ -179,7 +183,7 @@ const el: Dict = {
 };
 
 const ro: Dict = {
-  nav: { menu: 'Meniu', book: 'Rezervă', reviews: 'Recenzii', gallery: 'Galerie', location: 'Locație', socials: 'Social' },
+  nav: { close: 'Închide', openMenu: 'Deschide meniul', language: 'Limba', menu: 'Meniu', book: 'Rezervă', reviews: 'Recenzii', gallery: 'Galerie', location: 'Locație', socials: 'Social' },
   hero: {
     kicker: 'Limenas · Thassos',
     title: 'Restaurantul Karas',
@@ -195,6 +199,7 @@ const ro: Dict = {
     sig: [['Caracatiță la grătar', 'preferata casei'], ['Creveți saganaki', 'cu feta și ouzo'], ['Pește proaspăt', 'întrebați ce avem azi']],
   },
   menu: {
+    back: 'Toate secțiunile', dishes: '{n} preparate', results: 'Rezultate', 
     title: 'Meniu',
     sub: 'Meniul complet în patru limbi. Alergenii sunt trecuți sub fiecare fel.',
     search: 'Caută în meniu',
@@ -208,6 +213,7 @@ const ro: Dict = {
   },
   allergens: { gluten: 'gluten', eggs: 'ouă', milk: 'lapte', nuts: 'nuci', fish: 'pește', molluscs: 'moluște', crustaceans: 'crustacee', celery: 'țelină', mustard: 'muștar', sulphites: 'sulfiți', soy: 'soia', sesame: 'susan', peanuts: 'arahide', lupin: 'lupin' },
   book: {
+    whenQ: 'Ce seară?', timeQ: 'La ce oră?', guestsQ: 'Câte persoane?', tableQ: 'Alegeți o masă liberă', detailsQ: 'Datele dvs.', next: 'Înainte', back: 'Înapoi', stepOf: 'Pasul {n} din 4', guestsN: '{n} persoane', guest1: '1 persoană', anyTable: 'Orice masă', 
     title: 'Rezervă o masă',
     sub: 'Alegeți seara și vedeți ce mese sunt libere. Cererea ajunge la Karas pe WhatsApp și este confirmată acolo.',
     date: 'Seara',
@@ -255,8 +261,8 @@ const ro: Dict = {
     waAny: 'oricare',
   },
   gallery: { title: 'Galerie', sub: 'Terasa, mâncarea și serile lângă mare.', more: 'Mai multe', reel: 'Reel Instagram', video: 'Video' },
-  reviews: { title: 'Ce spun oaspeții', sub: 'Recenzii reale de pe Google.', basedOn: 'din {n} recenzii Google', all: 'Toate recenziile pe Google' },
-  location: { title: 'Unde ne găsiți', sub: 'Pe faleza Portului Nou, Limenas, Thassos.', directions: 'Indicații', call: 'Sunați-ne', whatsapp: 'WhatsApp' },
+  reviews: { empty: 'Citiți ce scriu oaspeții noștri pe Google.', prev: 'Anterioara', next: 'Următoarea', title: 'Ce spun oaspeții', sub: 'Recenzii reale de pe Google.', basedOn: 'din {n} recenzii Google', all: 'Toate recenziile pe Google' },
+  location: { newPort: 'Portul Nou', oldPort: 'Portul Vechi', title: 'Unde ne găsiți', sub: 'Pe faleza Portului Nou, Limenas, Thassos.', directions: 'Indicații', call: 'Sunați-ne', whatsapp: 'WhatsApp' },
   socials: { title: 'Urmăriți Karas' },
   live: { badge: 'Muzică live', every: 'În fiecare {days} · {time}', book: 'Rezervă', close: 'Închide' },
   footer: { rights: 'Toate drepturile rezervate.', made: 'Made by Jntk' },
@@ -265,7 +271,7 @@ const ro: Dict = {
 };
 
 const trk: Dict = {
-  nav: { menu: 'Menü', book: 'Rezervasyon', reviews: 'Yorumlar', gallery: 'Galeri', location: 'Konum', socials: 'Sosyal' },
+  nav: { close: 'Kapat', openMenu: 'Menüyü aç', language: 'Dil', menu: 'Menü', book: 'Rezervasyon', reviews: 'Yorumlar', gallery: 'Galeri', location: 'Konum', socials: 'Sosyal' },
   hero: {
     kicker: 'Limenas · Taşoz',
     title: 'Karas Restaurant',
@@ -281,6 +287,7 @@ const trk: Dict = {
     sig: [['Izgara ahtapot', 'evin favorisi'], ['Karides saganaki', 'feta ve uzo ile'], ['Taze balık', 'bugün ne geldiğini sorun']],
   },
   menu: {
+    back: 'Tüm bölümler', dishes: '{n} yemek', results: 'Arama sonuçları', 
     title: 'Menü',
     sub: 'Tüm menü dört dilde. Alerjenler her yemeğin altında.',
     search: 'Menüde ara',
@@ -294,6 +301,7 @@ const trk: Dict = {
   },
   allergens: { gluten: 'gluten', eggs: 'yumurta', milk: 'süt', nuts: 'kabuklu yemiş', fish: 'balık', molluscs: 'yumuşakça', crustaceans: 'kabuklu deniz ürünü', celery: 'kereviz', mustard: 'hardal', sulphites: 'sülfit', soy: 'soya', sesame: 'susam', peanuts: 'yer fıstığı', lupin: 'acı bakla' },
   book: {
+    whenQ: 'Hangi akşam?', timeQ: 'Saat kaçta?', guestsQ: 'Kaç kişi?', tableQ: 'Boş bir masa seçin', detailsQ: 'Bilgileriniz', next: 'İleri', back: 'Geri', stepOf: 'Adım {n} / 4', guestsN: '{n} kişi', guest1: '1 kişi', anyTable: 'Herhangi bir masa', 
     title: 'Masa ayırt',
     sub: 'Bir akşam seçin ve hangi masaların boş olduğunu görün. İsteğiniz WhatsApp ile Karas\'a gider ve orada onaylanır.',
     date: 'Akşam',
@@ -341,8 +349,8 @@ const trk: Dict = {
     waAny: 'fark etmez',
   },
   gallery: { title: 'Galeri', sub: 'Teras, yemekler ve deniz kenarında geceler.', more: 'Daha fazla', reel: 'Instagram reel', video: 'Video' },
-  reviews: { title: 'Misafirler ne diyor', sub: 'Google\'dan gerçek yorumlar.', basedOn: '{n} Google yorumundan', all: 'Tüm yorumlar Google\'da' },
-  location: { title: 'Bizi bulun', sub: 'Yeni Liman sahilinde, Limenas, Taşoz.', directions: 'Yol tarifi', call: 'Arayın', whatsapp: 'WhatsApp' },
+  reviews: { empty: 'Misafirlerimizin Google yorumlarını okuyun.', prev: 'Önceki', next: 'Sonraki', title: 'Misafirler ne diyor', sub: 'Google\'dan gerçek yorumlar.', basedOn: '{n} Google yorumundan', all: 'Tüm yorumlar Google\'da' },
+  location: { newPort: 'Yeni Liman', oldPort: 'Eski Liman', title: 'Bizi bulun', sub: 'Yeni Liman sahilinde, Limenas, Taşoz.', directions: 'Yol tarifi', call: 'Arayın', whatsapp: 'WhatsApp' },
   socials: { title: 'Karas\'ı takip edin' },
   live: { badge: 'Canlı müzik', every: 'Her {days} · {time}', book: 'Masa ayırt', close: 'Kapat' },
   footer: { rights: 'Tüm hakları saklıdır.', made: 'Made by Jntk' },

@@ -15,7 +15,7 @@ import { Motion } from '@/components/site/Motion';
 
 export const revalidate = 60;
 
-const LOGO = 'https://framerusercontent.com/images/kkpInAo0SQ9xwkl3xdwQjjpzdQ.png';
+const LOGO = '/logo.png';
 const HERO_POSTER = 'https://framerusercontent.com/images/c5S6RGlrPh9VsHOIJU03weWPnA.jpeg';
 const STORY_PHOTO = 'https://framerusercontent.com/images/wR94xdmt3fokGFQD2SNcSdb14.jpg';
 
@@ -34,14 +34,14 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   return (
     <>
       <Motion />
-      <Nav lang={lang} logo={LOGO} />
+      <Nav lang={lang} logo={LOGO} contact={s.contact} whatsapp={s.booking.whatsapp} />
       <main>
         <Hero lang={lang} data={data} photo={HERO_POSTER} />
         <Story lang={lang} photo={STORY_PHOTO} />
         <MenuSection lang={lang} categories={data.categories} items={data.items} pages={s.menu_pages || {}} />
         <Booking lang={lang} areas={data.areas} tables={data.tables} settings={s} live={data.live} />
         <Gallery lang={lang} media={data.media.filter((m) => !(m.kind === 'video' && m.featured))} />
-        <Reviews lang={lang} reviews={s.reviews} />
+        <Reviews lang={lang} rating={s.reviews} reviews={data.reviews} />
         <Location lang={lang} contact={s.contact} whatsapp={s.booking.whatsapp} />
       </main>
       <div className="meander" aria-hidden="true" />

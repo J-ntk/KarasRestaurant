@@ -36,7 +36,7 @@ const add = (area, label, seats, x, y, shape = 'rect', w, h) => {
   tables.push({ id: uid('table:' + area + ':' + label), area_id: uid('area:' + area), label, seats, shape, x, y, w: w || size || (seats <= 2 ? 70 : seats <= 4 ? 90 : seats <= 6 ? 140 : 200), h: h || size || (seats <= 4 ? 80 : 90), rotation: 0, active: true, sort: tables.length });
 };
 // Seafront: one row along the water, a second row behind it.
-[2, 4, 4, 4, 2, 4, 4, 6].forEach((s, i) => add('sea', 'S' + (i + 1), s, 40 + i * 118, 70));
+[2, 4, 4, 4, 2, 4, 4, 6].forEach((s, i) => add('sea', 'S' + (i + 1), s, 40 + i * 112, 70));
 [4, 4, 6, 4, 4, 8].forEach((s, i) => add('sea', 'S' + (i + 9), s, 40 + i * 150, 250));
 add('sea', 'S15', 12, 300, 430, 'rect', 400, 100);
 // Under the reeds: round tables under the umbrellas.
@@ -56,7 +56,7 @@ const settings = {
     title: N('Live Greek music', 'Ζωντανή ελληνική μουσική', 'Muzică grecească live', 'Canlı Yunan müziği'),
     text: N('Every Tuesday and Friday from 20:00, by the sea.', 'Κάθε Τρίτη και Παρασκευή από τις 20:00, δίπλα στη θάλασσα.', 'În fiecare marți și vineri de la 20:00, lângă mare.', 'Her salı ve cuma saat 20:00\'den itibaren, deniz kenarında.'),
     poster_url: null },
-  reviews: { rating: 4.6, count: 2126, shapo_id: 'e384192f9b46f8a8d4ae', google_url: 'https://www.google.com/maps/search/?api=1&query=Karas+restaurant+Limenas+Thassos' },
+  reviews: { rating: 4.6, count: 2126, google_url: 'https://www.google.com/maps/search/?api=1&query=Karas+restaurant+Limenas+Thassos' },
   contact: { phone: '+30 694 883 2409', lat: 40.77886, lng: 24.702475, facebook: 'https://www.facebook.com/p/Karas-restaurant-100089451566517/', instagram: 'https://www.instagram.com/karas._.restaurant/', tiktok: 'https://www.tiktok.com/@karas.restaurant' },
   menu_pages: MENU_PAGES,
 };

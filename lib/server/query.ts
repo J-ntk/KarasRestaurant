@@ -7,10 +7,10 @@ import { db } from './db';
  * every value goes in as a parameter. Rows come back through json_agg so they
  * look exactly as the browser expects (numbers as numbers, dates as YYYY-MM-DD).
  */
-export const TABLES = ['settings', 'areas', 'dining_tables', 'bookings', 'menu_categories', 'menu_items', 'media'] as const;
+export const TABLES = ['settings', 'areas', 'dining_tables', 'bookings', 'menu_categories', 'menu_items', 'media', 'reviews'] as const;
 export type Table = (typeof TABLES)[number];
 const KEY: Record<Table, string> = {
-  settings: 'key', areas: 'id', dining_tables: 'id', bookings: 'id', menu_categories: 'id', menu_items: 'id', media: 'id',
+  settings: 'key', areas: 'id', dining_tables: 'id', bookings: 'id', menu_categories: 'id', menu_items: 'id', media: 'id', reviews: 'id',
 };
 
 export type FilterOp = 'eq' | 'neq' | 'gte' | 'lte' | 'gt' | 'lt';

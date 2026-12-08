@@ -8,7 +8,7 @@ export function Story({ lang, photo }: { lang: Lang; photo: string }) {
     <section className="sec" id="about">
       <div className="wrap story">
         <div>
-          <h2 style={{ fontSize: 'clamp(36px,5vw,56px)' }} data-reveal>{t.title}</h2>
+          <h2 style={{ fontSize: 'clamp(36px,5vw,56px)' }} data-split>{t.title}</h2>
           <p data-reveal>{t.p1}</p>
           <p data-reveal>{t.p2}</p>
           <div className="sig" data-reveal>

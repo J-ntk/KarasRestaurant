@@ -7,6 +7,8 @@ import { Icon } from '../icons';
 
 const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
+const d14 = (l: Lang) => ({ en: 'more dates', el: 'περισσότερες ημερομηνίες', ro: 'mai multe date', tr: 'daha fazla tarih' }[l]);
+
 export function Booking({ lang, areas, tables, settings, live }: { lang: Lang; areas: Area[]; tables: DiningTable[]; settings: Settings; live: boolean }) {
   const t = DICT[lang].book;
   const cfg = settings.booking;
@@ -31,6 +33,10 @@ export function Booking({ lang, areas, tables, settings, live }: { lang: Lang; a
   const [error, setError] = useState('');
   const [done, setDone] = useState<{ ref: string; wa: string } | null>(null);
   const reqId = useRef(0);
+  const [step, setStep] = useState(0);
+  const [dir, setDir] = useState<1 | -1>(1);
+  const [dayCount, setDayCount] = useState(14);
+  const panel = useRef<HTMLDivElement>(null);
 
   const date = ymd(days[day]);
 
@@ -86,7 +92,7 @@ export function Booking({ lang, areas, tables, settings, live }: { lang: Lang; a
     if (hp) return; // bots fill the hidden field
     if (!name.trim()) return setError(t.errors.name_required);
     if (phone.replace(/\D/g, '').length < 6) return setError(t.errors.phone_required);
-    if (!selected && !noPref) return setError(t.pick);
+    if (!selected && !noPref) { go(2); return setError(t.pick); }
     // Open the WhatsApp window now, while we still have the tap, then point it at the message.
     const win = window.open('', '_blank');
     setBusy(true);
@@ -106,7 +112,7 @@ export function Booking({ lang, areas, tables, settings, live }: { lang: Lang; a
         win?.close();
         setBusy(false);
         setError(t.errors[code]);
-        if (code === 'table_taken') { setTableId(null); setTaken((s) => new Set([...s, tableId || ''])); }
+        if (code === 'table_taken') { setTableId(null); setTaken((s) => new Set([...s, tableId || ''])); go(2); setError(t.errors[code]); }
         return;
       }
     }
@@ -114,6 +120,20 @@ export function Booking({ lang, areas, tables, settings, live }: { lang: Lang; a
     if (win) win.location.href = url; else window.location.href = url;
     setBusy(false);
     setDone({ ref, wa: url });
+  }
+
+  // Furthest step the guest may jump to from the step bar.
+  const maxStep = Math.max(step, name || phone ? 3 : selected || noPref ? 3 : 1);
+  function go(n: number) {
+    setDir(n >= step ? 1 : -1);
+    setStep(n);
+    setError('');
+    const el = panel.current;
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function nextStep() {
+    if (step === 2 && !selected && !noPref) return setError(t.pick);
+    go(step + 1);
   }
 
   if (!cfg.enabled) {
@@ -127,81 +147,105 @@ export function Booking({ lang, areas, tables, settings, live }: { lang: Lang; a
     <section className="sec" id="book">
       <div className="wrap">
         <div className="sec-head">
-          <h2 data-reveal>{t.title}</h2>
+          <h2 data-split>{t.title}</h2>
           <p data-reveal>{t.sub}</p>
         </div>
         {done ? (
-          <div className="panel done" aria-live="polite">
+          <div className="panel done wz" aria-live="polite">
             <div className="tick">✓</div>
             <h3 style={{ fontSize: 34 }}>{t.doneTitle}</h3>
             <p className="ref">{done.ref}</p>
             <p style={{ color: 'var(--muted)', maxWidth: '52ch', margin: '8px auto 18px' }}>{fill(t.doneText, { ref: done.ref })}</p>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
               <a className="btn btn-wa" href={done.wa} target="_blank" rel="noopener noreferrer"><Icon.wa /> {t.openWa}</a>
-              <button className="btn btn-ghost" onClick={() => { setDone(null); setTableId(null); setNote(''); }}>{t.another}</button>
+              <button type="button" className="btn btn-ghost" onClick={() => { setDone(null); setTableId(null); setNote(''); go(0); }}>{t.another}</button>
             </div>
           </div>
         ) : (
-          <form className="book-grid" onSubmit={submit} noValidate>
-            <div className="panel">
-              <div className="fld">
-                <span>{t.date}</span>
-                <div className="days">
-                  {days.map((d, i) => (
-                    <button type="button" key={i} aria-pressed={day === i} onClick={() => setDay(i)} aria-label={d.toLocaleDateString(LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long' })}>
-                      <small>{d.toLocaleDateString(LOCALE[lang], { weekday: 'short' })}</small>
-                      <b>{d.getDate()}</b>
-                      {isLive(d) ? <i>♪ {t.liveNight}</i> : <small>{d.toLocaleDateString(LOCALE[lang], { month: 'short' })}</small>}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="row2">
-                <div className="fld">
-                  <span>{t.seating}</span>
+          <form className="panel wz" onSubmit={submit} noValidate ref={panel as unknown as React.Ref<HTMLFormElement>}>
+            <ol className="wz-steps" aria-label={fill(t.stepOf, { n: step + 1 })}>
+              {[t.whenQ, t.guestsQ, t.tableQ, t.detailsQ].map((label, i) => (
+                <li key={i} className={i < step ? 'past' : i === step ? 'cur' : ''} aria-current={i === step ? 'step' : undefined}>
+                  <button type="button" disabled={i > maxStep} onClick={() => go(i)}><i /><span>{label}</span></button>
+                </li>
+              ))}
+            </ol>
+
+            <div className={`wz-body ${dir > 0 ? 'fwd' : 'back'}`} key={step}>
+              {step === 0 && (
+                <>
+                  <h3 className="wz-q">{t.whenQ}</h3>
+                  <div className="dgrid">
+                    {days.slice(0, dayCount).map((d, i) => (
+                      <button type="button" key={i} aria-pressed={day === i} onClick={() => setDay(i)} aria-label={d.toLocaleDateString(LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long' })}>
+                        <small>{d.toLocaleDateString(LOCALE[lang], { weekday: 'short' })}</small>
+                        <b>{d.getDate()}</b>
+                        {isLive(d) ? <i>♪ {t.liveNight}</i> : <small>{d.toLocaleDateString(LOCALE[lang], { month: 'short' })}</small>}
+                      </button>
+                    ))}
+                  </div>
+                  {dayCount < days.length && <button type="button" className="more" onClick={() => setDayCount((n) => Math.min(days.length, n + 14))}>+ {d14(lang)}</button>}
+                  <h3 className="wz-q sm">{t.timeQ}</h3>
                   <div className="opts">
                     {cfg.seatings.map((s) => <button type="button" key={s} aria-pressed={seating === s} onClick={() => setSeating(s)}>{s}</button>)}
                   </div>
-                </div>
-                <div className="fld">
-                  <span>{t.guests}</span>
-                  <div className="stepper">
-                    <button type="button" aria-label="−" onClick={() => setGuests((g) => Math.max(1, g - 1))}>−</button>
+                </>
+              )}
+              {step === 1 && (
+                <>
+                  <h3 className="wz-q">{t.guestsQ}</h3>
+                  <div className="big-step">
+                    <button type="button" aria-label="−" onClick={() => setGuests((g) => Math.max(1, g - 1))} disabled={guests <= 1}>−</button>
                     <output aria-live="polite">{guests}</output>
                     <button type="button" aria-label="+" onClick={() => setGuests((g) => Math.min(200, g + 1))}>+</button>
                   </div>
-                </div>
-              </div>
-              <div className="fld">
-                <span>{t.pick}</span>
-                <div className="area-tabs opts">
-                  {areas.map((a) => <button type="button" key={a.id} aria-pressed={areaId === a.id} onClick={() => setAreaId(a.id)}>{tr(a.name, lang)}</button>)}
-                </div>
-                {areas.filter((a) => a.id === areaId).map((a) => (
-                  <FloorPlan key={a.id} area={a} tables={tables.filter((tb) => tb.area_id === a.id)} lang={lang}
-                    state={(tb) => (tb.id === tableId ? 'sel' : taken.has(tb.id) ? 'taken' : fits(tb) ? 'free' : 'small')}
-                    onPick={(tb) => { setTableId(tb.id); setNoPref(false); }} busy={loadingPlan} />
-                ))}
-                <div className="legend"><span><i />{t.free}</span><span><i className="t" />{t.taken}</span><span><i className="s" />{t.selected}</span></div>
-                <label className="notable">
-                  <input type="checkbox" checked={noPref} onChange={(e) => { setNoPref(e.target.checked); if (e.target.checked) setTableId(null); }} disabled={tooBig} />
-                  {t.noTable}
-                </label>
-                {tooBig && <p className="hint">{t.bigGroup}</p>}
-              </div>
-            </div>
-            <div className="panel" style={{ position: 'sticky', top: 90 }}>
-              <div className="summary" aria-live="polite">
-                <b>{dateLabel}</b>
-                {seating} · {guests} {t.guests.toLowerCase()} · {selected ? `${t.waTable} ${selected.label}${selectedArea ? `, ${tr(selectedArea.name, lang)}` : ''}` : noPref ? t.noTable : t.pick}
-                {isLive(days[day]) && <div style={{ color: 'var(--bloom)', fontWeight: 700, marginTop: 4 }}>♪ {t.liveNight} · {settings.live.time}</div>}
-              </div>
-              <div className="fld"><label htmlFor="bk-name">{t.name}</label><input id="bk-name" className="inp" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={80} required /></div>
-              <div className="fld"><label htmlFor="bk-phone">{t.phone}</label><input id="bk-phone" className="inp" value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" autoComplete="tel" inputMode="tel" maxLength={30} required /></div>
-              <div className="fld"><label htmlFor="bk-note">{t.note}</label><textarea id="bk-note" className="inp" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t.notePh} maxLength={500} /></div>
-              <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)} name="website" />
-              <button className="btn btn-wa" style={{ width: '100%' }} disabled={busy}><Icon.wa /> {busy ? t.sending : t.send}</button>
+                  <div className="quick">
+                    {[2, 4, 6, 8, 12].map((n) => <button type="button" key={n} aria-pressed={guests === n} onClick={() => setGuests(n)}>{n}</button>)}
+                  </div>
+                  {guests > cfg.max_party_online && <p className="hint">{t.bigGroup}</p>}
+                </>
+              )}
+              {step === 2 && (
+                <>
+                  <h3 className="wz-q">{t.tableQ}</h3>
+                  {areas.length > 1 && (
+                    <div className="area-tabs opts">
+                      {areas.map((a) => <button type="button" key={a.id} aria-pressed={areaId === a.id} onClick={() => setAreaId(a.id)}>{tr(a.name, lang)}</button>)}
+                    </div>
+                  )}
+                  {areas.filter((a) => a.id === areaId).map((a) => (
+                    <FloorPlan key={a.id} area={a} tables={tables.filter((tb) => tb.area_id === a.id)} lang={lang}
+                      state={(tb) => (tb.id === tableId ? 'sel' : taken.has(tb.id) ? 'taken' : fits(tb) ? 'free' : 'small')}
+                      onPick={(tb) => { setTableId(tb.id); setNoPref(false); }} busy={loadingPlan} />
+                  ))}
+                  <div className="legend"><span><i />{t.free}</span><span><i className="t" />{t.taken}</span><span><i className="s" />{t.selected}</span></div>
+                  <label className="notable">
+                    <input type="checkbox" checked={noPref} onChange={(e) => { setNoPref(e.target.checked); if (e.target.checked) setTableId(null); }} disabled={tooBig} />
+                    {t.noTable}
+                  </label>
+                  {tooBig && <p className="hint">{t.bigGroup}</p>}
+                </>
+              )}
+              {step === 3 && (
+                <>
+                  <h3 className="wz-q">{t.detailsQ}</h3>
+                  <div className="fld"><label htmlFor="bk-name">{t.name}</label><input id="bk-name" className="inp" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={80} required /></div>
+                  <div className="fld"><label htmlFor="bk-phone">{t.phone}</label><input id="bk-phone" className="inp" value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" autoComplete="tel" inputMode="tel" maxLength={30} required /></div>
+                  <div className="fld"><label htmlFor="bk-note">{t.note}</label><textarea id="bk-note" className="inp" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t.notePh} maxLength={500} /></div>
+                  <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)} name="website" />
+                  <button className="btn btn-wa wz-send" disabled={busy}><Icon.wa /> {busy ? t.sending : t.send}</button>
+                </>
+              )}
               {error && <p className="err" role="alert">{error}</p>}
+            </div>
+
+            <div className="wz-foot">
+              <div className="wz-sum" aria-live="polite">
+                <b>{dateLabel} · {seating}</b>
+                <span>{guests === 1 ? t.guest1 : fill(t.guestsN, { n: guests })}{step >= 2 ? ` · ${selected ? `${t.waTable} ${selected.label}` : noPref ? t.anyTable : ''}` : ''}{isLive(days[day]) ? ` · ♪ ${t.liveNight} ${settings.live.time}` : ''}</span>
+              </div>
+              {step > 0 && <button type="button" className="btn btn-ghost" onClick={() => go(step - 1)}>{t.back}</button>}
+              {step < 3 && <button type="button" className="btn btn-sea" onClick={nextStep}>{t.next}</button>}
             </div>
           </form>
         )}

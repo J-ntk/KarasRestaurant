@@ -82,17 +82,32 @@ Open `karasrestaurant.store/admin` on the phone, log in, then "Add to Home Scree
   tables to join them for a big group.
 - **Tables**: drag tables to arrange the floor plan; tap one to change seats, shape or name.
   Add areas (Seafront, Inside...) and tables. Untick "Bookable online" for tables kept for walk-ins.
+- **Reviews**: copy good Google reviews (name, stars, text, language, month) word for word;
+  each one hangs as a postcard on the site. The Google score and count are set here too.
 - **Gallery**: upload photos or videos from the phone, or paste an Instagram reel link.
   "Top" puts a video in the hero arch.
 - **Menu**: edit dishes in 4 languages, prices, allergens, hide a dish.
 - **Live music**: days, time, text and poster of the live-show pop-up.
 - **Settings**: seating times, WhatsApp number, how far ahead guests can book, Google rating.
 
+## Updating the database later
+
+`db/schema.sql` only adds what is missing (`create table if not exists`), so after an update
+that adds a table (for example `reviews`), paste the whole file into the Neon SQL Editor again.
+It does not touch existing data.
+
+## Outside services
+
+The site loads nothing from other companies at runtime except: the photos still on Framer's
+CDN until step 6 is done, and an Instagram reel's own player when a guest taps a reel.
+No chat widget, no review widget, no map embed; fonts are bundled with the site.
+
 ## Still to check
 
 - The Romanian and Turkish menu texts were translated by Claude: a native speaker should read them.
 - The sample floor plan (30 tables in 3 areas) is a placeholder: Fatih arranges the real one in **Tables**.
 - The admin is in English.
+- No reviews are filled in: Fatih adds real ones in **Reviews** (the site never shows made-up reviews).
 
 ## Local development
 

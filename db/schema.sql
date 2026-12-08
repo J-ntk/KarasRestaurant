@@ -172,6 +172,19 @@ create table if not exists media (
   created_at timestamptz not null default now()
 );
 
+-- Guest reviews Fatih copies from Google (shown as postcards) ---------------
+create table if not exists reviews (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(name) between 1 and 60),
+  lang text not null default 'en',
+  stars int not null default 5 check (stars between 1 and 5),
+  text text not null check (char_length(text) between 1 and 600),
+  date text check (char_length(date) <= 20),
+  sort int not null default 0,
+  visible boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
 -- Failed admin logins, to slow down password guessing ------------------------
 create table if not exists login_failures (
   ip text not null,

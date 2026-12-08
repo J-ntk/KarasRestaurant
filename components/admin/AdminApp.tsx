@@ -9,12 +9,14 @@ import { GalleryAdmin } from './GalleryAdmin';
 import { MenuAdmin } from './MenuAdmin';
 import { LiveAdmin } from './LiveAdmin';
 import { SettingsAdmin } from './SettingsAdmin';
+import { ReviewsAdmin } from './ReviewsAdmin';
 
 const TABS = [
   ['bookings', '📅', 'Bookings'],
   ['floor', '🪑', 'Tables'],
   ['gallery', '🖼️', 'Gallery'],
   ['menu', '📖', 'Menu'],
+  ['reviews', '⭐', 'Reviews'],
   ['live', '🎵', 'Live music'],
   ['settings', '⚙️', 'Settings'],
 ] as const;
@@ -89,6 +91,7 @@ export function AdminApp() {
         {tab === 'floor' && <FloorEditor areas={areas} tables={tables} reload={loadFloor} />}
         {tab === 'gallery' && <GalleryAdmin />}
         {tab === 'menu' && <MenuAdmin />}
+        {tab === 'reviews' && <ReviewsAdmin settings={settings} reload={loadFloor} />}
         {tab === 'live' && <LiveAdmin settings={settings} reload={loadFloor} />}
         {tab === 'settings' && <SettingsAdmin settings={settings} reload={loadFloor} />}
       </div>

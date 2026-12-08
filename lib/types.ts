@@ -12,11 +12,12 @@ export type Booking = { id: string; ref: string; date: string; seating: string; 
 export type Settings = {
   booking: { enabled: boolean; seatings: string[]; whatsapp: string; max_days_ahead: number; max_party_online: number };
   live: { enabled: boolean; popup: boolean; days: number[]; time: string; place: string; title: L10n; text: L10n; poster_url: string | null };
-  reviews: { rating: number; count: number; shapo_id: string; google_url: string };
+  reviews: { rating: number; count: number; google_url: string; shapo_id?: string };
   contact: { phone: string; lat: number; lng: number; facebook: string; instagram: string; tiktok: string };
   menu_pages: Record<string, string[]>;
 };
 
-export type SiteData = { categories: Category[]; items: MenuItem[]; areas: Area[]; tables: DiningTable[]; media: Media[]; settings: Settings; live: boolean };
+export type Review = { id: string; name: string; lang: string; stars: number; text: string; date: string | null; sort: number; visible: boolean };
+export type SiteData = { categories: Category[]; items: MenuItem[]; areas: Area[]; tables: DiningTable[]; media: Media[]; reviews: Review[]; settings: Settings; live: boolean };
 
 export const tr = (v: L10n | null | undefined, lang: Lang) => (v ? v[lang] || v.en || Object.values(v)[0] || '' : '');
