@@ -2,7 +2,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { tr, type Area, type DiningTable, type Lang, type Settings } from '@/lib/types';
 import { DICT, LOCALE, fill } from '@/lib/i18n';
-import { getBrowserClient } from '@/lib/supabase';
 import { FloorPlan } from './FloorPlan';
 import { Icon } from '../icons';
 
@@ -37,15 +36,17 @@ export function Booking({ lang, areas, tables, settings, live }: { lang: Lang; a
 
   // Which tables are already held for this evening and time.
   useEffect(() => {
-    const sb = getBrowserClient();
-    if (!sb || !live) { setTaken(new Set()); return; }
+    if (!live) { setTaken(new Set()); return; }
     const id = ++reqId.current;
     setLoadingPlan(true);
-    sb.rpc('public_availability', { p_date: date, p_seating: seating }).then(({ data, error: e }) => {
-      if (id !== reqId.current) return;
-      setLoadingPlan(false);
-      if (!e) setTaken(new Set(((data as string[]) || []).map(String)));
-    });
+    fetch(`/api/availability?date=${date}&seating=${encodeURIComponent(seating)}`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { taken?: string[] } | null) => {
+        if (id !== reqId.current) return;
+        setLoadingPlan(false);
+        if (j?.taken) setTaken(new Set(j.taken.map(String)));
+      })
+      .catch(() => { if (id === reqId.current) setLoadingPlan(false); });
   }, [date, seating, live]);
 
   const fits = (tb: DiningTable) => tb.seats >= guests && tb.seats <= Math.max(guests + 4, guests * 2);
@@ -90,21 +91,24 @@ export function Booking({ lang, areas, tables, settings, live }: { lang: Lang; a
     const win = window.open('', '_blank');
     setBusy(true);
     let ref = Math.random().toString(36).slice(2, 8).toUpperCase();
-    const sb = getBrowserClient();
-    if (sb && live) {
-      const { data, error: err } = await sb.rpc('create_booking', {
-        p_date: date, p_seating: seating, p_guests: guests, p_name: name.trim(), p_phone: phone.trim(),
-        p_note: note.trim(), p_table_id: noPref ? null : tableId, p_lang: lang,
-      });
-      if (err) {
+    if (live) {
+      let code = 'generic';
+      try {
+        const r = await fetch('/api/book', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ date, seating, guests, name: name.trim(), phone: phone.trim(), note: note.trim(), table_id: noPref ? null : tableId, lang }),
+        });
+        const j = (await r.json().catch(() => ({}))) as { ref?: string; error?: string };
+        if (r.ok && j.ref) { ref = String(j.ref); code = ''; } else code = j.error && j.error in t.errors ? j.error : 'generic';
+      } catch { code = 'generic'; }
+      if (code) {
         win?.close();
         setBusy(false);
-        const code = Object.keys(t.errors).find((k) => err.message.includes(k)) || 'generic';
         setError(t.errors[code]);
         if (code === 'table_taken') { setTableId(null); setTaken((s) => new Set([...s, tableId || ''])); }
         return;
       }
-      ref = String(data);
     }
     const url = waUrl(ref);
     if (win) win.location.href = url; else window.location.href = url;

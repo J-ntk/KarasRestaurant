@@ -1,7 +1,6 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
-import type { Session } from '@supabase/supabase-js';
-import { getBrowserClient } from '@/lib/supabase';
+import { adminDb } from '@/lib/adminDb';
 import type { Area, DiningTable, Settings } from '@/lib/types';
 import { AdminCtx, useToast } from './ui';
 import { Bookings } from './Bookings';
@@ -22,28 +21,27 @@ const TABS = [
 type Tab = (typeof TABS)[number][0];
 
 export function AdminApp() {
-  const sb = getBrowserClient();
+  const sb = adminDb;
   const { toast, node } = useToast();
-  const [session, setSession] = useState<Session | null>(null);
-  const [ready, setReady] = useState(false);
-  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const [state, setState] = useState<'loading' | 'unconfigured' | 'out' | 'in'>('loading');
   const [tab, setTab] = useState<Tab>('bookings');
   const [areas, setAreas] = useState<Area[]>([]);
   const [tables, setTables] = useState<DiningTable[]>([]);
   const [settings, setSettings] = useState<Partial<Settings>>({});
   const [pending, setPending] = useState(0);
 
+  const check = useCallback(async () => {
+    const j = await fetch('/api/admin/session', { cache: 'no-store' }).then((r) => r.json()).catch(() => null);
+    if (!j) return setState('out');
+    setState(!j.configured ? 'unconfigured' : j.ok ? 'in' : 'out');
+  }, []);
+  useEffect(() => { check(); }, [check]);
   useEffect(() => {
-    if (!sb) { setReady(true); return; }
-    sb.auth.getSession().then(({ data }) => { setSession(data.session); setReady(true); });
-    const { data } = sb.auth.onAuthStateChange((_e, s) => setSession(s));
-    return () => data.subscription.unsubscribe();
-  }, [sb]);
-
-  useEffect(() => {
-    if (!sb || !session) { setIsAdmin(null); return; }
-    sb.from('admins').select('user_id').eq('user_id', session.user.id).maybeSingle().then(({ data }) => setIsAdmin(!!data));
-  }, [sb, session]);
+    const out = () => setState('out');
+    window.addEventListener('karas-signed-out', out);
+    return () => window.removeEventListener('karas-signed-out', out);
+  }, []);
+  const signOut = async () => { await fetch('/api/admin/session', { method: 'DELETE' }); setState('out'); };
 
   const loadFloor = useCallback(async () => {
     if (!sb) return;
@@ -57,28 +55,18 @@ export function AdminApp() {
     setSettings(Object.fromEntries((s.data || []).map((r: { key: string; value: unknown }) => [r.key, r.value])));
   }, [sb]);
 
-  useEffect(() => { if (isAdmin) loadFloor(); }, [isAdmin, loadFloor]);
+  useEffect(() => { if (state === 'in') loadFloor(); }, [state, loadFloor]);
 
-  if (!ready) return <div className="ad"><p className="muted">Loading…</p></div>;
-  if (!sb) {
+  if (state === 'loading') return <div className="ad"><p className="muted">Loading…</p></div>;
+  if (state === 'unconfigured') {
     return (
       <div className="ad login card">
         <h1 style={{ fontSize: 24 }}>Admin is not connected yet</h1>
-        <p className="muted">Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to the site&apos;s environment, then redeploy. The setup steps are in SETUP.md in the repository.</p>
+        <p className="muted">Connect the database and set ADMIN_PASSWORD (at least 8 characters) in the site&apos;s environment on Vercel, then redeploy. The steps are in SETUP.md in the repository.</p>
       </div>
     );
   }
-  if (!session) return <Login />;
-  if (isAdmin === null) return <div className="ad"><p className="muted">Checking your account…</p></div>;
-  if (!isAdmin) {
-    return (
-      <div className="ad login card">
-        <h1 style={{ fontSize: 22 }}>This account has no admin access</h1>
-        <p className="muted">Signed in as {session.user.email}. Ask Jntk to add this account as an admin.</p>
-        <button className="b" onClick={() => sb.auth.signOut()}>Sign out</button>
-      </div>
-    );
-  }
+  if (state === 'out') return <Login onIn={() => setState('in')} />;
 
   return (
     <AdminCtx.Provider value={{ sb, toast }}>
@@ -87,7 +75,7 @@ export function AdminApp() {
           <h1>Karas admin</h1>
           <span className="sp" />
           <a className="b sm" href="/" target="_blank" rel="noopener noreferrer">View site</a>
-          <button className="b sm" onClick={() => sb.auth.signOut()}>Sign out</button>
+          <button className="b sm" onClick={signOut}>Sign out</button>
         </div>
         <nav className="tabs" aria-label="Admin sections">
           {TABS.map(([id, icon, label]) => (
@@ -109,9 +97,7 @@ export function AdminApp() {
   );
 }
 
-function Login() {
-  const sb = getBrowserClient()!;
-  const [email, setEmail] = useState('');
+function Login({ onIn }: { onIn: () => void }) {
   const [password, setPassword] = useState('');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
@@ -119,15 +105,17 @@ function Login() {
     e.preventDefault();
     setBusy(true);
     setErr('');
-    const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password });
+    const r = await fetch('/api/admin/session', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password }) }).catch(() => null);
     setBusy(false);
-    if (error) setErr('Wrong email or password.');
+    if (r?.ok) return onIn();
+    const code = r ? (await r.json().catch(() => ({}))).error : 'offline';
+    setErr(code === 'too_many' ? 'Too many wrong tries. Wait 15 minutes and try again.' : code === 'offline' ? 'No connection. Check the internet.' : 'Wrong password.');
   }
   return (
     <form className="ad login card" onSubmit={go}>
       <h1 style={{ fontSize: 26, margin: '0 0 12px', fontFamily: 'var(--font-dm), serif', fontWeight: 400 }}>Karas admin</h1>
-      <label className="f" style={{ marginBottom: 10 }}>Email<input className="in" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
-      <label className="f" style={{ marginBottom: 14 }}>Password<input className="in" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
+      <input type="text" name="username" autoComplete="username" value="karas" readOnly hidden />
+      <label className="f" style={{ marginBottom: 14 }}>Password<input className="in" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required autoFocus /></label>
       <button className="b p" style={{ width: '100%' }} disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
       {err && <p className="err">{err}</p>}
     </form>

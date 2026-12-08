@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { Settings } from '@/lib/types';
+import { uploadFile } from '@/lib/adminDb';
 import { useAdmin, L10nFields } from './ui';
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -17,10 +18,14 @@ export function LiveAdmin({ settings, reload }: { settings: Partial<Settings>; r
     if (!f) return;
     setBusy(true);
     const path = `posters/${crypto.randomUUID()}.${(f.name.split('.').pop() || 'jpg').toLowerCase()}`;
-    const up = await sb.storage.from('media').upload(path, f, { contentType: f.type, cacheControl: '31536000' });
-    setBusy(false);
-    if (up.error) return toast(up.error.message);
-    setV({ ...v!, poster_url: sb.storage.from('media').getPublicUrl(path).data.publicUrl });
+    try {
+      const url = await uploadFile(path, f, f.type || 'image/jpeg');
+      setV({ ...v!, poster_url: url });
+    } catch (e) {
+      toast((e as Error).message || 'Upload failed');
+    } finally {
+      setBusy(false);
+    }
   }
   async function save() {
     const { error } = await sb.from('settings').upsert({ key: 'live', value: v, updated_at: new Date().toISOString() });

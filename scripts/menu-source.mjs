@@ -1,5 +1,5 @@
 // Source of the seeded menu, transcribed from the printed Karas menu (Greek / English pages).
-// Run `node scripts/build-seed.mjs` to regenerate lib/seed/menu.json and supabase/seed.sql.
+// Run `node scripts/build-seed.mjs` to regenerate lib/seed/seed.json and db/seed.sql.
 // Romanian and Turkish texts are translations made for the new site: ask the restaurant to proofread them.
 
 // Ingredient dictionary: key -> [en, el, ro, tr, allergen?]

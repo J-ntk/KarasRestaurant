@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Media } from '@/lib/types';
 import { igEmbed } from '../site/Gallery';
+import { removeFile, uploadFile } from '@/lib/adminDb';
 import { useAdmin } from './ui';
 
 const MAX_VIDEO = 50 * 1024 * 1024;
@@ -46,10 +47,11 @@ export function GalleryAdmin() {
       const body = isVideo ? f : await shrink(f);
       const ext = isVideo ? (f.name.split('.').pop() || 'mp4').toLowerCase() : 'jpg';
       const path = `${isVideo ? 'videos' : 'photos'}/${crypto.randomUUID()}.${ext}`;
-      const up = await sb.storage.from('media').upload(path, body, { contentType: isVideo ? f.type : 'image/jpeg', cacheControl: '31536000' });
-      if (up.error) { toast(up.error.message); continue; }
-      const url = sb.storage.from('media').getPublicUrl(path).data.publicUrl;
-      const { error } = await sb.from('media').insert({ kind: isVideo ? 'video' : 'photo', url, storage_path: path, sort: sort--, visible: true });
+      let url: string;
+      try {
+        url = await uploadFile(path, body, isVideo ? f.type || 'video/mp4' : 'image/jpeg', (pct) => setBusy(`Uploading ${i + 1} of ${files.length}… ${Math.round(pct)}%`));
+      } catch (e) { toast((e as Error).message || 'Upload failed'); continue; }
+      const { error } = await sb.from('media').insert({ kind: isVideo ? 'video' : 'photo', url, storage_path: url, sort: sort--, visible: true });
       if (error) toast(error.message);
     }
     setBusy('');
@@ -84,7 +86,7 @@ export function GalleryAdmin() {
   }
   async function remove(m: Media) {
     if (!window.confirm('Delete this from the gallery? This cannot be undone.')) return;
-    if (m.storage_path) await sb.storage.from('media').remove([m.storage_path]);
+    if (m.storage_path) await removeFile(m.storage_path);
     await sb.from('media').delete().eq('id', m.id);
     load();
   }

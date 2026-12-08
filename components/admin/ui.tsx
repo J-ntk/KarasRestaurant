@@ -1,10 +1,10 @@
 'use client';
 import { createContext, useCallback, useContext, useState } from 'react';
-import type { SupabaseClient } from '@supabase/supabase-js';
+import type { AdminDb } from '@/lib/adminDb';
 import { LANGS, type L10n } from '@/lib/types';
 import { LANG_SHORT } from '@/lib/i18n';
 
-type Ctx = { sb: SupabaseClient; toast: (msg: string) => void };
+type Ctx = { sb: AdminDb; toast: (msg: string) => void };
 export const AdminCtx = createContext<Ctx | null>(null);
 export const useAdmin = () => useContext(AdminCtx)!;
 

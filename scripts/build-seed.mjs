@@ -1,5 +1,5 @@
-// Builds lib/seed/seed.json (used by the site when Supabase is not configured yet)
-// and supabase/seed.sql (first data for the database). Run: node scripts/build-seed.mjs
+// Builds lib/seed/seed.json (used by the site when the database is not connected yet)
+// and db/seed.sql (first data for the database). Run: node scripts/build-seed.mjs
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { ING, CATS, ITEMS } from './menu-source.mjs';
@@ -75,6 +75,6 @@ for (const c of categories) sql += `insert into menu_categories(id, slug, name, 
 for (const i of items) sql += `insert into menu_items(id, category_id, name, description, allergens, price, ask_price, sort, visible) values (${q(i.id)}, ${q(i.category_id)}, ${j(i.name)}, ${j(i.description)}, ${arr(i.allergens)}, null, ${i.ask_price}, ${i.sort}, true) on conflict do nothing;\n`;
 for (const m of media) sql += `insert into media(id, kind, url, caption, sort, visible, featured) values (${q(m.id)}, ${q(m.kind)}, ${q(m.url)}, null, ${m.sort}, true, ${m.featured}) on conflict do nothing;\n`;
 sql += 'commit;\n';
-mkdirSync('supabase', { recursive: true });
-writeFileSync('supabase/seed.sql', sql);
+mkdirSync('db', { recursive: true });
+writeFileSync('db/seed.sql', sql);
 console.log(`seed: ${categories.length} categories, ${items.length} items, ${areas.length} areas, ${tables.length} tables, ${media.length} media`);

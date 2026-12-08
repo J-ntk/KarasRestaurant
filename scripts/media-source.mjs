@@ -1,5 +1,5 @@
 // Photos and video already published on the old Framer site (karasrestaurant.store).
-// They stay on Framer's CDN until `npm run import-media` copies them into Supabase Storage.
+// They stay on Framer's CDN until `npm run import-media` copies them into Vercel Blob.
 const F = 'https://framerusercontent.com/images/';
 export const LOGO = F + 'kkpInAo0SQ9xwkl3xdwQjjpzdQ.png';
 export const HERO_PHOTO = F + 'wR94xdmt3fokGFQD2SNcSdb14.jpg';

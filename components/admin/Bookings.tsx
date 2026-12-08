@@ -45,8 +45,11 @@ export function Bookings({ areas, tables, settings, onPending }: { areas: Area[]
 
   useEffect(() => { load(); }, [load]);
   useEffect(() => {
-    const ch = sb.channel('bookings-admin').on('postgres_changes', { event: '*', schema: 'public', table: 'bookings' }, () => load()).subscribe();
-    return () => { sb.removeChannel(ch); };
+    // New requests show up within 20 seconds, and straight away when the phone comes back to the page.
+    const tick = () => { if (document.visibilityState === 'visible') load(); };
+    const timer = window.setInterval(tick, 20000);
+    document.addEventListener('visibilitychange', tick);
+    return () => { window.clearInterval(timer); document.removeEventListener('visibilitychange', tick); };
   }, [sb, load]);
 
   async function setStatus(b: Booking, status: Booking['status']) {

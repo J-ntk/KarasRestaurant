@@ -45,8 +45,10 @@ textarea.in { min-height: 70px; resize: vertical; }
 .bk.declined, .bk.cancelled { opacity: .65; }
 .bk h3 { margin: 0; font-size: 18px; }
 .bk .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--muted); margin: 6px 0 10px; }
-.plan-ed { position: relative; background: #eef5fa; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; touch-action: none; user-select: none; }
-.plan-ed svg { display: block; width: 100%; height: auto; }
+.plan-ed { position: relative; background: #eef5fa; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; user-select: none; }
+.plan-ed svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.plan-ed .t { touch-action: none; }
+@media (min-width: 700px) { .plan-ed svg { min-width: 0; } }
 .plan-ed .t rect, .plan-ed .t circle { fill: #fff; stroke: #6f7a45; stroke-width: 2.5; }
 .plan-ed .t.off rect, .plan-ed .t.off circle { fill: #f1ede6; stroke: #c9bfae; stroke-dasharray: 6 4; }
 .plan-ed .t.busy rect, .plan-ed .t.busy circle { fill: #e9e4da; stroke: #c9bfae; }

@@ -1,19 +1,9 @@
--- Karas Restaurant database. Paste into Supabase > SQL Editor and run once, then run seed.sql.
--- Public visitors can read the menu, gallery, floor plan and settings, and can create a booking
--- only through create_booking(). Everything else needs an admin (a row in public.admins).
+-- Karas Restaurant database (PostgreSQL, e.g. Neon from the Vercel dashboard).
+-- Run once: Neon console > SQL Editor > paste this file, then db/seed.sql.
+-- Only the site's server talks to the database: visitors book through create_booking(),
+-- and everything else goes through the password-protected admin API.
 
 create extension if not exists pgcrypto;
-
--- Admins -----------------------------------------------------------------
-create table if not exists admins (
-  user_id uuid primary key references auth.users on delete cascade,
-  created_at timestamptz not null default now()
-);
-
-create or replace function is_admin() returns boolean
-language sql stable security definer set search_path = public as $$
-  select exists (select 1 from admins where user_id = auth.uid())
-$$;
 
 -- Settings (booking rules, live shows, reviews, contact) ------------------
 create table if not exists settings (
@@ -81,7 +71,7 @@ create table if not exists booking_tables (
 
 -- AFTER trigger: the booking row must exist before booking_tables can point at it.
 create or replace function sync_booking_tables_after() returns trigger
-language plpgsql security definer set search_path = public as $$
+language plpgsql as $$
 begin
   delete from booking_tables where booking_id = new.id;
   if new.status in ('pending', 'accepted') and coalesce(array_length(new.table_ids, 1), 0) > 0 then
@@ -101,7 +91,7 @@ create trigger bookings_touch before update on bookings for each row execute fun
 
 -- Which tables are taken for an evening + seating (no guest details).
 create or replace function public_availability(p_date date, p_seating text)
-returns setof uuid language sql stable security definer set search_path = public as $$
+returns setof uuid language sql stable as $$
   select table_id from booking_tables where date = p_date and seating = p_seating
 $$;
 
@@ -110,7 +100,7 @@ create or replace function create_booking(
   p_date date, p_seating text, p_guests int, p_name text, p_phone text,
   p_note text, p_table_id uuid, p_lang text
 ) returns text
-language plpgsql security definer set search_path = public as $$
+language plpgsql as $$
 declare
   cfg jsonb;
   today date := (now() at time zone 'Europe/Athens')::date;
@@ -146,9 +136,6 @@ begin
   return new_ref;
 end $$;
 
-revoke all on function create_booking(date, text, int, text, text, text, uuid, text) from public;
-grant execute on function create_booking(date, text, int, text, text, text, uuid, text) to anon, authenticated;
-grant execute on function public_availability(date, text) to anon, authenticated;
 
 -- Menu --------------------------------------------------------------------
 create table if not exists menu_categories (
@@ -185,56 +172,9 @@ create table if not exists media (
   created_at timestamptz not null default now()
 );
 
--- Row level security -------------------------------------------------------
-alter table admins enable row level security;
-alter table settings enable row level security;
-alter table areas enable row level security;
-alter table dining_tables enable row level security;
-alter table bookings enable row level security;
-alter table booking_tables enable row level security;
-alter table menu_categories enable row level security;
-alter table menu_items enable row level security;
-alter table media enable row level security;
-
-drop policy if exists "own admin row" on admins;
-create policy "own admin row" on admins for select using (user_id = auth.uid());
-
-do $$
-declare t text;
-begin
-  foreach t in array array['settings', 'areas', 'dining_tables', 'menu_categories', 'menu_items', 'media'] loop
-    execute format('drop policy if exists "public read" on %I', t);
-    execute format('drop policy if exists "admin write" on %I', t);
-    execute format('create policy "admin write" on %I for all using (is_admin()) with check (is_admin())', t);
-  end loop;
-end $$;
-create policy "public read" on settings for select using (true);
-create policy "public read" on areas for select using (true);
-create policy "public read" on dining_tables for select using (true);
-create policy "public read" on menu_categories for select using (visible or is_admin());
-create policy "public read" on menu_items for select using (visible or is_admin());
-create policy "public read" on media for select using (visible or is_admin());
-
-drop policy if exists "admin all" on bookings;
-create policy "admin all" on bookings for all using (is_admin()) with check (is_admin());
-drop policy if exists "admin read" on booking_tables;
-create policy "admin read" on booking_tables for select using (is_admin());
-
--- Storage bucket for uploads from the admin page ---------------------------
-insert into storage.buckets (id, name, public, file_size_limit)
-values ('media', 'media', true, 52428800)
-on conflict (id) do nothing;
-
-drop policy if exists "media public read" on storage.objects;
-create policy "media public read" on storage.objects for select using (bucket_id = 'media');
-drop policy if exists "media admin insert" on storage.objects;
-create policy "media admin insert" on storage.objects for insert with check (bucket_id = 'media' and is_admin());
-drop policy if exists "media admin update" on storage.objects;
-create policy "media admin update" on storage.objects for update using (bucket_id = 'media' and is_admin());
-drop policy if exists "media admin delete" on storage.objects;
-create policy "media admin delete" on storage.objects for delete using (bucket_id = 'media' and is_admin());
-
--- Live updates for the admin bookings list
-do $$ begin
-  alter publication supabase_realtime add table bookings;
-exception when others then null; end $$;
+-- Failed admin logins, to slow down password guessing ------------------------
+create table if not exists login_failures (
+  ip text not null,
+  at timestamptz not null default now()
+);
+create index if not exists login_failures_ip on login_failures (ip, at);
