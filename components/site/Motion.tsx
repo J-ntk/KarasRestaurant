@@ -71,7 +71,7 @@ export function Motion() {
         // Parallax on big screens only (phones stay light).
         mm.add('(min-width: 900px)', () => {
           gsap.fromTo('.arch img, .arch video', { yPercent: -4 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-          gsap.fromTo('.story-img img', { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.story-img', start: 'top bottom', end: 'bottom top', scrub: true } });
+          if (document.querySelector('.story-img')) gsap.fromTo('.story-img img', { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.story-img', start: 'top bottom', end: 'bottom top', scrub: true } });
           gsap.to('.hero .bloom', { y: -40, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
         });
       });

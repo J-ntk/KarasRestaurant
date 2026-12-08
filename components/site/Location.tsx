@@ -1,3 +1,4 @@
+import { Decor } from './Decor';
 import type { Lang, Settings } from '@/lib/types';
 import { DICT } from '@/lib/i18n';
 import { Icon } from '../icons';
@@ -6,7 +7,7 @@ export function Location({ lang, contact, whatsapp }: { lang: Lang; contact: Set
   const t = DICT[lang];
   const q = `${contact.lat},${contact.lng}`;
   return (
-    <section className="sec" id="location">
+    <section data-anim className="sec" id="location"><Decor kind="shutter" side="left" />
       <div className="wrap loc">
         <a className="map" data-reveal data-anim href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noopener noreferrer" aria-label={`${t.location.directions}: Karas, New Port, Limenas`}>
           <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">

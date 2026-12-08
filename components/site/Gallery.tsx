@@ -1,4 +1,5 @@
 'use client';
+import { Decor } from './Decor';
 import { Icon } from '../icons';
 import { useEffect, useRef, useState } from 'react';
 import type { Lang, Media } from '@/lib/types';
@@ -43,7 +44,7 @@ export function Gallery({ lang, media }: { lang: Lang; media: Media[] }) {
   const shape = (i: number) => (i % 9 === 0 ? 'big' : i % 9 === 5 ? 'tall' : '');
   const cur = open !== null ? items[open] : null;
   return (
-    <section className="sec" id="gallery">
+    <section data-anim className="sec" id="gallery"><Decor kind="pot" side="right" />
       <div className="wrap">
         <div className="sec-head"><h2 data-split>{t.title}</h2><p data-reveal>{t.sub}</p></div>
         <div className="gal">

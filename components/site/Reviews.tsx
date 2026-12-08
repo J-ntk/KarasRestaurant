@@ -1,4 +1,5 @@
 'use client';
+import { Decor } from './Decor';
 import { Icon, Stars } from '../icons';
 import { useEffect, useRef, useState } from 'react';
 import type { Lang, Review, Settings } from '@/lib/types';
@@ -40,7 +41,7 @@ export function Reviews({ lang, rating, reviews }: { lang: Lang; rating: Setting
   }, [inView, rating.rating]);
 
   return (
-    <section className={`sec tint rev ${seen ? 'seen' : ''} ${inView ? 'on' : ''}`} id="reviews" ref={box} data-anim>
+    <section className={`sec tint rev ${seen ? 'seen' : ''} ${inView ? 'on' : ''}`} id="reviews" ref={box} data-anim><Decor kind="vine" side="left" />
       <div className="wrap">
         <div className="rev-head">
           <div className="sec-head" style={{ marginBottom: 0 }}>

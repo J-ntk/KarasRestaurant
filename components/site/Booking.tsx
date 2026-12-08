@@ -1,4 +1,5 @@
 'use client';
+import { Decor } from './Decor';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { tr, type Area, type DiningTable, type Lang, type Settings } from '@/lib/types';
 import { DICT, LOCALE, fill } from '@/lib/i18n';
@@ -138,13 +139,13 @@ export function Booking({ lang, areas, tables, settings, live }: { lang: Lang; a
 
   if (!cfg.enabled) {
     return (
-      <section className="sec" id="book"><div className="wrap"><div className="sec-head"><h2>{t.title}</h2><p>{t.closed}</p></div>
+      <section data-anim className="sec" id="book"><Decor kind="vine" side="left" /><div className="wrap"><div className="sec-head"><h2>{t.title}</h2><p>{t.closed}</p></div>
         <a className="btn btn-wa" href={`https://wa.me/${cfg.whatsapp.replace(/\D/g, '')}`}><Icon.wa /> WhatsApp</a></div></section>
     );
   }
 
   return (
-    <section className="sec" id="book">
+    <section data-anim className="sec" id="book"><Decor kind="vine" side="left" />
       <div className="wrap">
         <div className="sec-head">
           <h2 data-split>{t.title}</h2>

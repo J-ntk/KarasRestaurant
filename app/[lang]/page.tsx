@@ -17,7 +17,12 @@ export const revalidate = 60;
 
 const LOGO = '/logo.png';
 const HERO_POSTER = 'https://framerusercontent.com/images/c5S6RGlrPh9VsHOIJU03weWPnA.jpeg';
-const STORY_PHOTO = 'https://framerusercontent.com/images/wR94xdmt3fokGFQD2SNcSdb14.jpg';
+// Scroll story: the sign, a dish, guests at the tables.
+const STORY_PHOTOS = [
+  'https://framerusercontent.com/images/wR94xdmt3fokGFQD2SNcSdb14.jpg',
+  'https://framerusercontent.com/images/IhfheKG93fgnN1zKB4EWfZM0SYg.jpeg',
+  'https://framerusercontent.com/images/JQBdCN3YGZjbqDEfyQhs04ljFQs.jpeg',
+];
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const lang = (await params).lang as Lang;
@@ -37,7 +42,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <Nav lang={lang} logo={LOGO} contact={s.contact} whatsapp={s.booking.whatsapp} />
       <main>
         <Hero lang={lang} data={data} photo={HERO_POSTER} />
-        <Story lang={lang} photo={STORY_PHOTO} />
+        <Story lang={lang} photos={STORY_PHOTOS} />
         <MenuSection lang={lang} categories={data.categories} items={data.items} pages={s.menu_pages || {}} />
         <Booking lang={lang} areas={data.areas} tables={data.tables} settings={s} live={data.live} />
         <Gallery lang={lang} media={data.media.filter((m) => !(m.kind === 'video' && m.featured))} />

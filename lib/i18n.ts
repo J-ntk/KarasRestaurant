@@ -16,6 +16,7 @@ const en = {
   },
   story: {
     title: 'A Limenas tradition',
+    ch: [['The harbour', 'Tables facing the sea'], ['The kitchen', 'What guests come back for'], ['At the table', 'Ask us about']] as [string, string][],
     p1: 'Karas has kept Greek kitchen traditions alive on the Thassos waterfront for years, with locally sourced ingredients, friendly service and tables facing the sea.',
     p2: 'Grilled octopus, shrimp saganaki and the fish of the day are what people come back for. Tradition first, while the menu keeps growing with the guests who return every summer.',
     sig: [['Grilled octopus', 'house favourite'], ['Shrimp saganaki', 'with feta and ouzo'], ['Fresh fish', 'ask what came in today']],
@@ -106,6 +107,7 @@ const el: Dict = {
   },
   story: {
     title: 'Μια παράδοση του Λιμένα',
+    ch: [['Το λιμάνι', 'Τραπέζια δίπλα στο κύμα'], ['Η κουζίνα', 'Αυτά για τα οποία επιστρέφουν'], ['Στο τραπέζι', 'Ρωτήστε μας για']] as [string, string][],
     p1: 'Ο Καράς κρατά ζωντανή την ελληνική κουζίνα στην παραλία της Θάσου εδώ και χρόνια, με ντόπια υλικά, φιλική εξυπηρέτηση και τραπέζια δίπλα στη θάλασσα.',
     p2: 'Χταπόδι σχάρας, γαρίδες σαγανάκι και το ψάρι της ημέρας είναι αυτά για τα οποία επιστρέφουν οι επισκέπτες. Πρώτα η παράδοση, με ένα μενού που μεγαλώνει μαζί με τους πελάτες κάθε καλοκαίρι.',
     sig: [['Χταπόδι σχάρας', 'το αγαπημένο μας'], ['Γαρίδες σαγανάκι', 'με φέτα και ούζο'], ['Φρέσκο ψάρι', 'ρωτήστε τι ήρθε σήμερα']],
@@ -194,6 +196,7 @@ const ro: Dict = {
   },
   story: {
     title: 'O tradiție din Limenas',
+    ch: [['Portul', 'Mese cu fața la mare'], ['Bucătăria', 'Pentru ce revin oaspeții'], ['La masă', 'Întrebați-ne despre']] as [string, string][],
     p1: 'De ani de zile, Karas păstrează vie bucătăria grecească pe malul mării din Thassos, cu ingrediente locale, servire prietenoasă și mese cu vedere la mare.',
     p2: 'Caracatița la grătar, creveții saganaki și peștele zilei sunt motivele pentru care oaspeții revin. Tradiția pe primul loc, cu un meniu care crește odată cu oaspeții care se întorc în fiecare vară.',
     sig: [['Caracatiță la grătar', 'preferata casei'], ['Creveți saganaki', 'cu feta și ouzo'], ['Pește proaspăt', 'întrebați ce avem azi']],
@@ -282,6 +285,7 @@ const trk: Dict = {
   },
   story: {
     title: 'Bir Limenas geleneği',
+    ch: [['Liman', 'Denize bakan masalar'], ['Mutfak', 'Misafirlerin geri dönme sebebi'], ['Masada', 'Bize sorun']] as [string, string][],
     p1: 'Karas yıllardır Taşoz sahilinde Yunan mutfağını yaşatıyor: yerel malzemeler, güler yüzlü servis ve denize bakan masalar.',
     p2: 'Izgara ahtapot, karides saganaki ve günün balığı misafirlerin tekrar gelme sebebi. Önce gelenek, her yaz dönen misafirlerle büyüyen bir menü.',
     sig: [['Izgara ahtapot', 'evin favorisi'], ['Karides saganaki', 'feta ve uzo ile'], ['Taze balık', 'bugün ne geldiğini sorun']],

@@ -1,4 +1,5 @@
 'use client';
+import { Decor } from './Decor';
 import { useMemo, useRef, useState } from 'react';
 import { LANGS, tr, type Category, type Lang, type MenuItem } from '@/lib/types';
 import { DICT, LANG_SHORT, fill } from '@/lib/i18n';
@@ -56,7 +57,7 @@ export function MenuSection({ lang, categories, items, pages }: { lang: Lang; ca
   const showCards = !searching && !cat;
 
   return (
-    <section className="sec tint" id="menu">
+    <section data-anim className="sec tint" id="menu"><Decor kind="shutter" side="right" />
       <div className="wrap" ref={top}>
         <div className="sec-head">
           <h2 data-split>{t.menu.title}</h2>
