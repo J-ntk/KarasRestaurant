@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { LANGS, tr, type Category, type Lang, type MenuItem } from '@/lib/types';
 import { DICT, LANG_SHORT } from '@/lib/i18n';
 import { Icon } from '../icons';
+import { thumb } from '@/lib/media';
 
 const ALLERGENS = ['gluten', 'milk', 'eggs', 'fish', 'crustaceans', 'molluscs', 'nuts', 'celery', 'mustard', 'sulphites'];
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -102,7 +103,7 @@ export function MenuSection({ lang, categories, items, pages }: { lang: Lang; ca
             <button className="dlg-x" onClick={() => setPrinted(null)} aria-label={t.menu.close}>✕</button>
             <div className="pages">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {pages[printed].map((src, n) => <img key={src} src={src} alt={`${t.menu.printed} ${n + 1}`} loading="lazy" />)}
+              {pages[printed].map((src, n) => <img key={src} src={thumb(src, 2048)} alt={`${t.menu.printed} ${n + 1}`} loading="lazy" />)}
             </div>
           </div>
         </div>

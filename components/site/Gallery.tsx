@@ -1,12 +1,26 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Lang, Media } from '@/lib/types';
 import { DICT } from '@/lib/i18n';
+import { thumb } from '@/lib/media';
 
 /** Instagram reel or post link -> its official embed page. */
 export function igEmbed(url: string) {
   const m = url.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/);
   return m ? `https://www.instagram.com/${m[1] === 'reels' ? 'reel' : m[1]}/${m[2]}/embed` : null;
+}
+
+/** A muted video that only plays while it is on screen. */
+function GridVideo({ src }: { src: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.25 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return <video ref={ref} src={src} muted loop playsInline preload="none" />;
 }
 
 export function Gallery({ lang, media }: { lang: Lang; media: Media[] }) {
@@ -34,11 +48,12 @@ export function Gallery({ lang, media }: { lang: Lang; media: Media[] }) {
         <div className="gal">
           {list.map((m, i) => (
             <button key={m.id} className={m.kind === 'instagram' ? 'tall' : shape(i)} onClick={() => setOpen(i)} aria-label={m.kind === 'photo' ? `Photo ${i + 1}` : m.kind === 'video' ? t.video : t.reel}>
-              {m.kind === 'photo' && <img src={m.url} alt="" loading="lazy" />}
-              {m.kind === 'video' && <video src={m.url} muted loop playsInline autoPlay preload="metadata" />}
-              {m.kind === 'instagram' && (igEmbed(m.url)
-                ? <iframe className="reel" src={igEmbed(m.url)!} loading="lazy" title={t.reel} style={{ pointerEvents: 'none' }} />
-                : <span className="chip tag">{t.reel}</span>)}
+              {m.kind === 'photo' && (
+                <img src={thumb(m.url, 1024)} srcSet={/framerusercontent/.test(m.url) ? `${thumb(m.url, 512)} 512w, ${thumb(m.url, 1024)} 1024w` : undefined}
+                  sizes="(max-width: 760px) 50vw, 25vw" alt="" loading="lazy" decoding="async" />
+              )}
+              {m.kind === 'video' && <GridVideo src={m.url} />}
+              {m.kind === 'instagram' && <span className="reel-tile" aria-hidden="true">◎</span>}
               {m.kind !== 'photo' && <span className="chip tag">{m.kind === 'video' ? '▶ ' + t.video : '◎ ' + t.reel}</span>}
             </button>
           ))}
@@ -49,7 +64,7 @@ export function Gallery({ lang, media }: { lang: Lang; media: Media[] }) {
         <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
           <button aria-label="Previous" onClick={(e) => { e.stopPropagation(); setOpen((o) => (o! - 1 + items.length) % items.length); }}>‹</button>
           <figure onClick={(e) => e.stopPropagation()}>
-            {cur.kind === 'photo' && <img src={cur.url} alt="" />}
+            {cur.kind === 'photo' && <img src={thumb(cur.url, 2048)} alt="" decoding="async" />}
             {cur.kind === 'video' && <video src={cur.url} controls autoPlay playsInline />}
             {cur.kind === 'instagram' && (igEmbed(cur.url) ? <iframe src={igEmbed(cur.url)!} title={t.reel} allow="encrypted-media" /> : <a className="btn btn-sea" href={cur.url} target="_blank" rel="noopener noreferrer">{t.reel}</a>)}
           </figure>

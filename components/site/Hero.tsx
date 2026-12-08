@@ -2,6 +2,7 @@ import type { Lang, SiteData } from '@/lib/types';
 import { DICT, daysText, fill } from '@/lib/i18n';
 import { tr } from '@/lib/types';
 import { Bloom } from './Bloom';
+import { thumb } from '@/lib/media';
 
 export function Hero({ lang, data, photo }: { lang: Lang; data: SiteData; photo: string }) {
   const t = DICT[lang];
@@ -32,10 +33,10 @@ export function Hero({ lang, data, photo }: { lang: Lang; data: SiteData; photo:
         <div className="arch-wrap" data-reveal="0.1">
           <div className="arch">
             {video ? (
-              <video src={video.url} poster={photo} autoPlay muted loop playsInline preload="metadata" aria-label="Karas terrace by the sea" />
+              <video src={video.url} poster={thumb(photo, 2048)} autoPlay muted loop playsInline preload="metadata" aria-label="Karas terrace by the sea" />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={photo} alt="Karas terrace by the sea" />
+              <img src={thumb(photo, 2048)} alt="Karas terrace by the sea" />
             )}
           </div>
           <Bloom />

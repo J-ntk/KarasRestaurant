@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { LANGS, type Lang } from '@/lib/types';
 import { DICT, LANG_LABEL, LANG_SHORT } from '@/lib/i18n';
 import { Icon } from '../icons';
+import { thumb } from '@/lib/media';
 
 export function Nav({ lang, logo }: { lang: Lang; logo: string }) {
   const t = DICT[lang].nav;
@@ -28,7 +29,7 @@ export function Nav({ lang, logo }: { lang: Lang; logo: string }) {
       <header className={`nav ${scrolled ? 'scrolled' : ''}`}>
         <a className="brand" href="#top" aria-label="Karas Restaurant">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logo} alt="" width={40} height={40} />
+          <img src={thumb(logo, 512)} alt="" width={40} height={40} />
           <span>karas</span>
         </a>
         <nav className="nav-links" aria-label="Main">

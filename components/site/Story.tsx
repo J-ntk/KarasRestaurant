@@ -1,5 +1,6 @@
 import type { Lang } from '@/lib/types';
 import { DICT } from '@/lib/i18n';
+import { thumb } from '@/lib/media';
 
 export function Story({ lang, photo }: { lang: Lang; photo: string }) {
   const t = DICT[lang].story;
@@ -16,7 +17,7 @@ export function Story({ lang, photo }: { lang: Lang; photo: string }) {
         </div>
         <div className="story-img" data-reveal="0.1">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photo} alt="" loading="lazy" />
+          <img src={thumb(photo, 1024)} alt="" loading="lazy" decoding="async" />
         </div>
       </div>
     </section>
