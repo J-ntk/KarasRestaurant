@@ -1,0 +1,22 @@
+export const LANGS = ['en', 'el', 'ro', 'tr'] as const;
+export type Lang = (typeof LANGS)[number];
+export type L10n = Partial<Record<Lang, string>>;
+
+export type Category = { id: string; slug: string; name: L10n; note: L10n | null; sort: number; visible: boolean };
+export type MenuItem = { id: string; category_id: string; name: L10n; description: L10n | null; allergens: string[]; price: number | null; ask_price: boolean; sort: number; visible: boolean };
+export type Area = { id: string; name: L10n; sort: number; width: number; height: number };
+export type DiningTable = { id: string; area_id: string; label: string; seats: number; shape: 'rect' | 'round'; x: number; y: number; w: number; h: number; rotation: number; active: boolean; sort: number };
+export type Media = { id: string; kind: 'photo' | 'video' | 'instagram'; url: string; storage_path?: string | null; caption: L10n | null; sort: number; visible: boolean; featured: boolean };
+export type Booking = { id: string; ref: string; date: string; seating: string; guests: number; name: string; phone: string | null; note: string | null; agency: string | null; lang: string; source: 'web' | 'agency' | 'admin' | 'block'; status: 'pending' | 'accepted' | 'declined' | 'cancelled'; table_ids: string[]; created_at: string };
+
+export type Settings = {
+  booking: { enabled: boolean; seatings: string[]; whatsapp: string; max_days_ahead: number; max_party_online: number };
+  live: { enabled: boolean; popup: boolean; days: number[]; time: string; place: string; title: L10n; text: L10n; poster_url: string | null };
+  reviews: { rating: number; count: number; shapo_id: string; google_url: string };
+  contact: { phone: string; lat: number; lng: number; facebook: string; instagram: string; tiktok: string };
+  menu_pages: Record<string, string[]>;
+};
+
+export type SiteData = { categories: Category[]; items: MenuItem[]; areas: Area[]; tables: DiningTable[]; media: Media[]; settings: Settings; live: boolean };
+
+export const tr = (v: L10n | null | undefined, lang: Lang) => (v ? v[lang] || v.en || Object.values(v)[0] || '' : '');
