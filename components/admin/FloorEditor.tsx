@@ -108,7 +108,7 @@ export function FloorEditor({ areas, tables, reload }: { areas: Area[]; tables: 
       <div className="card">
         <div className="row" style={{ marginBottom: 10 }}>
           {areas.map((a) => <button key={a.id} className="b sm" aria-pressed={a.id === areaId} onClick={() => { setAreaId(a.id); setSelId(null); }}>{tr(a.name, 'en')}</button>)}
-          <button className="b sm" onClick={() => setAreaEdit({ name: { en: '' }, width: 1000, height: 600 })}>+ Area</button>
+          <button className="b sm" onClick={() => setAreaEdit({ name: { en: '' }, width: 1000, height: 600 })}>Add an area</button>
           {area && <button className="b sm" onClick={() => setAreaEdit({ ...area })}>Rename / size</button>}
         </div>
         <p className="muted" style={{ marginTop: 0 }}>Drag tables to arrange them like the real restaurant. Tap a table to change its seats, size or shape. Guests see this plan when they book.</p>
@@ -119,8 +119,8 @@ export function FloorEditor({ areas, tables, reload }: { areas: Area[]; tables: 
         ) : <p className="muted">Add your first area (for example Seafront, Under the reeds, Inside).</p>}
         {area && (
           <div className="row" style={{ marginTop: 10 }}>
-            <button className="b p" onClick={() => addTable(false)}>+ Square table</button>
-            <button className="b" onClick={() => addTable(true)}>+ Round table</button>
+            <button className="b p" onClick={() => addTable(false)}>Add square table</button>
+            <button className="b" onClick={() => addTable(true)}>Add round table</button>
             <span className="muted" style={{ marginLeft: 'auto' }}>{inArea.filter((t) => t.active).length} tables · {inArea.filter((t) => t.active).reduce((n, t) => n + t.seats, 0)} seats</span>
           </div>
         )}

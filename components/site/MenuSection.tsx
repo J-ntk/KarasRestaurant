@@ -67,7 +67,7 @@ export function MenuSection({ lang, categories, items, pages }: { lang: Lang; ca
             <Icon.search />
             <span className="visually-hidden">{t.menu.search}</span>
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.menu.search} enterKeyHint="search" />
-            {q && <button type="button" className="clear" onClick={() => setQ('')} aria-label={t.menu.close}>✕</button>}
+            {q && <button type="button" className="clear" onClick={() => setQ('')} aria-label={t.menu.close}><Icon.x /></button>}
           </label>
           <div className="seg" role="group" aria-label="Menu language">
             {LANGS.map((l) => (
@@ -89,7 +89,7 @@ export function MenuSection({ lang, categories, items, pages }: { lang: Lang; ca
         ) : (
           <div className="menu-open">
             <div className="menu-bar">
-              {!searching && <button type="button" className="back" onClick={() => open(null)}>‹ {t.menu.back}</button>}
+              {!searching && <button type="button" className="back" onClick={() => open(null)}><Icon.chevL /> {t.menu.back}</button>}
               {searching && <b className="menu-res">{t.menu.results}</b>}
               <details className="avoid">
                 <summary>{t.menu.avoid}{avoid.length > 0 && <span className="n">{avoid.length}</span>}</summary>
@@ -136,8 +136,8 @@ export function MenuSection({ lang, categories, items, pages }: { lang: Lang; ca
 
             {!searching && (prev || next) && (
               <div className="menu-pn">
-                {prev ? <button type="button" className="btn btn-ghost" onClick={() => open(prev.id)}>‹ {tr(prev.name, ml)}</button> : <span />}
-                {next && <button type="button" className="btn btn-sea" onClick={() => open(next.id)}>{tr(next.name, ml)} ›</button>}
+                {prev ? <button type="button" className="btn btn-ghost" onClick={() => open(prev.id)}><Icon.chevL /> {tr(prev.name, ml)}</button> : <span />}
+                {next && <button type="button" className="btn btn-sea" onClick={() => open(next.id)}>{tr(next.name, ml)} <Icon.chevR /></button>}
               </div>
             )}
           </div>
@@ -154,7 +154,7 @@ export function MenuSection({ lang, categories, items, pages }: { lang: Lang; ca
       {printed && (
         <div className="dlg" role="dialog" aria-modal="true" aria-label={t.menu.printed} onClick={() => setPrinted(null)}>
           <div className="dlg-box" onClick={(e) => e.stopPropagation()} data-lenis-prevent>
-            <button className="dlg-x" onClick={() => setPrinted(null)} aria-label={t.menu.close}>✕</button>
+            <button className="dlg-x" onClick={() => setPrinted(null)} aria-label={t.menu.close}><Icon.x /></button>
             <div className="pages">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {pages[printed].map((src, n) => <img key={src} src={thumb(src, 2048)} alt={`${t.menu.printed} ${n + 1}`} loading="lazy" decoding="async" />)}

@@ -1,4 +1,5 @@
 'use client';
+import { Icon, Stars } from '../icons';
 import { useEffect, useRef, useState } from 'react';
 import type { Lang, Review, Settings } from '@/lib/types';
 import { DICT, fill } from '@/lib/i18n';
@@ -50,7 +51,7 @@ export function Reviews({ lang, rating, reviews }: { lang: Lang; rating: Setting
             <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" /><circle cx="60" cy="60" r="47" /></svg>
             <span className="stamp-in">
               <b ref={num}>{rating.rating.toFixed(1)}</b>
-              <span className="stars" aria-hidden="true">{'★'.repeat(full)}{'☆'.repeat(5 - full)}</span>
+              <Stars n={full} size={13} />
               <small>{rating.count.toLocaleString('en')} Google</small>
             </span>
           </a>
@@ -65,7 +66,7 @@ export function Reviews({ lang, rating, reviews }: { lang: Lang; rating: Setting
             <article className="pc" key={r.id} style={{ ['--tilt' as string]: `${[-2.2, 1.6, -1, 2, -1.6][i % 5]}deg`, ['--d' as string]: `${(i % 6) * 0.08}s` }}>
               <span className="peg" aria-hidden="true" />
               <div className="pc-top">
-                <span className="stars" aria-label={`${r.stars} / 5`}>{'★'.repeat(r.stars)}{'☆'.repeat(5 - r.stars)}</span>
+                <Stars n={r.stars} label={`${r.stars} / 5`} />
                 <span className="post" aria-hidden="true">KARAS<br />THASSOS</span>
               </div>
               <p lang={r.lang}>{r.text}</p>
@@ -77,7 +78,7 @@ export function Reviews({ lang, rating, reviews }: { lang: Lang; rating: Setting
           )) : (
             <a className="pc pc-empty" href={rating.google_url} target="_blank" rel="noopener noreferrer" style={{ ['--tilt' as string]: '-1.5deg' }}>
               <span className="peg" aria-hidden="true" />
-              <span className="stars">★★★★★</span>
+              <Stars n={5} />
               <p>{t.empty}</p>
               <span className="btn btn-sea">{t.all}</span>
             </a>
@@ -88,8 +89,8 @@ export function Reviews({ lang, rating, reviews }: { lang: Lang; rating: Setting
       <div className="wrap rev-foot">
         {reviews.length > 1 && (
           <div className="rev-nav">
-            <button type="button" onClick={() => go(-1)} aria-label={t.prev}>‹</button>
-            <button type="button" onClick={() => go(1)} aria-label={t.next}>›</button>
+            <button type="button" onClick={() => go(-1)} aria-label={t.prev}><Icon.chevL /></button>
+            <button type="button" onClick={() => go(1)} aria-label={t.next}><Icon.chevR /></button>
           </div>
         )}
         <a className="btn btn-ghost" href={rating.google_url} target="_blank" rel="noopener noreferrer">{t.all}</a>

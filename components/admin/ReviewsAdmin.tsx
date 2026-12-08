@@ -71,8 +71,8 @@ export function ReviewsAdmin({ settings, reload }: { settings: Partial<Settings>
       </div>
       <div className="card">
         <div className="row">
-          <h2 style={{ margin: 0 }}>Postcards</h2>
-          <button className="b p" style={{ marginLeft: 'auto' }} onClick={() => setEdit({ name: '', text: '', lang: 'en', stars: 5, visible: true })}>+ Review</button>
+          <h2 style={{ margin: 0 }}>Guest reviews</h2>
+          <button className="b p" style={{ marginLeft: 'auto' }} onClick={() => setEdit({ name: '', text: '', lang: 'en', stars: 5, visible: true })}>Add a review</button>
         </div>
         <p className="muted" style={{ marginBottom: 0 }}>Copy good reviews from Google, word for word, with the guest&apos;s first name. Each one hangs as a postcard on the site. New ones go first.</p>
       </div>
@@ -81,11 +81,11 @@ export function ReviewsAdmin({ settings, reload }: { settings: Partial<Settings>
         {list.map((r, i) => (
           <div key={r.id} className={`lrow ${r.visible ? '' : 'hid'}`}>
             <div className="grow" onClick={() => setEdit({ ...r })} style={{ cursor: 'pointer' }}>
-              <b>{r.name}</b> <span className="muted">{'★'.repeat(r.stars)} · {r.lang.toUpperCase()}{r.date ? ` · ${r.date}` : ''}</span>
+              <b>{r.name}</b> <span className="muted">{r.stars} of 5 stars · {r.lang.toUpperCase()}{r.date ? ` · ${r.date}` : ''}</span>
               <div className="muted" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.text}</div>
             </div>
-            <button className="b sm" onClick={() => move(i, -1)} aria-label="Up">↑</button>
-            <button className="b sm" onClick={() => move(i, 1)} aria-label="Down">↓</button>
+            <button className="b sm" onClick={() => move(i, -1)} aria-label="Move up"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m5 15 7-7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+            <button className="b sm" onClick={() => move(i, 1)} aria-label="Move down"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m5 9 7 7 7-7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
             <button className="b sm" onClick={() => quick(r, { visible: !r.visible })}>{r.visible ? 'Hide' : 'Show'}</button>
           </div>
         ))}
@@ -100,7 +100,7 @@ export function ReviewsAdmin({ settings, reload }: { settings: Partial<Settings>
           </div>
           <div className="grid2">
             <label className="f">Language of the review<select className="in" value={edit.lang || 'en'} onChange={(e) => setEdit({ ...edit, lang: e.target.value })}>{LANGS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
-            <label className="f">Stars<select className="in" value={edit.stars || 5} onChange={(e) => setEdit({ ...edit, stars: Number(e.target.value) })}>{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{'★'.repeat(n)}</option>)}</select></label>
+            <label className="f">Stars<select className="in" value={edit.stars || 5} onChange={(e) => setEdit({ ...edit, stars: Number(e.target.value) })}>{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n} {n === 1 ? 'star' : 'stars'}</option>)}</select></label>
           </div>
           <label className="f">Review text<textarea className="in" rows={6} maxLength={600} value={edit.text || ''} onChange={(e) => setEdit({ ...edit, text: e.target.value })} /></label>
           <p className="muted" style={{ marginTop: -6 }}>{(edit.text || '').length} / 600</p>

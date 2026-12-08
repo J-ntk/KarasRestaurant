@@ -152,7 +152,7 @@ export function Booking({ lang, areas, tables, settings, live }: { lang: Lang; a
         </div>
         {done ? (
           <div className="panel done wz" aria-live="polite">
-            <div className="tick">✓</div>
+            <div className="tick"><Icon.check /></div>
             <h3 style={{ fontSize: 34 }}>{t.doneTitle}</h3>
             <p className="ref">{done.ref}</p>
             <p style={{ color: 'var(--muted)', maxWidth: '52ch', margin: '8px auto 18px' }}>{fill(t.doneText, { ref: done.ref })}</p>
@@ -180,7 +180,7 @@ export function Booking({ lang, areas, tables, settings, live }: { lang: Lang; a
                       <button type="button" key={i} aria-pressed={day === i} onClick={() => setDay(i)} aria-label={d.toLocaleDateString(LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long' })}>
                         <small>{d.toLocaleDateString(LOCALE[lang], { weekday: 'short' })}</small>
                         <b>{d.getDate()}</b>
-                        {isLive(d) ? <i>♪ {t.liveNight}</i> : <small>{d.toLocaleDateString(LOCALE[lang], { month: 'short' })}</small>}
+                        {isLive(d) ? <i><Icon.note /> {t.liveNight}</i> : <small>{d.toLocaleDateString(LOCALE[lang], { month: 'short' })}</small>}
                       </button>
                     ))}
                   </div>
@@ -242,7 +242,7 @@ export function Booking({ lang, areas, tables, settings, live }: { lang: Lang; a
             <div className="wz-foot">
               <div className="wz-sum" aria-live="polite">
                 <b>{dateLabel} · {seating}</b>
-                <span>{guests === 1 ? t.guest1 : fill(t.guestsN, { n: guests })}{step >= 2 ? ` · ${selected ? `${t.waTable} ${selected.label}` : noPref ? t.anyTable : ''}` : ''}{isLive(days[day]) ? ` · ♪ ${t.liveNight} ${settings.live.time}` : ''}</span>
+                <span>{guests === 1 ? t.guest1 : fill(t.guestsN, { n: guests })}{step >= 2 ? ` · ${selected ? `${t.waTable} ${selected.label}` : noPref ? t.anyTable : ''}` : ''}{isLive(days[day]) ? ` · ${t.liveNight} ${settings.live.time}` : ''}</span>
               </div>
               {step > 0 && <button type="button" className="btn btn-ghost" onClick={() => go(step - 1)}>{t.back}</button>}
               {step < 3 && <button type="button" className="btn btn-sea" onClick={nextStep}>{t.next}</button>}

@@ -30,7 +30,7 @@ export function FloorPlan({ area, tables, state, onPick, lang, busy }: {
                 ? <circle cx={cx} cy={cy} r={Math.min(tb.w, tb.h) / 2} />
                 : <rect x={tb.x} y={tb.y} width={tb.w} height={tb.h} rx="12" />}
               <text x={cx} y={cy - 2} textAnchor="middle">{tb.label}</text>
-              <text className="seats" x={cx} y={cy + 17} textAnchor="middle">{tb.seats} ●</text>
+              <text className="seats" x={cx} y={cy + 17} textAnchor="middle">{tb.seats}</text>
             </g>
           );
         })}

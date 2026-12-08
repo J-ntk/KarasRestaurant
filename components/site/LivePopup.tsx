@@ -1,4 +1,5 @@
 'use client';
+import { Icon } from '../icons';
 import { useEffect, useState } from 'react';
 import { tr, type Lang, type Settings } from '@/lib/types';
 import { DICT, daysText, fill } from '@/lib/i18n';
@@ -26,7 +27,7 @@ export function LivePopup({ lang, live }: { lang: Lang; live: Settings['live'] }
       <div className="live-card" onClick={(e) => e.stopPropagation()}>
         <div className="live-art">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {live.poster_url ? <img src={live.poster_url} alt="" /> : <div className="note">♪<br />{tr(live.title, lang)}</div>}
+          {live.poster_url ? <img src={live.poster_url} alt="" /> : <div className="note"><Icon.note /><br />{tr(live.title, lang)}</div>}
         </div>
         <div className="live-body">
           <p className="kicker" style={{ margin: 0 }}>{t.badge} · {live.place}</p>

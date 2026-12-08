@@ -1,3 +1,4 @@
+import { Icon, Stars } from '../icons';
 import type { Lang, SiteData } from '@/lib/types';
 import { DICT, daysText, fill } from '@/lib/i18n';
 import { tr } from '@/lib/types';
@@ -23,10 +24,10 @@ export function Hero({ lang, data, photo }: { lang: Lang; data: SiteData; photo:
           </div>
           <div className="hero-badges" data-reveal="0.2">
             <a className="chip glass" href="#reviews" style={{ textDecoration: 'none' }}>
-              <span className="stars" aria-hidden="true">★★★★★</span> {reviews.rating.toFixed(1)} · {reviews.count.toLocaleString('en')} {t.hero.reviews}
+              <Stars n={5} size={14} /> {reviews.rating.toFixed(1)} · {reviews.count.toLocaleString('en')} {t.hero.reviews}
             </a>
             {live.enabled && (
-              <span className="chip glass">♪ {tr(live.title, lang)} · {fill(t.live.every, { days: daysText(live.days, lang), time: live.time })}</span>
+              <span className="chip glass"><Icon.note /> {tr(live.title, lang)} · {fill(t.live.every, { days: daysText(live.days, lang), time: live.time })}</span>
             )}
           </div>
         </div>

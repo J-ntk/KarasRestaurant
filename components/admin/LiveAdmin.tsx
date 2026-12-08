@@ -11,7 +11,7 @@ export function LiveAdmin({ settings, reload }: { settings: Partial<Settings>; r
   const [v, setV] = useState<Settings['live'] | null>(settings.live || null);
   const [busy, setBusy] = useState(false);
   useEffect(() => setV(settings.live || null), [settings.live]);
-  if (!v) return <p className="muted">Loading…</p>;
+  if (!v) return <p className="muted">Loading...</p>;
 
   async function poster(files: FileList | null) {
     const f = files?.[0];
@@ -53,7 +53,7 @@ export function LiveAdmin({ settings, reload }: { settings: Partial<Settings>; r
       <div className="row" style={{ margin: '8px 0 14px' }}>
         {v.poster_url && <img src={v.poster_url} alt="" style={{ width: 90, borderRadius: 10 }} />}
         <label className="b" style={{ position: 'relative' }}>
-          {busy ? 'Uploading…' : v.poster_url ? 'Change poster' : 'Upload poster'}
+          {busy ? 'Uploading...' : v.poster_url ? 'Change poster' : 'Upload poster'}
           <input type="file" accept="image/*" onChange={(e) => poster(e.target.files)} style={{ position: 'absolute', inset: 0, opacity: 0 }} />
         </label>
         {v.poster_url && <button className="b bad" onClick={() => setV({ ...v, poster_url: null })}>Remove poster</button>}

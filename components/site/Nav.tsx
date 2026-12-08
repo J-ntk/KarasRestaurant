@@ -7,7 +7,7 @@ import { Bloom } from './Bloom';
 
 type Lenisish = { stop: () => void; start: () => void };
 
-/** Centred logo like a tavern sign; ☰ opens a full-screen Aegean menu. */
+/** Centred logo like a tavern sign; the burger opens a full-screen Aegean menu. */
 export function Nav({ lang, logo, contact, whatsapp }: { lang: Lang; logo: string; contact: Settings['contact']; whatsapp: string }) {
   const t = DICT[lang];
   const [scrolled, setScrolled] = useState(false);
@@ -78,19 +78,20 @@ export function Nav({ lang, logo, contact, whatsapp }: { lang: Lang; logo: strin
         </div>
         <a className="brand" href="#top" aria-label="Karas Restaurant">
           {/* eslint-disable-next-line @next/next/no-img-element */}
+          <span className="bw">Karas</span>
           <img src={logo} alt="" width={29} height={44} />
-          <span>karas</span>
+          <span className="bw">Restaurant</span>
         </a>
         <div className="nav-side r">
-          <a className="btn btn-sea nav-book" href="#book">{t.nav.book}</a>
+          <a className="btn btn-sea nav-book" href="#book" aria-label={t.nav.book}><Icon.cal /><span>{t.nav.book}</span></a>
         </div>
       </header>
 
       <div id="fs-menu" data-anim className={`fs-menu ${open ? 'open' : ''}`} role="dialog" aria-modal="true" aria-label={t.nav.menu} aria-hidden={!open} inert={!open}>
         <Bloom className="bloom fs-b1" />
         <div className="fs-top">
-          <span className="fs-brand">karas</span>
-          <button ref={closeBtn} type="button" className="fs-x" aria-label={t.nav.close} onClick={close}>✕</button>
+          <span className="fs-brand">Karas Restaurant</span>
+          <button ref={closeBtn} type="button" className="fs-x" aria-label={t.nav.close} onClick={close}><Icon.x /></button>
         </div>
         <nav className="fs-links" aria-label="Main">
           {links.map(([h, l], i) => (

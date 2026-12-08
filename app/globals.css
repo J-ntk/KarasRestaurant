@@ -227,7 +227,7 @@ textarea.inp { min-height: 84px; resize: vertical; }
 
 /* ===== Round 2: Jntk's picks ===================================================== */
 
-/* Nav: centred logo like a tavern sign, ☰ opens a full-screen Aegean menu */
+/* Nav: centred logo like a tavern sign, the burger opens a full-screen Aegean menu */
 .nav { position: fixed; inset: 10px 10px auto; z-index: 50; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; padding: 8px; border-radius: 22px; transition: background .35s, box-shadow .35s, inset .35s; }
 .nav.scrolled { background: rgba(248, 245, 239, .82); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 12px 30px -22px rgba(27, 42, 58, .55); }
 .nav-side { display: flex; align-items: center; gap: 8px; }
@@ -420,3 +420,21 @@ textarea.inp { min-height: 84px; resize: vertical; }
 .map-cta { position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 18px; border-radius: 999px; background: var(--sea); color: #fff; font-weight: 700; box-shadow: 0 10px 24px -12px rgba(29, 95, 160, .8); transition: transform .25s; }
 .map-cta svg { width: 18px; height: 18px; }
 .map:hover .map-cta { transform: translateY(-2px); }
+
+/* Round 3: SVG icons instead of text symbols */
+.ic { display: inline-block; vertical-align: -0.18em; flex: none; }
+.stars { display: inline-flex; gap: 1px; vertical-align: -0.1em; }
+.stars svg { display: block; }
+/* Round 3: "Karas [logo] Restaurant" sign */
+.brand { gap: 10px; }
+.brand .bw { font-family: var(--display); font-size: 26px; color: var(--sea); line-height: 1; letter-spacing: .01em; }
+.nav-book svg { width: 18px; height: 18px; display: none; }
+@media (max-width: 760px) { .brand .bw { font-size: 21px; } .brand { gap: 7px; } .brand img { height: 40px; } }
+@media (max-width: 560px) {
+  .nav { grid-template-columns: auto 1fr auto; }
+  .nav-book { padding: 0; width: 46px; min-height: 46px; border-radius: 50%; }
+  .nav-book span { display: none; } .nav-book svg { display: block; }
+  .brand .bw { font-size: 18px; } .brand { gap: 6px; } .brand img { height: 36px; }
+}
+@media (max-width: 360px) { .brand .bw { font-size: 15.5px; } .brand img { height: 32px; } }
+@media (max-width: 360px) { .brand span.bw { display: inline; } }

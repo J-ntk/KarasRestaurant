@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
-    "import-media": "node --env-file=.env.local scripts/import-framer-media.mjs"
+    "import-media": "node --env-file=.env.local scripts/import-framer-media.mjs",
+    "prebuild": "node scripts/embed-schema.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",

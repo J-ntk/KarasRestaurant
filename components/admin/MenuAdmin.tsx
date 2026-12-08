@@ -66,8 +66,8 @@ export function MenuAdmin() {
             {cats.map((c) => <option key={c.id} value={c.id}>{tr(c.name, 'en')}{c.visible ? '' : ' (hidden)'}</option>)}
           </select>
           <button className="b sm" onClick={() => setCatEdit({ ...cats.find((c) => c.id === catId) })}>Edit section</button>
-          <button className="b sm" onClick={() => setCatEdit({ name: { en: '' }, visible: true })}>+ Section</button>
-          <button className="b p" style={{ marginLeft: 'auto' }} onClick={() => setEdit({ name: { en: '' }, allergens: [], visible: true, category_id: catId })}>+ Dish</button>
+          <button className="b sm" onClick={() => setCatEdit({ name: { en: '' }, visible: true })}>Add a section</button>
+          <button className="b p" style={{ marginLeft: 'auto' }} onClick={() => setEdit({ name: { en: '' }, allergens: [], visible: true, category_id: catId })}>Add a dish</button>
         </div>
         <p className="muted" style={{ marginBottom: 0 }}>Tap a dish to change its names, ingredients, price or allergens. Leave the price empty to show no price.</p>
       </div>
@@ -78,8 +78,8 @@ export function MenuAdmin() {
               <b>{tr(i.name, 'en')}</b> <span className="muted">{tr(i.name, 'el')}</span>
               <div className="muted">{i.price != null ? `€${Number(i.price).toFixed(2)}` : i.ask_price ? 'Ask us' : 'no price'} · {i.allergens.join(', ') || 'no allergens'}</div>
             </div>
-            <button className="b sm" onClick={() => move(idx, -1)} aria-label="Up">↑</button>
-            <button className="b sm" onClick={() => move(idx, 1)} aria-label="Down">↓</button>
+            <button className="b sm" onClick={() => move(idx, -1)} aria-label="Move up"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m5 15 7-7 7 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+            <button className="b sm" onClick={() => move(idx, 1)} aria-label="Move down"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m5 9 7 7 7-7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
             <button className="b sm" onClick={() => quick(i, { visible: !i.visible })}>{i.visible ? 'Hide' : 'Show'}</button>
           </div>
         ))}

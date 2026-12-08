@@ -9,7 +9,7 @@ export function SettingsAdmin({ settings, reload }: { settings: Partial<Settings
   const [c, setC] = useState(settings.contact);
   const [seat, setSeat] = useState((settings.booking?.seatings || []).join(', '));
   useEffect(() => { setB(settings.booking); setC(settings.contact); setSeat((settings.booking?.seatings || []).join(', ')); }, [settings]);
-  if (!b || !c) return <p className="muted">Loading…</p>;
+  if (!b || !c) return <p className="muted">Loading...</p>;
 
   async function save(key: string, value: unknown) {
     const { error } = await sb.from('settings').upsert({ key, value, updated_at: new Date().toISOString() });

@@ -117,3 +117,7 @@ npm run dev      # http://localhost:3000, works without a database using lib/see
 npm run lint     # type check
 node scripts/build-seed.mjs   # regenerates the seed after editing scripts/menu-source.mjs
 ```
+
+## If the site says the database needs an update
+
+After an update that adds something new (for example the reviews), open /admin. If a yellow box says "The database needs a quick update", tap **Update database now**. It only adds what is missing and keeps every booking and photo. Running db/schema.sql again in the Neon SQL editor does the same thing.

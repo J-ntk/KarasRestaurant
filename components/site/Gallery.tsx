@@ -1,4 +1,5 @@
 'use client';
+import { Icon } from '../icons';
 import { useEffect, useRef, useState } from 'react';
 import type { Lang, Media } from '@/lib/types';
 import { DICT } from '@/lib/i18n';
@@ -53,8 +54,8 @@ export function Gallery({ lang, media }: { lang: Lang; media: Media[] }) {
                   sizes="(max-width: 760px) 50vw, 25vw" alt="" loading="lazy" decoding="async" />
               )}
               {m.kind === 'video' && <GridVideo src={m.url} />}
-              {m.kind === 'instagram' && <span className="reel-tile" aria-hidden="true">◎</span>}
-              {m.kind !== 'photo' && <span className="chip tag">{m.kind === 'video' ? '▶ ' + t.video : '◎ ' + t.reel}</span>}
+              {m.kind === 'instagram' && <span className="reel-tile" aria-hidden="true"><Icon.reel /></span>}
+              {m.kind !== 'photo' && <span className="chip tag">{m.kind === 'video' ? <><Icon.play /> {t.video}</> : <><Icon.reel /> {t.reel}</>}</span>}
             </button>
           ))}
         </div>
@@ -62,14 +63,14 @@ export function Gallery({ lang, media }: { lang: Lang; media: Media[] }) {
       </div>
       {cur && (
         <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
-          <button aria-label="Previous" onClick={(e) => { e.stopPropagation(); setOpen((o) => (o! - 1 + items.length) % items.length); }}>‹</button>
+          <button aria-label="Previous" onClick={(e) => { e.stopPropagation(); setOpen((o) => (o! - 1 + items.length) % items.length); }}><Icon.chevL /></button>
           <figure onClick={(e) => e.stopPropagation()}>
             {cur.kind === 'photo' && <img src={thumb(cur.url, 2048)} alt="" decoding="async" />}
             {cur.kind === 'video' && <video src={cur.url} controls autoPlay playsInline />}
             {cur.kind === 'instagram' && (igEmbed(cur.url) ? <iframe src={igEmbed(cur.url)!} title={t.reel} allow="encrypted-media" /> : <a className="btn btn-sea" href={cur.url} target="_blank" rel="noopener noreferrer">{t.reel}</a>)}
           </figure>
-          <button aria-label="Next" onClick={(e) => { e.stopPropagation(); setOpen((o) => (o! + 1) % items.length); }}>›</button>
-          <button className="lx" aria-label="Close" onClick={() => setOpen(null)}>✕</button>
+          <button aria-label="Next" onClick={(e) => { e.stopPropagation(); setOpen((o) => (o! + 1) % items.length); }}><Icon.chevR /></button>
+          <button className="lx" aria-label="Close" onClick={() => setOpen(null)}><Icon.x /></button>
         </div>
       )}
     </section>
