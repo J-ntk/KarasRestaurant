@@ -1,0 +1,4508 @@
+{
+ "categories": [
+  {
+   "id": "aea1ff63-547a-44d4-a12d-4fb8ac0f4495",
+   "slug": "bread",
+   "name": {
+    "en": "Bread",
+    "el": "Άρτος",
+    "ro": "Pâine",
+    "tr": "Ekmek"
+   },
+   "note": null,
+   "sort": 0,
+   "visible": true
+  },
+  {
+   "id": "76ee9f70-e397-4417-a3d2-4d18e2bc14fa",
+   "slug": "cold",
+   "name": {
+    "en": "Cold appetizers",
+    "el": "Κρύα ορεκτικά",
+    "ro": "Aperitive reci",
+    "tr": "Soğuk mezeler"
+   },
+   "note": null,
+   "sort": 1,
+   "visible": true
+  },
+  {
+   "id": "639ada18-d02f-4d35-ab1c-3509a1698af1",
+   "slug": "hot",
+   "name": {
+    "en": "Hot appetizers",
+    "el": "Ζεστά ορεκτικά",
+    "ro": "Aperitive calde",
+    "tr": "Sıcak mezeler"
+   },
+   "note": {
+    "en": "*Excellent quality frozen product. All fried foods are prepared with sunflower oil.",
+    "el": "*Προϊόν κατάψυξης άριστης ποιότητας. Τα τηγανητά παρασκευάζονται με ηλιέλαιο.",
+    "ro": "*Produs congelat de calitate excelentă. Toate preparatele prăjite sunt gătite în ulei de floarea-soarelui.",
+    "tr": "*Yüksek kaliteli dondurulmuş ürün. Tüm kızartmalar ayçiçek yağıyla hazırlanır."
+   },
+   "sort": 2,
+   "visible": true
+  },
+  {
+   "id": "545ecb68-a42a-48df-ad55-727a42303ee2",
+   "slug": "salads",
+   "name": {
+    "en": "Salads",
+    "el": "Σαλάτες",
+    "ro": "Salate",
+    "tr": "Salatalar"
+   },
+   "note": {
+    "en": "In our salads we use virgin olive oil.",
+    "el": "Στις σαλάτες χρησιμοποιούμε παρθένο ελαιόλαδο.",
+    "ro": "În salate folosim ulei de măsline virgin.",
+    "tr": "Salatalarımızda sızma zeytinyağı kullanıyoruz."
+   },
+   "sort": 3,
+   "visible": true
+  },
+  {
+   "id": "313bcae1-34c9-4d05-a1e2-9bced4f65eaa",
+   "slug": "cheese",
+   "name": {
+    "en": "Cheeses",
+    "el": "Τυριά",
+    "ro": "Brânzeturi",
+    "tr": "Peynirler"
+   },
+   "note": null,
+   "sort": 4,
+   "visible": true
+  },
+  {
+   "id": "b752851f-b3ec-4119-a41f-4c3cfbb70706",
+   "slug": "soups",
+   "name": {
+    "en": "Soups",
+    "el": "Σούπες",
+    "ro": "Supe",
+    "tr": "Çorbalar"
+   },
+   "note": null,
+   "sort": 5,
+   "visible": true
+  },
+  {
+   "id": "76c76522-d629-40ac-ab06-bfb3c7eceadc",
+   "slug": "pasta",
+   "name": {
+    "en": "Pasta",
+    "el": "Ζυμαρικά",
+    "ro": "Paste",
+    "tr": "Makarnalar"
+   },
+   "note": {
+    "en": "*High quality frozen product.",
+    "el": "*Προϊόν κατάψυξης άριστης ποιότητας.",
+    "ro": "*Produs congelat de înaltă calitate.",
+    "tr": "*Yüksek kaliteli dondurulmuş ürün."
+   },
+   "sort": 6,
+   "visible": true
+  },
+  {
+   "id": "a9143ef2-79a3-4be1-a9b4-1684992d871d",
+   "slug": "cooked",
+   "name": {
+    "en": "Cooked dishes",
+    "el": "Μαγειρευτά",
+    "ro": "Mâncăruri gătite",
+    "tr": "Tencere yemekleri"
+   },
+   "note": null,
+   "sort": 7,
+   "visible": true
+  },
+  {
+   "id": "f3b0581e-4b71-4ad3-aa3c-d8f0f319691e",
+   "slug": "special",
+   "name": {
+    "en": "Special dishes",
+    "el": "Σπεσιαλιτέ",
+    "ro": "Specialități",
+    "tr": "Özel yemekler"
+   },
+   "note": {
+    "en": "All special dishes come with fresh fried potatoes, rice and green salad.",
+    "el": "Τα πιάτα συνοδεύονται με τηγανητές πατάτες, ρύζι, πράσινη σαλάτα.",
+    "ro": "Toate specialitățile sunt servite cu cartofi prăjiți, orez și salată verde.",
+    "tr": "Tüm özel yemekler patates kızartması, pilav ve yeşil salata ile servis edilir."
+   },
+   "sort": 8,
+   "visible": true
+  },
+  {
+   "id": "736aa7ef-18f3-4ce6-a116-01eb9f11c827",
+   "slug": "seafood",
+   "name": {
+    "en": "Seafood",
+    "el": "Θαλασσινά",
+    "ro": "Fructe de mare",
+    "tr": "Deniz ürünleri"
+   },
+   "note": {
+    "en": "Portion 250-300 g. *High quality frozen product. All seafood is served with seasonal green salad.",
+    "el": "Μερίδα 250-300 γρ. *Προϊόν κατάψυξης άριστης ποιότητας. Όλα τα θαλασσινά σερβίρονται με πράσινη σαλάτα εποχής.",
+    "ro": "Porție 250-300 g. *Produs congelat de înaltă calitate. Toate fructele de mare sunt servite cu salată verde de sezon.",
+    "tr": "Porsiyon 250-300 g. *Yüksek kaliteli dondurulmuş ürün. Tüm deniz ürünleri mevsim yeşil salatası ile servis edilir."
+   },
+   "sort": 9,
+   "visible": true
+  },
+  {
+   "id": "510cad3d-3048-46d1-ab2c-7d5ad9d6ff23",
+   "slug": "fish",
+   "name": {
+    "en": "Fishes",
+    "el": "Ψάρια",
+    "ro": "Pește",
+    "tr": "Balıklar"
+   },
+   "note": {
+    "en": "Fried fish are prepared with sunflower oil and wheat flour; grilled fish come with virgin olive oil, lemon and seasonal vegetables.",
+    "el": "Τα τηγανητά ψάρια με ηλιέλαιο και αλεύρι σίτου· τα ψητά με παρθένο ελαιόλαδο, λεμόνι και λαχανικά εποχής.",
+    "ro": "Peștele prăjit se pregătește cu ulei de floarea-soarelui și făină; cel la grătar cu ulei de măsline, lămâie și legume de sezon.",
+    "tr": "Kızarmış balıklar ayçiçek yağı ve unla; ızgara balıklar zeytinyağı, limon ve mevsim sebzeleriyle servis edilir."
+   },
+   "sort": 10,
+   "visible": true
+  },
+  {
+   "id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "slug": "grill",
+   "name": {
+    "en": "Grilled meat",
+    "el": "Κρεατικά σχάρας",
+    "ro": "Carne la grătar",
+    "tr": "Izgara etler"
+   },
+   "note": {
+    "en": "All grilled dishes are served with french fries, rice, lemon and green salad.",
+    "el": "Όλα τα κρεατικά σερβίρονται με πατάτες τηγανητές, ρύζι, λεμόνι, πράσινη σαλάτα.",
+    "ro": "Toate preparatele la grătar sunt servite cu cartofi prăjiți, orez, lămâie și salată verde.",
+    "tr": "Tüm ızgaralar patates kızartması, pilav, limon ve yeşil salata ile servis edilir."
+   },
+   "sort": 11,
+   "visible": true
+  },
+  {
+   "id": "b54006fa-d7fb-41d7-a31d-eb20f0bf1a9c",
+   "slug": "king",
+   "name": {
+    "en": "The king of taste",
+    "el": "Ο βασιλιάς της γεύσης",
+    "ro": "Regele gustului",
+    "tr": "Lezzetin kralı"
+   },
+   "note": {
+    "en": "All dishes are served with fried potatoes, rice and green salad.",
+    "el": "Όλα τα πιάτα σερβίρονται με τηγανητές πατάτες, ρύζι, πράσινη σαλάτα.",
+    "ro": "Toate felurile sunt servite cu cartofi prăjiți, orez și salată verde.",
+    "tr": "Tüm yemekler patates kızartması, pilav ve yeşil salata ile servis edilir."
+   },
+   "sort": 12,
+   "visible": true
+  },
+  {
+   "id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "slug": "wine",
+   "name": {
+    "en": "Wines",
+    "el": "Κρασιά",
+    "ro": "Vinuri",
+    "tr": "Şaraplar"
+   },
+   "note": {
+    "en": "All wines and retsinas contain sulfites.",
+    "el": "Όλα τα κρασιά και οι ρετσίνες περιέχουν θειώδη.",
+    "ro": "Toate vinurile și retsinele conțin sulfiți.",
+    "tr": "Tüm şaraplar ve retsinalar sülfit içerir."
+   },
+   "sort": 13,
+   "visible": true
+  },
+  {
+   "id": "5aa18917-8979-42cf-a660-38de0ace0cd5",
+   "slug": "spirits",
+   "name": {
+    "en": "Tsipouro, ouzo and drinks",
+    "el": "Τσίπουρα, ούζα και ποτά",
+    "ro": "Tsipouro, ouzo și băuturi",
+    "tr": "Tsipuro, uzo ve içkiler"
+   },
+   "note": null,
+   "sort": 14,
+   "visible": true
+  },
+  {
+   "id": "509a9cd7-0853-4cb5-ae0e-0367fc5db803",
+   "slug": "beer",
+   "name": {
+    "en": "Beers",
+    "el": "Μπύρες",
+    "ro": "Bere",
+    "tr": "Biralar"
+   },
+   "note": null,
+   "sort": 15,
+   "visible": true
+  },
+  {
+   "id": "05d6a592-59c5-4ad9-a21a-cdb472c3bd0b",
+   "slug": "soft",
+   "name": {
+    "en": "Soft drinks and juices",
+    "el": "Αναψυκτικά και χυμοί",
+    "ro": "Răcoritoare și sucuri",
+    "tr": "Meşrubat ve meyve suları"
+   },
+   "note": null,
+   "sort": 16,
+   "visible": true
+  }
+ ],
+ "items": [
+  {
+   "id": "ca4a0216-9a15-4083-aec3-6a4b116ae2c5",
+   "category_id": "aea1ff63-547a-44d4-a12d-4fb8ac0f4495",
+   "name": {
+    "en": "Bread portion",
+    "el": "Άρτος μερίδα",
+    "ro": "Porție de pâine",
+    "tr": "Ekmek porsiyonu"
+   },
+   "description": null,
+   "allergens": [
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 0,
+   "visible": true
+  },
+  {
+   "id": "d86da29f-342b-4a23-a4f2-bf88255f5085",
+   "category_id": "aea1ff63-547a-44d4-a12d-4fb8ac0f4495",
+   "name": {
+    "en": "Pitta bread",
+    "el": "Πίτα",
+    "ro": "Lipie pita",
+    "tr": "Pide ekmeği"
+   },
+   "description": {
+    "en": "Corn and wheat flour, virgin olive oil, oregano, salt.",
+    "el": "Αλεύρι καλαμποκιού και σίτου, παρθένο ελαιόλαδο, ρίγανη, αλάτι.",
+    "ro": "Făină de porumb și grâu, ulei de măsline virgin, oregano, sare.",
+    "tr": "Mısır ve buğday unu, sızma zeytinyağı, kekik, tuz."
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 1,
+   "visible": true
+  },
+  {
+   "id": "9cb98e54-a6a1-427c-a836-a54a49b3d805",
+   "category_id": "aea1ff63-547a-44d4-a12d-4fb8ac0f4495",
+   "name": {
+    "en": "Garlic bread",
+    "el": "Σκορδόψωμο",
+    "ro": "Pâine cu usturoi",
+    "tr": "Sarımsaklı ekmek"
+   },
+   "description": {
+    "en": "Toasted bread, virgin olive oil, oregano, salt, grated garlic, parsley.",
+    "el": "Φρυγανισμένο ψωμί, παρθένο ελαιόλαδο, ρίγανη, αλάτι, τριμμένο σκόρδο, μαϊντανός.",
+    "ro": "Pâine prăjită, ulei de măsline virgin, oregano, sare, usturoi ras, pătrunjel.",
+    "tr": "Kızarmış ekmek, sızma zeytinyağı, kekik, tuz, rendelenmiş sarımsak, maydanoz."
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 2,
+   "visible": true
+  },
+  {
+   "id": "b9e7bc63-e777-4afb-a687-cf202f307e21",
+   "category_id": "76ee9f70-e397-4417-a3d2-4d18e2bc14fa",
+   "name": {
+    "en": "Tzatziki",
+    "el": "Τζατζίκι",
+    "ro": "Tzatziki",
+    "tr": "Cacık (tzatziki)"
+   },
+   "description": {
+    "en": "Yoghurt dressing, cucumber, virgin olive oil, garlic, vinegar, dill.",
+    "el": "Έδεσμα γιαουρτιού, αγγούρι, παρθένο ελαιόλαδο, σκόρδο, ξύδι, άνηθος.",
+    "ro": "Sos de iaurt, castravete, ulei de măsline virgin, usturoi, oțet, mărar.",
+    "tr": "Yoğurt sosu, salatalık, sızma zeytinyağı, sarımsak, sirke, dereotu."
+   },
+   "allergens": [
+    "milk",
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 3,
+   "visible": true
+  },
+  {
+   "id": "c2019a2a-3238-448e-aef5-8f1f7b003849",
+   "category_id": "76ee9f70-e397-4417-a3d2-4d18e2bc14fa",
+   "name": {
+    "en": "Handmade spicy cheese dip",
+    "el": "Τυροκαυτερή χειροποίητη",
+    "ro": "Salată de brânză picantă",
+    "tr": "Acılı peynir ezmesi"
+   },
+   "description": {
+    "en": "Feta cheese, yoghurt dressing, green spicy pepper, virgin olive oil.",
+    "el": "Τυρί φέτα, έδεσμα γιαουρτιού, πράσινη καυτερή πιπεριά, παρθένο ελαιόλαδο.",
+    "ro": "Brânză feta, sos de iaurt, ardei iute verde, ulei de măsline virgin.",
+    "tr": "Feta peyniri, yoğurt sosu, yeşil acı biber, sızma zeytinyağı."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 4,
+   "visible": true
+  },
+  {
+   "id": "e25d3cf0-bb42-4a30-afdc-cae0d693ae4e",
+   "category_id": "76ee9f70-e397-4417-a3d2-4d18e2bc14fa",
+   "name": {
+    "en": "Aubergine dip",
+    "el": "Μελιτζανοσαλάτα",
+    "ro": "Salată de vinete",
+    "tr": "Patlıcan salatası"
+   },
+   "description": {
+    "en": "Aubergine, virgin olive oil, garlic, vinegar.",
+    "el": "Μελιτζάνα, παρθένο ελαιόλαδο, σκόρδο, ξύδι.",
+    "ro": "Vinete, ulei de măsline virgin, usturoi, oțet.",
+    "tr": "Patlıcan, sızma zeytinyağı, sarımsak, sirke."
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 5,
+   "visible": true
+  },
+  {
+   "id": "32759cba-8714-4957-a487-2e683c9a9ada",
+   "category_id": "76ee9f70-e397-4417-a3d2-4d18e2bc14fa",
+   "name": {
+    "en": "White taramas dip",
+    "el": "Ταραμοσαλάτα λευκή",
+    "ro": "Salată de icre albe",
+    "tr": "Beyaz tarama"
+   },
+   "description": {
+    "en": "Fish roe, bread, virgin olive oil, lemon.",
+    "el": "Αυγοτάραχο, ψωμί, παρθένο ελαιόλαδο, λεμόνι.",
+    "ro": "Icre, pâine, ulei de măsline virgin, lămâie.",
+    "tr": "Balık yumurtası, ekmek, sızma zeytinyağı, limon."
+   },
+   "allergens": [
+    "fish",
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 6,
+   "visible": true
+  },
+  {
+   "id": "4938d567-9a6e-4018-a0b3-51e0fe1e026f",
+   "category_id": "76ee9f70-e397-4417-a3d2-4d18e2bc14fa",
+   "name": {
+    "en": "Garlic dip",
+    "el": "Σκορδαλιά",
+    "ro": "Sos de usturoi (skordalia)",
+    "tr": "Sarımsak ezmesi"
+   },
+   "description": {
+    "en": "Bread, virgin olive oil, vinegar, salt, grated garlic.",
+    "el": "Ψωμί, παρθένο ελαιόλαδο, ξύδι, αλάτι, τριμμένο σκόρδο.",
+    "ro": "Pâine, ulei de măsline virgin, oțet, sare, usturoi ras.",
+    "tr": "Ekmek, sızma zeytinyağı, sirke, tuz, rendelenmiş sarımsak."
+   },
+   "allergens": [
+    "gluten",
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 7,
+   "visible": true
+  },
+  {
+   "id": "0f28b620-3b61-4b53-abcd-29c9dc13738d",
+   "category_id": "76ee9f70-e397-4417-a3d2-4d18e2bc14fa",
+   "name": {
+    "en": "Green chilli pepper",
+    "el": "Πιπεριά καυτερή",
+    "ro": "Ardei iute verde",
+    "tr": "Yeşil acı biber"
+   },
+   "description": {
+    "en": "Virgin olive oil, vinegar.",
+    "el": "Παρθένο ελαιόλαδο, ξύδι.",
+    "ro": "Ulei de măsline virgin, oțet.",
+    "tr": "Sızma zeytinyağı, sirke."
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 8,
+   "visible": true
+  },
+  {
+   "id": "4255b892-8b40-496d-a278-487b65895716",
+   "category_id": "76ee9f70-e397-4417-a3d2-4d18e2bc14fa",
+   "name": {
+    "en": "Anchovies",
+    "el": "Αντζούγιες",
+    "ro": "Anșoa",
+    "tr": "Ançüez"
+   },
+   "description": {
+    "en": "Anchovies, virgin olive oil, vinegar, served with onion and Thassos olives.",
+    "el": "Αντζούγιες, παρθένο ελαιόλαδο, ξύδι, σερβίρεται με κρεμμύδι και ελιές Θάσου.",
+    "ro": "Anșoa, ulei de măsline virgin, oțet, servit cu ceapă și măsline de Thassos.",
+    "tr": "Ançüez, sızma zeytinyağı, sirke, soğan ve Taşoz zeytini ile."
+   },
+   "allergens": [
+    "fish",
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 9,
+   "visible": true
+  },
+  {
+   "id": "148fda31-79b4-48ec-a51b-ab83748dd319",
+   "category_id": "76ee9f70-e397-4417-a3d2-4d18e2bc14fa",
+   "name": {
+    "en": "Feta cheese",
+    "el": "Τυρί φέτα",
+    "ro": "Brânză feta",
+    "tr": "Feta peyniri"
+   },
+   "description": {
+    "en": "Feta cheese, virgin olive oil, oregano.",
+    "el": "Τυρί φέτα, παρθένο ελαιόλαδο, ρίγανη.",
+    "ro": "Brânză feta, ulei de măsline virgin, oregano.",
+    "tr": "Feta peyniri, sızma zeytinyağı, kekik."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 10,
+   "visible": true
+  },
+  {
+   "id": "72767d75-b7ed-4c4c-a0e4-a9e33a0c3470",
+   "category_id": "76ee9f70-e397-4417-a3d2-4d18e2bc14fa",
+   "name": {
+    "en": "Mackerel",
+    "el": "Σκουμπρί",
+    "ro": "Macrou",
+    "tr": "Uskumru"
+   },
+   "description": null,
+   "allergens": [
+    "fish"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 11,
+   "visible": true
+  },
+  {
+   "id": "603b1a5d-1851-4dda-acb1-bc9ad793e715",
+   "category_id": "76ee9f70-e397-4417-a3d2-4d18e2bc14fa",
+   "name": {
+    "en": "Marinated anchovies",
+    "el": "Γαύρος μαρινάτος",
+    "ro": "Hamsii marinate",
+    "tr": "Marine hamsi"
+   },
+   "description": null,
+   "allergens": [
+    "fish",
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 12,
+   "visible": true
+  },
+  {
+   "id": "c076cb24-9b9a-46e7-a085-c29c753f5d8e",
+   "category_id": "639ada18-d02f-4d35-ab1c-3509a1698af1",
+   "name": {
+    "en": "Stuffed Florina red pepper",
+    "el": "Πιπεριά Φλωρίνης γεμιστή",
+    "ro": "Ardei roșu umplut",
+    "tr": "Kırmızı biber dolması"
+   },
+   "description": {
+    "en": "Feta cheese, virgin olive oil.",
+    "el": "Τυρί φέτα, παρθένο ελαιόλαδο.",
+    "ro": "Brânză feta, ulei de măsline virgin.",
+    "tr": "Feta peyniri, sızma zeytinyağı."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 13,
+   "visible": true
+  },
+  {
+   "id": "2c43d838-c4e9-42c5-a855-f051a4f8fbfe",
+   "category_id": "639ada18-d02f-4d35-ab1c-3509a1698af1",
+   "name": {
+    "en": "Stuffed roasted aubergine",
+    "el": "Μελιτζάνα γεμιστή ψητή",
+    "ro": "Vânătă umplută la cuptor",
+    "tr": "Fırında dolma patlıcan"
+   },
+   "description": {
+    "en": "Feta cheese, gouda cheese, parsley, garlic, virgin olive oil.",
+    "el": "Τυρί φέτα, γκούντα, μαϊντανός, σκόρδο, παρθένο ελαιόλαδο.",
+    "ro": "Brânză feta, brânză gouda, pătrunjel, usturoi, ulei de măsline virgin.",
+    "tr": "Feta peyniri, gouda peyniri, maydanoz, sarımsak, sızma zeytinyağı."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 14,
+   "visible": true
+  },
+  {
+   "id": "cb08ce3f-01c4-47af-abc2-54dc6150628c",
+   "category_id": "639ada18-d02f-4d35-ab1c-3509a1698af1",
+   "name": {
+    "en": "Fried zucchini",
+    "el": "Κολοκυθάκια τηγανητά",
+    "ro": "Dovlecei prăjiți",
+    "tr": "Kabak kızartması"
+   },
+   "description": {
+    "en": "Zucchini, wheat flour, sunflower oil, served with tzatziki.",
+    "el": "Κολοκυθάκια, αλεύρι σίτου, ηλιέλαιο, σερβίρεται με τζατζίκι.",
+    "ro": "Dovlecei, făină de grâu, ulei de floarea-soarelui, servit cu tzatziki.",
+    "tr": "Kabak, buğday unu, ayçiçek yağı, cacık ile servis edilir."
+   },
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 15,
+   "visible": true
+  },
+  {
+   "id": "92f34b13-b053-443e-aa38-1ad7b9503581",
+   "category_id": "639ada18-d02f-4d35-ab1c-3509a1698af1",
+   "name": {
+    "en": "Zucchini balls",
+    "el": "Κολοκυθοκεφτέδες",
+    "ro": "Chiftele de dovlecei",
+    "tr": "Kabak mücveri"
+   },
+   "description": {
+    "en": "Zucchini, extra virgin olive oil, wheat flour, dill, parsley, garlic, feta cheese.",
+    "el": "Κολοκυθάκια, έξτρα παρθένο ελαιόλαδο, αλεύρι σίτου, άνηθος, μαϊντανός, σκόρδο, τυρί φέτα.",
+    "ro": "Dovlecei, ulei de măsline extravirgin, făină de grâu, mărar, pătrunjel, usturoi, brânză feta.",
+    "tr": "Kabak, naturel sızma zeytinyağı, buğday unu, dereotu, maydanoz, sarımsak, feta peyniri."
+   },
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 16,
+   "visible": true
+  },
+  {
+   "id": "0e149369-8bb7-4f6c-a4bc-074a1c6cc68e",
+   "category_id": "639ada18-d02f-4d35-ab1c-3509a1698af1",
+   "name": {
+    "en": "Fried green peppers",
+    "el": "Πιπεριές τηγανητές",
+    "ro": "Ardei verzi prăjiți",
+    "tr": "Yeşil biber kızartması"
+   },
+   "description": {
+    "en": "Sunflower oil.",
+    "el": "Ηλιέλαιο.",
+    "ro": "Ulei de floarea-soarelui.",
+    "tr": "Ayçiçek yağı."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 17,
+   "visible": true
+  },
+  {
+   "id": "692d446b-70d5-4552-a461-e09d3f7fc577",
+   "category_id": "639ada18-d02f-4d35-ab1c-3509a1698af1",
+   "name": {
+    "en": "Fried aubergines",
+    "el": "Μελιτζάνα τηγανητή",
+    "ro": "Vinete prăjite",
+    "tr": "Patlıcan kızartması"
+   },
+   "description": {
+    "en": "Wheat flour, sunflower oil.",
+    "el": "Αλεύρι σίτου, ηλιέλαιο.",
+    "ro": "Făină de grâu, ulei de floarea-soarelui.",
+    "tr": "Buğday unu, ayçiçek yağı."
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 18,
+   "visible": true
+  },
+  {
+   "id": "db04d0dd-4167-481d-a4f1-512d43e35270",
+   "category_id": "639ada18-d02f-4d35-ab1c-3509a1698af1",
+   "name": {
+    "en": "Fried mixed vegetables",
+    "el": "Μιξ λαχανικών τηγανητά",
+    "ro": "Mix de legume prăjite",
+    "tr": "Karışık sebze kızartması"
+   },
+   "description": {
+    "en": "Vegetables, wheat flour, sunflower oil.",
+    "el": "Λαχανικά, αλεύρι σίτου, ηλιέλαιο.",
+    "ro": "Legume, făină de grâu, ulei de floarea-soarelui.",
+    "tr": "Sebzeler, buğday unu, ayçiçek yağı."
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 19,
+   "visible": true
+  },
+  {
+   "id": "a4639c91-66af-458d-a144-7a4f3d247b82",
+   "category_id": "639ada18-d02f-4d35-ab1c-3509a1698af1",
+   "name": {
+    "en": "Fresh french fries",
+    "el": "Φρέσκες πατάτες τηγανητές",
+    "ro": "Cartofi prăjiți proaspeți",
+    "tr": "Taze patates kızartması"
+   },
+   "description": {
+    "en": "Sunflower oil.",
+    "el": "Ηλιέλαιο.",
+    "ro": "Ulei de floarea-soarelui.",
+    "tr": "Ayçiçek yağı."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 20,
+   "visible": true
+  },
+  {
+   "id": "667db064-8881-43da-a78c-a3157c360327",
+   "category_id": "639ada18-d02f-4d35-ab1c-3509a1698af1",
+   "name": {
+    "en": "Oven potatoes",
+    "el": "Πατάτες φούρνου",
+    "ro": "Cartofi la cuptor",
+    "tr": "Fırın patates"
+   },
+   "description": {
+    "en": "Virgin olive oil, mustard, lemon, oregano, black pepper.",
+    "el": "Παρθένο ελαιόλαδο, μουστάρδα, λεμόνι, ρίγανη, μαύρο πιπέρι.",
+    "ro": "Ulei de măsline virgin, muștar, lămâie, oregano, piper negru.",
+    "tr": "Sızma zeytinyağı, hardal, limon, kekik, karabiber."
+   },
+   "allergens": [
+    "mustard"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 21,
+   "visible": true
+  },
+  {
+   "id": "7a9853e8-b1fc-465c-adc7-b8f4e7b09cc2",
+   "category_id": "639ada18-d02f-4d35-ab1c-3509a1698af1",
+   "name": {
+    "en": "Stuffed potato",
+    "el": "Πατάτα γεμιστή",
+    "ro": "Cartof umplut",
+    "tr": "Dolma patates"
+   },
+   "description": {
+    "en": "Bacon, milk cream, gouda cheese, mushrooms, feta cheese, virgin olive oil.",
+    "el": "Μπέικον, κρέμα γάλακτος, γκούντα, μανιτάρια, τυρί φέτα, παρθένο ελαιόλαδο.",
+    "ro": "Bacon, smântână, brânză gouda, ciuperci, brânză feta, ulei de măsline virgin.",
+    "tr": "Domuz pastırması (bacon), krema, gouda peyniri, mantar, feta peyniri, sızma zeytinyağı."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 22,
+   "visible": true
+  },
+  {
+   "id": "fff1f76e-5a3d-474d-ab61-129408af7d9b",
+   "category_id": "639ada18-d02f-4d35-ab1c-3509a1698af1",
+   "name": {
+    "en": "Grilled mushrooms",
+    "el": "Μανιτάρια ψητά",
+    "ro": "Ciuperci la grătar",
+    "tr": "Izgara mantar"
+   },
+   "description": {
+    "en": "Virgin olive oil, served with balsamic vinegar or olive oil and lemon.",
+    "el": "Παρθένο ελαιόλαδο, σερβίρεται με βαλσάμικο ή λεμόνι και ελαιόλαδο.",
+    "ro": "Ulei de măsline virgin, servit cu oțet balsamic sau ulei de măsline și lămâie.",
+    "tr": "Sızma zeytinyağı, balzamik sirke veya zeytinyağı ve limon ile."
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 23,
+   "visible": true
+  },
+  {
+   "id": "0b9de3c7-c859-4f62-afbc-56f300d44f97",
+   "category_id": "639ada18-d02f-4d35-ab1c-3509a1698af1",
+   "name": {
+    "en": "Stuffed mushrooms",
+    "el": "Μανιτάρια γεμιστά",
+    "ro": "Ciuperci umplute",
+    "tr": "Dolma mantar"
+   },
+   "description": {
+    "en": "Bacon, milk cream, gouda cheese, feta cheese, virgin olive oil.",
+    "el": "Μπέικον, κρέμα γάλακτος, γκούντα, τυρί φέτα, παρθένο ελαιόλαδο.",
+    "ro": "Bacon, smântână, brânză gouda, brânză feta, ulei de măsline virgin.",
+    "tr": "Domuz pastırması (bacon), krema, gouda peyniri, feta peyniri, sızma zeytinyağı."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 24,
+   "visible": true
+  },
+  {
+   "id": "5f0c6791-14e1-42f1-a5b4-4a511521f85f",
+   "category_id": "639ada18-d02f-4d35-ab1c-3509a1698af1",
+   "name": {
+    "en": "Sautéed mushrooms",
+    "el": "Μανιτάρια σωτέ",
+    "ro": "Ciuperci sote",
+    "tr": "Sote mantar"
+   },
+   "description": {
+    "en": "Green and red peppers, parsley, onion, garlic, virgin olive oil.",
+    "el": "Πράσινη και κόκκινη πιπεριά, μαϊντανός, κρεμμύδι, σκόρδο, παρθένο ελαιόλαδο.",
+    "ro": "Ardei verde și roșu, pătrunjel, ceapă, usturoi, ulei de măsline virgin.",
+    "tr": "Yeşil ve kırmızı biber, maydanoz, soğan, sarımsak, sızma zeytinyağı."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 25,
+   "visible": true
+  },
+  {
+   "id": "3dddb4fc-cbbf-4832-a51e-fed9de3827d4",
+   "category_id": "639ada18-d02f-4d35-ab1c-3509a1698af1",
+   "name": {
+    "en": "Stuffed vine leaves",
+    "el": "Ντολμαδάκια",
+    "ro": "Sarmale în foi de viță",
+    "tr": "Yaprak sarma"
+   },
+   "description": {
+    "en": "Vine leaves, virgin olive oil, rice, oregano, parsley, chili pepper, served with yoghurt dressing.",
+    "el": "Αμπελόφυλλα, παρθένο ελαιόλαδο, ρύζι, ρίγανη, μαϊντανός, καυτερή πιπεριά, συνοδεύεται με έδεσμα γιαουρτιού.",
+    "ro": "Frunze de viță, ulei de măsline virgin, orez, oregano, pătrunjel, ardei iute, servit cu sos de iaurt.",
+    "tr": "Asma yaprağı, sızma zeytinyağı, pirinç, kekik, maydanoz, acı biber, yoğurt sosu ile servis edilir."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 26,
+   "visible": true
+  },
+  {
+   "id": "fb793266-b3b3-4a65-ac48-70a431497dd8",
+   "category_id": "639ada18-d02f-4d35-ab1c-3509a1698af1",
+   "name": {
+    "en": "Octopus balls",
+    "el": "Χταποδοκεφτέδες",
+    "ro": "Chiftele de caracatiță",
+    "tr": "Ahtapot köftesi"
+   },
+   "description": {
+    "en": "Octopus*, virgin olive oil, wheat flour, onion, black pepper, mint.",
+    "el": "Χταπόδι*, παρθένο ελαιόλαδο, αλεύρι σίτου, κρεμμύδι, μαύρο πιπέρι, δυόσμος.",
+    "ro": "Caracatiță*, ulei de măsline virgin, făină de grâu, ceapă, piper negru, mentă.",
+    "tr": "Ahtapot*, sızma zeytinyağı, buğday unu, soğan, karabiber, nane."
+   },
+   "allergens": [
+    "molluscs",
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 27,
+   "visible": true
+  },
+  {
+   "id": "4f0356ed-ef36-45c0-acd4-3baca49b04cf",
+   "category_id": "545ecb68-a42a-48df-ad55-727a42303ee2",
+   "name": {
+    "en": "Greek salad",
+    "el": "Χωριάτικη",
+    "ro": "Salată grecească",
+    "tr": "Yunan salatası"
+   },
+   "description": {
+    "en": "Tomato, cucumber, feta cheese, onion, Thassos olives, green and red peppers, parsley, virgin olive oil, oregano.",
+    "el": "Ντομάτα, αγγούρι, τυρί φέτα, κρεμμύδι, ελιές Θάσου, πράσινη και κόκκινη πιπεριά, μαϊντανός, παρθένο ελαιόλαδο, ρίγανη.",
+    "ro": "Roșii, castravete, brânză feta, ceapă, măsline de Thassos, ardei verde și roșu, pătrunjel, ulei de măsline virgin, oregano.",
+    "tr": "Domates, salatalık, feta peyniri, soğan, Taşoz zeytini, yeşil ve kırmızı biber, maydanoz, sızma zeytinyağı, kekik."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 28,
+   "visible": true
+  },
+  {
+   "id": "60ab863f-7ec7-49ce-a1ba-8e9f2cf2d049",
+   "category_id": "545ecb68-a42a-48df-ad55-727a42303ee2",
+   "name": {
+    "en": "Caesar salad",
+    "el": "Σαλάτα του Καίσαρα",
+    "ro": "Salată Caesar",
+    "tr": "Sezar salata"
+   },
+   "description": {
+    "en": "Lettuce, iceberg, chicken, croutons, Caesar sauce, corn, kefalotyri (yellow hard cheese), virgin olive oil.",
+    "el": "Μαρούλι, άισμπεργκ, κοτόπουλο, κρουτόν, σάλτσα Caesar, καλαμπόκι, κεφαλοτύρι, παρθένο ελαιόλαδο.",
+    "ro": "Salată verde, salată iceberg, pui, crutoane, sos Caesar, porumb, kefalotiri (brânză tare), ulei de măsline virgin.",
+    "tr": "Marul, aysberg marul, tavuk, kruton, Sezar sos, mısır, kefalotiri (sert sarı peynir), sızma zeytinyağı."
+   },
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 29,
+   "visible": true
+  },
+  {
+   "id": "7a72e13f-dc56-4206-ad53-6c8dbf98c383",
+   "category_id": "545ecb68-a42a-48df-ad55-727a42303ee2",
+   "name": {
+    "en": "Aphrodite salad",
+    "el": "Αφροδίτη",
+    "ro": "Salată Afrodita",
+    "tr": "Afrodit salatası"
+   },
+   "description": {
+    "en": "Rocket, lettuce, tomato, cucumber, barley rusk, feta cheese, sliced olives, virgin olive oil.",
+    "el": "Ρόκα, μαρούλι, ντομάτα, αγγούρι, παξιμάδι κριθαρένιο, τυρί φέτα, κομμένες ελιές, παρθένο ελαιόλαδο.",
+    "ro": "Rucola, salată verde, roșii, castravete, pesmet de orz, brânză feta, măsline feliate, ulei de măsline virgin.",
+    "tr": "Roka, marul, domates, salatalık, arpa peksimeti, feta peyniri, dilimlenmiş zeytin, sızma zeytinyağı."
+   },
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 30,
+   "visible": true
+  },
+  {
+   "id": "f0fdba1e-9150-401a-a1f7-b54f0214859f",
+   "category_id": "545ecb68-a42a-48df-ad55-727a42303ee2",
+   "name": {
+    "en": "Mom's salad",
+    "el": "Σαλάτα της μαμάς",
+    "ro": "Salata mamei",
+    "tr": "Annemin salatası"
+   },
+   "description": {
+    "en": "Rocket, lettuce, cherry tomatoes, kefalotyri (yellow hard cheese), walnuts, yoghurt dressing, smoked turkey, virgin olive oil.",
+    "el": "Ρόκα, μαρούλι, ντοματίνια, κεφαλοτύρι, καρύδια, έδεσμα γιαουρτιού, γαλοπούλα καπνιστή, παρθένο ελαιόλαδο.",
+    "ro": "Rucola, salată verde, roșii cherry, kefalotiri (brânză tare), nuci, sos de iaurt, curcan afumat, ulei de măsline virgin.",
+    "tr": "Roka, marul, çeri domates, kefalotiri (sert sarı peynir), ceviz, yoğurt sosu, füme hindi, sızma zeytinyağı."
+   },
+   "allergens": [
+    "milk",
+    "nuts"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 31,
+   "visible": true
+  },
+  {
+   "id": "d9e57090-f52d-45d2-aebb-f80e25a59b01",
+   "category_id": "545ecb68-a42a-48df-ad55-727a42303ee2",
+   "name": {
+    "en": "Ntakos",
+    "el": "Ντάκος",
+    "ro": "Ntakos",
+    "tr": "Ntakos"
+   },
+   "description": {
+    "en": "Tomato, white cheese, barley rusk, sliced olives, oregano, virgin olive oil.",
+    "el": "Ντομάτα, λευκό τυρί, παξιμάδι κριθαρένιο, κομμένες ελιές, ρίγανη, παρθένο ελαιόλαδο.",
+    "ro": "Roșii, brânză albă, pesmet de orz, măsline feliate, oregano, ulei de măsline virgin.",
+    "tr": "Domates, beyaz peynir, arpa peksimeti, dilimlenmiş zeytin, kekik, sızma zeytinyağı."
+   },
+   "allergens": [
+    "milk",
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 32,
+   "visible": true
+  },
+  {
+   "id": "13b107aa-16f7-402d-a115-74275e16c67e",
+   "category_id": "545ecb68-a42a-48df-ad55-727a42303ee2",
+   "name": {
+    "en": "Pandesia salad",
+    "el": "Πανδαισία",
+    "ro": "Salată Pandesia",
+    "tr": "Pandesia salatası"
+   },
+   "description": {
+    "en": "Rocket, lettuce, cherry tomatoes, seasonal fruit, kefalotyri (yellow hard cheese), virgin olive oil.",
+    "el": "Ρόκα, μαρούλι, ντοματίνια, φρούτο εποχής, κεφαλοτύρι, παρθένο ελαιόλαδο.",
+    "ro": "Rucola, salată verde, roșii cherry, fructe de sezon, kefalotiri (brânză tare), ulei de măsline virgin.",
+    "tr": "Roka, marul, çeri domates, mevsim meyvesi, kefalotiri (sert sarı peynir), sızma zeytinyağı."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 33,
+   "visible": true
+  },
+  {
+   "id": "8ef67acc-bb44-4fb7-ae69-fd96e3147dd9",
+   "category_id": "545ecb68-a42a-48df-ad55-727a42303ee2",
+   "name": {
+    "en": "Tuna salad",
+    "el": "Τονοσαλάτα",
+    "ro": "Salată de ton",
+    "tr": "Ton balıklı salata"
+   },
+   "description": {
+    "en": "Canned tuna, virgin olive oil, lettuce, tomato, cucumber, mayonnaise, onion.",
+    "el": "Τόνος κονσέρβα, παρθένο ελαιόλαδο, μαρούλι, ντομάτα, αγγούρι, μαγιονέζα, κρεμμύδι.",
+    "ro": "Ton conservă, ulei de măsline virgin, salată verde, roșii, castravete, maioneză, ceapă.",
+    "tr": "Konserve ton balığı, sızma zeytinyağı, marul, domates, salatalık, mayonez, soğan."
+   },
+   "allergens": [
+    "fish",
+    "eggs"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 34,
+   "visible": true
+  },
+  {
+   "id": "464456e8-69fe-4e9d-a0a8-211425acdb2f",
+   "category_id": "545ecb68-a42a-48df-ad55-727a42303ee2",
+   "name": {
+    "en": "Lettuce, rocket and kefalotyri",
+    "el": "Μαρούλι-ρόκα-κεφαλοτύρι",
+    "ro": "Salată, rucola și kefalotiri",
+    "tr": "Marul, roka ve kefalotiri"
+   },
+   "description": {
+    "en": "Rocket, lettuce, kefalotyri (yellow hard cheese), virgin olive oil, balsamic vinegar.",
+    "el": "Ρόκα, μαρούλι, κεφαλοτύρι, παρθένο ελαιόλαδο, βαλσάμικο.",
+    "ro": "Rucola, salată verde, kefalotiri (brânză tare), ulei de măsline virgin, oțet balsamic.",
+    "tr": "Roka, marul, kefalotiri (sert sarı peynir), sızma zeytinyağı, balzamik sirke."
+   },
+   "allergens": [
+    "milk",
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 35,
+   "visible": true
+  },
+  {
+   "id": "6a6b77ae-a952-484f-a91c-91e8f8313bfd",
+   "category_id": "545ecb68-a42a-48df-ad55-727a42303ee2",
+   "name": {
+    "en": "Beetroot",
+    "el": "Παντζάρι",
+    "ro": "Sfeclă roșie",
+    "tr": "Pancar salatası"
+   },
+   "description": {
+    "en": "Boiled beetroot, virgin olive oil, garlic, parsley, vinegar.",
+    "el": "Παντζάρι βρασμένο, παρθένο ελαιόλαδο, σκόρδο, μαϊντανός, ξύδι.",
+    "ro": "Sfeclă fiartă, ulei de măsline virgin, usturoi, pătrunjel, oțet.",
+    "tr": "Haşlanmış pancar, sızma zeytinyağı, sarımsak, maydanoz, sirke."
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 36,
+   "visible": true
+  },
+  {
+   "id": "c4cf3a46-afa2-4424-a914-1ba5e5f84014",
+   "category_id": "545ecb68-a42a-48df-ad55-727a42303ee2",
+   "name": {
+    "en": "Tomato and cucumber salad",
+    "el": "Αγγουροντομάτα",
+    "ro": "Salată de roșii și castraveți",
+    "tr": "Çoban salata"
+   },
+   "description": {
+    "en": "Tomato, cucumber, virgin olive oil, onion, parsley, Thassos olives.",
+    "el": "Ντομάτα, αγγούρι, παρθένο ελαιόλαδο, κρεμμύδι, μαϊντανός, ελιές Θάσου.",
+    "ro": "Roșii, castravete, ulei de măsline virgin, ceapă, pătrunjel, măsline de Thassos.",
+    "tr": "Domates, salatalık, sızma zeytinyağı, soğan, maydanoz, Taşoz zeytini."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 37,
+   "visible": true
+  },
+  {
+   "id": "5af9ad47-ba59-499b-a896-339934568ac7",
+   "category_id": "545ecb68-a42a-48df-ad55-727a42303ee2",
+   "name": {
+    "en": "Cabbage and carrot",
+    "el": "Πικάντικη",
+    "ro": "Varză cu morcov",
+    "tr": "Lahana havuç salatası"
+   },
+   "description": {
+    "en": "Cabbage, carrot.",
+    "el": "Λάχανο, καρότο.",
+    "ro": "Varză, morcov.",
+    "tr": "Lahana, havuç."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 38,
+   "visible": true
+  },
+  {
+   "id": "5e41d37a-0eb6-4022-a99d-2fe0cfaa8baa",
+   "category_id": "313bcae1-34c9-4d05-a1e2-9bced4f65eaa",
+   "name": {
+    "en": "Hanum borek",
+    "el": "Χανούμ μπορέκ",
+    "ro": "Hanum borek",
+    "tr": "Hanım böreği"
+   },
+   "description": {
+    "en": "Filo pastry, pastourma, egg, gouda cheese, feta cheese, yoghurt dressing, wheat flour, sunflower oil.",
+    "el": "Φύλλο κρούστας, παστουρμάς, αυγό, γκούντα, τυρί φέτα, έδεσμα γιαουρτιού, αλεύρι σίτου, ηλιέλαιο.",
+    "ro": "Foi de plăcintă, pastrama, ou, brânză gouda, brânză feta, sos de iaurt, făină de grâu, ulei de floarea-soarelui.",
+    "tr": "Yufka, pastırma, yumurta, gouda peyniri, feta peyniri, yoğurt sosu, buğday unu, ayçiçek yağı."
+   },
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 39,
+   "visible": true
+  },
+  {
+   "id": "e8e768c9-da9b-4f20-ae9a-8729860b4f77",
+   "category_id": "313bcae1-34c9-4d05-a1e2-9bced4f65eaa",
+   "name": {
+    "en": "Bougiourdi",
+    "el": "Μπουγιουρντί",
+    "ro": "Bugiurdi",
+    "tr": "Buyurdi"
+   },
+   "description": {
+    "en": "Feta cheese, white cheese, kefalotyri (yellow hard cheese), gouda cheese, green and red peppers, virgin olive oil.",
+    "el": "Τυρί φέτα, λευκό τυρί, κεφαλοτύρι, γκούντα, πράσινη και κόκκινη πιπεριά, παρθένο ελαιόλαδο.",
+    "ro": "Brânză feta, brânză albă, kefalotiri (brânză tare), brânză gouda, ardei verde și roșu, ulei de măsline virgin.",
+    "tr": "Feta peyniri, beyaz peynir, kefalotiri (sert sarı peynir), gouda peyniri, yeşil ve kırmızı biber, sızma zeytinyağı."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 40,
+   "visible": true
+  },
+  {
+   "id": "3c3c8318-b71b-4c14-ae0b-b6b1d1178b9a",
+   "category_id": "313bcae1-34c9-4d05-a1e2-9bced4f65eaa",
+   "name": {
+    "en": "Grilled feta cheese",
+    "el": "Τυρί φέτα ψητή",
+    "ro": "Feta la grătar",
+    "tr": "Izgara feta"
+   },
+   "description": {
+    "en": "Feta cheese, tomato, green pepper, virgin olive oil, oregano.",
+    "el": "Τυρί φέτα, ντομάτα, πράσινη πιπεριά, παρθένο ελαιόλαδο, ρίγανη.",
+    "ro": "Brânză feta, roșii, ardei verde, ulei de măsline virgin, oregano.",
+    "tr": "Feta peyniri, domates, yeşil biber, sızma zeytinyağı, kekik."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 41,
+   "visible": true
+  },
+  {
+   "id": "62636ce8-2957-4e99-ad6a-bf097ecd5ecf",
+   "category_id": "313bcae1-34c9-4d05-a1e2-9bced4f65eaa",
+   "name": {
+    "en": "Kefalotyri saganaki",
+    "el": "Κεφαλοτύρι σαγανάκι",
+    "ro": "Kefalotiri saganaki",
+    "tr": "Kefalotiri saganaki"
+   },
+   "description": {
+    "en": "Kefalotyri (yellow hard cheese), white flour, sunflower oil.",
+    "el": "Κεφαλοτύρι, αλεύρι, ηλιέλαιο.",
+    "ro": "Kefalotiri (brânză tare), făină albă, ulei de floarea-soarelui.",
+    "tr": "Kefalotiri (sert sarı peynir), beyaz un, ayçiçek yağı."
+   },
+   "allergens": [
+    "milk",
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 42,
+   "visible": true
+  },
+  {
+   "id": "9b631e05-6aad-477a-a1c2-4a504b5ec0fe",
+   "category_id": "313bcae1-34c9-4d05-a1e2-9bced4f65eaa",
+   "name": {
+    "en": "Grilled halloumi",
+    "el": "Χαλούμι ψητό σχάρας",
+    "ro": "Halloumi la grătar",
+    "tr": "Izgara hellim"
+   },
+   "description": {
+    "en": "Virgin olive oil, served with tomato, olive oil and lemon.",
+    "el": "Παρθένο ελαιόλαδο, σερβίρεται με ντομάτα, λεμόνι, ελαιόλαδο.",
+    "ro": "Ulei de măsline virgin, servit cu roșii, ulei de măsline și lămâie.",
+    "tr": "Sızma zeytinyağı, domates, zeytinyağı ve limon ile."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 43,
+   "visible": true
+  },
+  {
+   "id": "18bbcd67-1ea2-4298-a341-6ff2369e0fb1",
+   "category_id": "313bcae1-34c9-4d05-a1e2-9bced4f65eaa",
+   "name": {
+    "en": "Grilled talagani",
+    "el": "Ταλαγάνι ψητό",
+    "ro": "Talagani la grătar",
+    "tr": "Izgara talagani"
+   },
+   "description": {
+    "en": "Goat's milk cheese, white flour, sunflower oil, forest fruit jam, served with balsamic vinegar or olive oil and lemon.",
+    "el": "Κατσικίσιο τυρί, αλεύρι, ηλιέλαιο, μαρμελάδα φρούτων του δάσους, σερβίρεται με βαλσάμικο ή λεμόνι και ελαιόλαδο.",
+    "ro": "Brânză de capră, făină albă, ulei de floarea-soarelui, gem de fructe de pădure, servit cu oțet balsamic sau ulei de măsline și lămâie.",
+    "tr": "Keçi peyniri, beyaz un, ayçiçek yağı, orman meyveli reçel, balzamik sirke veya zeytinyağı ve limon ile."
+   },
+   "allergens": [
+    "milk",
+    "gluten",
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 44,
+   "visible": true
+  },
+  {
+   "id": "1c634607-eb3c-4a53-adae-ef7afb96d522",
+   "category_id": "313bcae1-34c9-4d05-a1e2-9bced4f65eaa",
+   "name": {
+    "en": "Fried feta with honey",
+    "el": "Φέτα με μέλι",
+    "ro": "Feta prăjită cu miere",
+    "tr": "Ballı feta kızartması"
+   },
+   "description": {
+    "en": "Feta cheese, filo pastry, honey, sunflower oil.",
+    "el": "Τυρί φέτα, φύλλο κρούστας, μέλι, ηλιέλαιο.",
+    "ro": "Brânză feta, foi de plăcintă, miere, ulei de floarea-soarelui.",
+    "tr": "Feta peyniri, yufka, bal, ayçiçek yağı."
+   },
+   "allergens": [
+    "milk",
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 45,
+   "visible": true
+  },
+  {
+   "id": "58aa03f3-9abe-446f-a042-b9c5b03c6df7",
+   "category_id": "313bcae1-34c9-4d05-a1e2-9bced4f65eaa",
+   "name": {
+    "en": "Handmade cheese croquettes",
+    "el": "Κασεροκροκέτες χειροποίητες",
+    "ro": "Crochete de brânză",
+    "tr": "Ev yapımı peynir kroket"
+   },
+   "description": {
+    "en": "Wheat flour, gouda cheese, kefalotyri (yellow hard cheese), lemon, egg, white pepper, sunflower oil.",
+    "el": "Αλεύρι σίτου, γκούντα, κεφαλοτύρι, λεμόνι, αυγό, λευκό πιπέρι, ηλιέλαιο.",
+    "ro": "Făină de grâu, brânză gouda, kefalotiri (brânză tare), lămâie, ou, piper alb, ulei de floarea-soarelui.",
+    "tr": "Buğday unu, gouda peyniri, kefalotiri (sert sarı peynir), limon, yumurta, beyaz biber, ayçiçek yağı."
+   },
+   "allergens": [
+    "gluten",
+    "milk",
+    "eggs"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 46,
+   "visible": true
+  },
+  {
+   "id": "747fa41d-418d-44c6-a4f9-180f1a1c8e8e",
+   "category_id": "b752851f-b3ec-4119-a41f-4c3cfbb70706",
+   "name": {
+    "en": "Chicken soup",
+    "el": "Κοτόσουπα",
+    "ro": "Supă de pui",
+    "tr": "Tavuk çorbası"
+   },
+   "description": {
+    "en": "Chicken, rice, extra virgin olive oil, egg, lemon, carrot, onion, parsley.",
+    "el": "Κοτόπουλο, ρύζι, έξτρα παρθένο ελαιόλαδο, αυγό, λεμόνι, καρότο, κρεμμύδι, μαϊντανός.",
+    "ro": "Pui, orez, ulei de măsline extravirgin, ou, lămâie, morcov, ceapă, pătrunjel.",
+    "tr": "Tavuk, pirinç, naturel sızma zeytinyağı, yumurta, limon, havuç, soğan, maydanoz."
+   },
+   "allergens": [
+    "eggs"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 47,
+   "visible": true
+  },
+  {
+   "id": "52b7b56c-928c-4dbd-a7c6-47e3021bf772",
+   "category_id": "b752851f-b3ec-4119-a41f-4c3cfbb70706",
+   "name": {
+    "en": "Fish soup",
+    "el": "Ψαρόσουπα",
+    "ro": "Supă de pește",
+    "tr": "Balık çorbası"
+   },
+   "description": {
+    "en": "Fresh fish, lemon, celery, potatoes, onion, virgin olive oil.",
+    "el": "Φρέσκα ψάρια, λεμόνι, σέλινο, πατάτες, κρεμμύδι, παρθένο ελαιόλαδο.",
+    "ro": "Pește proaspăt, lămâie, țelină, cartofi, ceapă, ulei de măsline virgin.",
+    "tr": "Taze balık, limon, kereviz, patates, soğan, sızma zeytinyağı."
+   },
+   "allergens": [
+    "fish",
+    "celery"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 48,
+   "visible": true
+  },
+  {
+   "id": "0a35bdbf-1768-4254-a625-0eb665915268",
+   "category_id": "b752851f-b3ec-4119-a41f-4c3cfbb70706",
+   "name": {
+    "en": "Tomato soup",
+    "el": "Ντοματόσουπα",
+    "ro": "Supă de roșii",
+    "tr": "Domates çorbası"
+   },
+   "description": {
+    "en": "Tomato, spices, virgin olive oil.",
+    "el": "Ντομάτα, μπαχαρικά, παρθένο ελαιόλαδο.",
+    "ro": "Roșii, condimente, ulei de măsline virgin.",
+    "tr": "Domates, baharatlar, sızma zeytinyağı."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 49,
+   "visible": true
+  },
+  {
+   "id": "4bc035e8-c809-48d7-a570-d32e999a75df",
+   "category_id": "b752851f-b3ec-4119-a41f-4c3cfbb70706",
+   "name": {
+    "en": "Giouvarlakia (meatball soup)",
+    "el": "Γιουβαρλάκια",
+    "ro": "Supă cu perișoare",
+    "tr": "Sulu köfte çorbası"
+   },
+   "description": {
+    "en": "100% fresh ground beef, bread, wheat flour, rice, white pepper, lemon, virgin olive oil.",
+    "el": "100% νωπός μοσχαρίσιος κιμάς, ψωμί, αλεύρι σίτου, ρύζι, λευκό πιπέρι, λεμόνι, παρθένο ελαιόλαδο.",
+    "ro": "100% carne tocată de vită, pâine, făină de grâu, orez, piper alb, lămâie, ulei de măsline virgin.",
+    "tr": "%100 taze dana kıyma, ekmek, buğday unu, pirinç, beyaz biber, limon, sızma zeytinyağı."
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 50,
+   "visible": true
+  },
+  {
+   "id": "9102b734-6f8e-4b80-aad0-00096a9d40b2",
+   "category_id": "76c76522-d629-40ac-ab06-bfb3c7eceadc",
+   "name": {
+    "en": "Napolitana",
+    "el": "Ναπολιτάνα",
+    "ro": "Napoletana",
+    "tr": "Napoliten"
+   },
+   "description": {
+    "en": "Virgin olive oil, tomato sauce, tomato, garlic.",
+    "el": "Παρθένο ελαιόλαδο, σάλτσα ντομάτας, ντομάτα, σκόρδο.",
+    "ro": "Ulei de măsline virgin, sos de roșii, roșii, usturoi.",
+    "tr": "Sızma zeytinyağı, domates sosu, domates, sarımsak."
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 51,
+   "visible": true
+  },
+  {
+   "id": "2a07164e-f0ca-4e8f-af87-b2776b7788ca",
+   "category_id": "76c76522-d629-40ac-ab06-bfb3c7eceadc",
+   "name": {
+    "en": "Bolognese",
+    "el": "Μπολονέζ",
+    "ro": "Bolognese",
+    "tr": "Bolonez"
+   },
+   "description": {
+    "en": "100% fresh ground beef, virgin olive oil, onion, garlic, parsley.",
+    "el": "100% νωπός μοσχαρίσιος κιμάς, παρθένο ελαιόλαδο, κρεμμύδι, σκόρδο, μαϊντανός.",
+    "ro": "100% carne tocată de vită, ulei de măsline virgin, ceapă, usturoi, pătrunjel.",
+    "tr": "%100 taze dana kıyma, sızma zeytinyağı, soğan, sarımsak, maydanoz."
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 52,
+   "visible": true
+  },
+  {
+   "id": "ad428925-2e7e-4229-a381-da722da952b7",
+   "category_id": "76c76522-d629-40ac-ab06-bfb3c7eceadc",
+   "name": {
+    "en": "Carbonara",
+    "el": "Καρμπονάρα",
+    "ro": "Carbonara",
+    "tr": "Karbonara"
+   },
+   "description": {
+    "en": "Milk cream, bacon, parmesan cheese, cow's butter, mushrooms, virgin olive oil.",
+    "el": "Κρέμα γάλακτος, μπέικον, παρμεζάνα, βούτυρο αγελάδος, μανιτάρια, παρθένο ελαιόλαδο.",
+    "ro": "Smântână, bacon, parmezan, unt, ciuperci, ulei de măsline virgin.",
+    "tr": "Krema, domuz pastırması (bacon), parmesan peyniri, tereyağı, mantar, sızma zeytinyağı."
+   },
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 53,
+   "visible": true
+  },
+  {
+   "id": "5d82f784-133c-4426-a335-90f99a19631c",
+   "category_id": "76c76522-d629-40ac-ab06-bfb3c7eceadc",
+   "name": {
+    "en": "Maria's penne",
+    "el": "Πέννες Μαρία",
+    "ro": "Penne Maria",
+    "tr": "Maria penne"
+   },
+   "description": {
+    "en": "Chicken breast, mushrooms, peppers, parsley, milk cream, virgin olive oil.",
+    "el": "Στήθος κοτόπουλο, μανιτάρια, πιπεριές, μαϊντανός, κρέμα γάλακτος, παρθένο ελαιόλαδο.",
+    "ro": "Piept de pui, ciuperci, ardei, pătrunjel, smântână, ulei de măsline virgin.",
+    "tr": "Tavuk göğsü, mantar, biber, maydanoz, krema, sızma zeytinyağı."
+   },
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 54,
+   "visible": true
+  },
+  {
+   "id": "f3e7dd7f-9d20-4a1c-aa9d-0ed2a42b1216",
+   "category_id": "76c76522-d629-40ac-ab06-bfb3c7eceadc",
+   "name": {
+    "en": "Penne chicken curry",
+    "el": "Πέννες κοτόπουλο κάρυ",
+    "ro": "Penne cu pui și curry",
+    "tr": "Köri soslu tavuklu penne"
+   },
+   "description": {
+    "en": "Chicken breast, mushrooms, peppers, milk cream, parsley, grated yellow cheese, virgin olive oil.",
+    "el": "Στήθος κοτόπουλο, μανιτάρια, πιπεριές, κρέμα γάλακτος, μαϊντανός, τριμμένο κίτρινο τυρί, παρθένο ελαιόλαδο.",
+    "ro": "Piept de pui, ciuperci, ardei, smântână, pătrunjel, cașcaval ras, ulei de măsline virgin.",
+    "tr": "Tavuk göğsü, mantar, biber, krema, maydanoz, rendelenmiş kaşar, sızma zeytinyağı."
+   },
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 55,
+   "visible": true
+  },
+  {
+   "id": "4ea53c54-0dd6-479b-a3ea-878658fcaded",
+   "category_id": "76c76522-d629-40ac-ab06-bfb3c7eceadc",
+   "name": {
+    "en": "Shrimp spaghetti",
+    "el": "Γαριδομακαρονάδα",
+    "ro": "Spaghete cu creveți",
+    "tr": "Karidesli spagetti"
+   },
+   "description": {
+    "en": "Shrimps*, virgin olive oil, tomato sauce, green pepper.",
+    "el": "Γαρίδες*, παρθένο ελαιόλαδο, σάλτσα ντομάτας, πράσινη πιπεριά.",
+    "ro": "Creveți*, ulei de măsline virgin, sos de roșii, ardei verde.",
+    "tr": "Karides*, sızma zeytinyağı, domates sosu, yeşil biber."
+   },
+   "allergens": [
+    "gluten",
+    "crustaceans"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 56,
+   "visible": true
+  },
+  {
+   "id": "9d5fb99e-48e1-445a-a93d-668320e48e9a",
+   "category_id": "76c76522-d629-40ac-ab06-bfb3c7eceadc",
+   "name": {
+    "en": "Seafood pasta",
+    "el": "Μακαρονάδα θαλασσινών",
+    "ro": "Paste cu fructe de mare",
+    "tr": "Deniz ürünlü makarna"
+   },
+   "description": {
+    "en": "Squid*, shrimps*, mussels, tomato sauce, virgin olive oil.",
+    "el": "Καλαμάρι*, γαρίδες*, μύδια, σάλτσα ντομάτας, παρθένο ελαιόλαδο.",
+    "ro": "Calamar*, creveți*, midii, sos de roșii, ulei de măsline virgin.",
+    "tr": "Kalamar*, karides*, midye, domates sosu, sızma zeytinyağı."
+   },
+   "allergens": [
+    "gluten",
+    "molluscs",
+    "crustaceans"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 57,
+   "visible": true
+  },
+  {
+   "id": "e368c3b7-fbb2-4f7d-a9b8-8114954c480a",
+   "category_id": "a9143ef2-79a3-4be1-a9b4-1684992d871d",
+   "name": {
+    "en": "Moussaka",
+    "el": "Μουσακάς",
+    "ro": "Musaca",
+    "tr": "Musakka"
+   },
+   "description": {
+    "en": "100% fresh ground beef, potatoes, aubergine, béchamel, virgin olive oil, served with yoghurt dressing.",
+    "el": "100% νωπός μοσχαρίσιος κιμάς, πατάτες, μελιτζάνα, μπεσαμέλ, παρθένο ελαιόλαδο, συνοδεύεται με έδεσμα γιαουρτιού.",
+    "ro": "100% carne tocată de vită, cartofi, vinete, sos bechamel, ulei de măsline virgin, servit cu sos de iaurt.",
+    "tr": "%100 taze dana kıyma, patates, patlıcan, beşamel, sızma zeytinyağı, yoğurt sosu ile servis edilir."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 58,
+   "visible": true
+  },
+  {
+   "id": "150055e2-fe47-4ac2-ac3e-2294a7f36531",
+   "category_id": "a9143ef2-79a3-4be1-a9b4-1684992d871d",
+   "name": {
+    "en": "Veal in tomato sauce",
+    "el": "Μοσχάρι κοκκινιστό",
+    "ro": "Vițel în sos de roșii",
+    "tr": "Domates soslu dana"
+   },
+   "description": {
+    "en": "Fresh beef, virgin olive oil, tomato sauce, garlic, basil, red wine, with oven potatoes and rice.",
+    "el": "Νωπό μοσχαρίσιο κρέας, παρθένο ελαιόλαδο, σάλτσα ντομάτας, σκόρδο, βασιλικός, κρασί κόκκινο, με πατάτες φούρνου και ρύζι.",
+    "ro": "Carne proaspătă de vită, ulei de măsline virgin, sos de roșii, usturoi, busuioc, vin roșu, cu cartofi la cuptor și orez.",
+    "tr": "Taze dana eti, sızma zeytinyağı, domates sosu, sarımsak, fesleğen, kırmızı şarap, fırın patates ve pilav ile."
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 59,
+   "visible": true
+  },
+  {
+   "id": "ae7aaf7e-6a26-4555-a3e0-21fb3c415af2",
+   "category_id": "a9143ef2-79a3-4be1-a9b4-1684992d871d",
+   "name": {
+    "en": "Beef stifado",
+    "el": "Μοσχάρι στιφάδο",
+    "ro": "Stifado de vită",
+    "tr": "Dana stifado"
+   },
+   "description": {
+    "en": "Fresh beef, virgin olive oil, tomato sauce, baby onions, garlic, basil, red wine, cinnamon, with oven potatoes and rice.",
+    "el": "Νωπό μοσχαρίσιο κρέας, παρθένο ελαιόλαδο, σάλτσα ντομάτας, κρεμμυδάκια, σκόρδο, βασιλικός, κρασί κόκκινο, κανέλα, με πατάτες φούρνου και ρύζι.",
+    "ro": "Carne proaspătă de vită, ulei de măsline virgin, sos de roșii, ceapă mică, usturoi, busuioc, vin roșu, scorțișoară, cu cartofi la cuptor și orez.",
+    "tr": "Taze dana eti, sızma zeytinyağı, domates sosu, arpacık soğan, sarımsak, fesleğen, kırmızı şarap, tarçın, fırın patates ve pilav ile."
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 60,
+   "visible": true
+  },
+  {
+   "id": "14de959b-be12-4b65-ae44-dd556681155c",
+   "category_id": "a9143ef2-79a3-4be1-a9b4-1684992d871d",
+   "name": {
+    "en": "Lamb kleftiko",
+    "el": "Κλέφτικο",
+    "ro": "Kleftiko de miel",
+    "tr": "Kuzu kleftiko"
+   },
+   "description": {
+    "en": "Lamb, virgin olive oil, peppers, onion, garlic, potatoes, aubergine, zucchini, carrot, gouda cheese.",
+    "el": "Αρνί, παρθένο ελαιόλαδο, πιπεριές, κρεμμύδι, σκόρδο, πατάτες, μελιτζάνα, κολοκυθάκια, καρότο, γκούντα.",
+    "ro": "Miel, ulei de măsline virgin, ardei, ceapă, usturoi, cartofi, vinete, dovlecei, morcov, brânză gouda.",
+    "tr": "Kuzu, sızma zeytinyağı, biber, soğan, sarımsak, patates, patlıcan, kabak, havuç, gouda peyniri."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 61,
+   "visible": true
+  },
+  {
+   "id": "ac11977f-c48f-4d4d-a2e3-b146232bbacd",
+   "category_id": "a9143ef2-79a3-4be1-a9b4-1684992d871d",
+   "name": {
+    "en": "Papoutsakia (stuffed aubergines)",
+    "el": "Παπουτσάκια",
+    "ro": "Papoutsakia (vinete umplute)",
+    "tr": "Papuçaki (karnıyarık)"
+   },
+   "description": {
+    "en": "100% fresh ground beef, aubergine, béchamel, virgin olive oil, with oven potatoes and rice.",
+    "el": "100% νωπός μοσχαρίσιος κιμάς, μελιτζάνα, μπεσαμέλ, παρθένο ελαιόλαδο, με πατάτες φούρνου και ρύζι.",
+    "ro": "100% carne tocată de vită, vinete, sos bechamel, ulei de măsline virgin, cu cartofi la cuptor și orez.",
+    "tr": "%100 taze dana kıyma, patlıcan, beşamel, sızma zeytinyağı, fırın patates ve pilav ile."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 62,
+   "visible": true
+  },
+  {
+   "id": "b2216472-b25d-417a-a260-5023eccac54f",
+   "category_id": "a9143ef2-79a3-4be1-a9b4-1684992d871d",
+   "name": {
+    "en": "Stuffed tomatoes and peppers",
+    "el": "Γεμιστά",
+    "ro": "Roșii și ardei umpluți",
+    "tr": "Domates ve biber dolması"
+   },
+   "description": {
+    "en": "Tomato, green pepper, rice, vegetables, dill, mint, virgin olive oil, served with yoghurt dressing.",
+    "el": "Ντομάτα, πράσινη πιπεριά, ρύζι, λαχανικά, άνηθος, δυόσμος, παρθένο ελαιόλαδο, συνοδεύεται με έδεσμα γιαουρτιού.",
+    "ro": "Roșii, ardei verde, orez, legume, mărar, mentă, ulei de măsline virgin, servit cu sos de iaurt.",
+    "tr": "Domates, yeşil biber, pirinç, sebzeler, dereotu, nane, sızma zeytinyağı, yoğurt sosu ile servis edilir."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 63,
+   "visible": true
+  },
+  {
+   "id": "27334563-3858-4b20-aca3-f3df3f75ab07",
+   "category_id": "f3b0581e-4b71-4ad3-aa3c-d8f0f319691e",
+   "name": {
+    "en": "Yaourtlou kebab",
+    "el": "Γιαουρτλού κεμπάπ",
+    "ro": "Kebab cu iaurt",
+    "tr": "Yoğurtlu kebap"
+   },
+   "description": {
+    "en": "70% beef and 30% lamb mince, bread, black pepper, spices, virgin olive oil, served with yoghurt dressing.",
+    "el": "70% μοσχαρίσιος και 30% αρνίσιος κιμάς, ψωμί, μαύρο πιπέρι, μπαχαρικά, παρθένο ελαιόλαδο, συνοδεύεται με έδεσμα γιαουρτιού.",
+    "ro": "70% vită și 30% miel tocat, pâine, piper negru, condimente, ulei de măsline virgin, servit cu sos de iaurt.",
+    "tr": "%70 dana ve %30 kuzu kıyma, ekmek, karabiber, baharatlar, sızma zeytinyağı, yoğurt sosu ile servis edilir."
+   },
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 64,
+   "visible": true
+  },
+  {
+   "id": "2623317e-80df-418b-ab6a-22d0b6adcd6f",
+   "category_id": "f3b0581e-4b71-4ad3-aa3c-d8f0f319691e",
+   "name": {
+    "en": "Thracian gyros in a clay pot",
+    "el": "Θρακιώτικος γύρος σε πήλινο",
+    "ro": "Gyros tracic la ceaun de lut",
+    "tr": "Güveçte Trakya döneri"
+   },
+   "description": {
+    "en": "Pre-cooked pork gyros*, gouda cheese, sweet paprika, Metaxa sauce, virgin olive oil.",
+    "el": "Γύρος χοιρινός προψημένος*, γκούντα, πάπρικα γλυκιά, σάλτσα Metaxa, παρθένο ελαιόλαδο.",
+    "ro": "Gyros de porc pregătit*, brânză gouda, boia dulce, sos Metaxa, ulei de măsline virgin.",
+    "tr": "Önceden pişmiş domuz döner*, gouda peyniri, tatlı kırmızı toz biber, Metaxa sosu, sızma zeytinyağı."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 65,
+   "visible": true
+  },
+  {
+   "id": "c67e7a6f-b143-4756-ad87-0a149e87c033",
+   "category_id": "f3b0581e-4b71-4ad3-aa3c-d8f0f319691e",
+   "name": {
+    "en": "Pepper steak",
+    "el": "Pepper steak",
+    "ro": "Pepper steak",
+    "tr": "Biberli biftek"
+   },
+   "description": {
+    "en": "Fresh beef, milk cream, cow's butter, peppercorns, cognac.",
+    "el": "Νωπό μοσχαρίσιο κρέας, κρέμα γάλακτος, βούτυρο αγελάδος, κόκκοι πιπεριού, κονιάκ.",
+    "ro": "Carne proaspătă de vită, smântână, unt, boabe de piper, coniac.",
+    "tr": "Taze dana eti, krema, tereyağı, tane karabiber, konyak."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 66,
+   "visible": true
+  },
+  {
+   "id": "ad55206a-2fc3-4c4a-aa59-a284acc02e8a",
+   "category_id": "f3b0581e-4b71-4ad3-aa3c-d8f0f319691e",
+   "name": {
+    "en": "Beef fillet stroganoff",
+    "el": "Φιλέτο μοσχαρίσιο στρογγανόφ",
+    "ro": "Stroganoff de vită",
+    "tr": "Dana bonfile stroganof"
+   },
+   "description": {
+    "en": "Fresh beef, milk cream, onion, mushrooms, cognac, virgin olive oil.",
+    "el": "Νωπό μοσχαρίσιο κρέας, κρέμα γάλακτος, κρεμμύδι, μανιτάρια, κονιάκ, παρθένο ελαιόλαδο.",
+    "ro": "Carne proaspătă de vită, smântână, ceapă, ciuperci, coniac, ulei de măsline virgin.",
+    "tr": "Taze dana eti, krema, soğan, mantar, konyak, sızma zeytinyağı."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 67,
+   "visible": true
+  },
+  {
+   "id": "2292fbe5-7344-4c25-a5c1-12caf2181d11",
+   "category_id": "f3b0581e-4b71-4ad3-aa3c-d8f0f319691e",
+   "name": {
+    "en": "Harem",
+    "el": "Χαρέμι",
+    "ro": "Harem",
+    "tr": "Harem"
+   },
+   "description": {
+    "en": "Chicken, curry, milk cream, corn, virgin olive oil.",
+    "el": "Κοτόπουλο, κάρυ, κρέμα γάλακτος, καλαμπόκι, παρθένο ελαιόλαδο.",
+    "ro": "Pui, curry, smântână, porumb, ulei de măsline virgin.",
+    "tr": "Tavuk, köri, krema, mısır, sızma zeytinyağı."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 68,
+   "visible": true
+  },
+  {
+   "id": "e5584c8d-9247-47ee-a725-23b1f296f737",
+   "category_id": "f3b0581e-4b71-4ad3-aa3c-d8f0f319691e",
+   "name": {
+    "en": "Chicken fillet Thassos",
+    "el": "Κοτόπουλο Θάσος",
+    "ro": "File de pui Thassos",
+    "tr": "Taşoz usulü tavuk fileto"
+   },
+   "description": {
+    "en": "Chicken breast, peppers, zucchini, mushrooms, milk cream, virgin olive oil.",
+    "el": "Στήθος κοτόπουλο, πιπεριές, κολοκυθάκια, μανιτάρια, κρέμα γάλακτος, παρθένο ελαιόλαδο.",
+    "ro": "Piept de pui, ardei, dovlecei, ciuperci, smântână, ulei de măsline virgin.",
+    "tr": "Tavuk göğsü, biber, kabak, mantar, krema, sızma zeytinyağı."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 69,
+   "visible": true
+  },
+  {
+   "id": "00af73d7-be3d-48d7-a784-c71dfadadc96",
+   "category_id": "736aa7ef-18f3-4ce6-a116-01eb9f11c827",
+   "name": {
+    "en": "Fried anchovies",
+    "el": "Γαύρος τηγανητός",
+    "ro": "Hamsii prăjite",
+    "tr": "Hamsi tava"
+   },
+   "description": {
+    "en": "Wheat flour, sunflower oil.",
+    "el": "Αλεύρι σίτου, ηλιέλαιο.",
+    "ro": "Făină de grâu, ulei de floarea-soarelui.",
+    "tr": "Buğday unu, ayçiçek yağı."
+   },
+   "allergens": [
+    "fish",
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 70,
+   "visible": true
+  },
+  {
+   "id": "31cbcaba-0a6a-4e77-aab5-9cf733da6a32",
+   "category_id": "736aa7ef-18f3-4ce6-a116-01eb9f11c827",
+   "name": {
+    "en": "Grilled sardines",
+    "el": "Σαρδέλα ψητή",
+    "ro": "Sardine la grătar",
+    "tr": "Izgara sardalya"
+   },
+   "description": {
+    "en": "Fresh sardines, lemon, virgin olive oil.",
+    "el": "Νωπή σαρδέλα, λεμόνι, παρθένο ελαιόλαδο.",
+    "ro": "Sardine proaspete, lămâie, ulei de măsline virgin.",
+    "tr": "Taze sardalya, limon, sızma zeytinyağı."
+   },
+   "allergens": [
+    "fish"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 71,
+   "visible": true
+  },
+  {
+   "id": "138c92cd-60d4-4ef3-a935-d83c95345e8e",
+   "category_id": "736aa7ef-18f3-4ce6-a116-01eb9f11c827",
+   "name": {
+    "en": "Fried red mullet",
+    "el": "Κουτσομούρα τηγανητή",
+    "ro": "Barbun prăjit",
+    "tr": "Barbunya tava"
+   },
+   "description": {
+    "en": "Wheat flour, sunflower oil.",
+    "el": "Αλεύρι σίτου, ηλιέλαιο.",
+    "ro": "Făină de grâu, ulei de floarea-soarelui.",
+    "tr": "Buğday unu, ayçiçek yağı."
+   },
+   "allergens": [
+    "fish",
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 72,
+   "visible": true
+  },
+  {
+   "id": "0d11c6fc-6f1a-44b6-a630-90b2c6cab822",
+   "category_id": "736aa7ef-18f3-4ce6-a116-01eb9f11c827",
+   "name": {
+    "en": "Fried squid",
+    "el": "Καλαμάρι τηγανητό",
+    "ro": "Calamar prăjit",
+    "tr": "Kalamar tava"
+   },
+   "description": {
+    "en": "Squid*, wheat flour, sunflower oil.",
+    "el": "Καλαμάρι*, αλεύρι σίτου, ηλιέλαιο.",
+    "ro": "Calamar*, făină de grâu, ulei de floarea-soarelui.",
+    "tr": "Kalamar*, buğday unu, ayçiçek yağı."
+   },
+   "allergens": [
+    "molluscs",
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 73,
+   "visible": true
+  },
+  {
+   "id": "d9e7d04a-c50f-4fc6-a32e-0412e57171bb",
+   "category_id": "736aa7ef-18f3-4ce6-a116-01eb9f11c827",
+   "name": {
+    "en": "Grilled squid",
+    "el": "Καλαμάρι ψητό",
+    "ro": "Calamar la grătar",
+    "tr": "Izgara kalamar"
+   },
+   "description": {
+    "en": "Squid*, virgin olive oil, lemon, parsley.",
+    "el": "Καλαμάρι*, παρθένο ελαιόλαδο, λεμόνι, μαϊντανός.",
+    "ro": "Calamar*, ulei de măsline virgin, lămâie, pătrunjel.",
+    "tr": "Kalamar*, sızma zeytinyağı, limon, maydanoz."
+   },
+   "allergens": [
+    "molluscs"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 74,
+   "visible": true
+  },
+  {
+   "id": "9e7e85da-0f11-4b2d-a87b-a301066dac44",
+   "category_id": "736aa7ef-18f3-4ce6-a116-01eb9f11c827",
+   "name": {
+    "en": "Stuffed grilled squid",
+    "el": "Καλαμάρι ψητό γεμιστό",
+    "ro": "Calamar umplut la grătar",
+    "tr": "Dolma ızgara kalamar"
+   },
+   "description": {
+    "en": "Squid*, tomato, kefalotyri (yellow hard cheese), cheddar, white cheese, virgin olive oil.",
+    "el": "Καλαμάρι*, ντομάτα, κεφαλοτύρι, τσένταρ, λευκό τυρί, παρθένο ελαιόλαδο.",
+    "ro": "Calamar*, roșii, kefalotiri (brânză tare), cheddar, brânză albă, ulei de măsline virgin.",
+    "tr": "Kalamar*, domates, kefalotiri (sert sarı peynir), çedar, beyaz peynir, sızma zeytinyağı."
+   },
+   "allergens": [
+    "molluscs",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 75,
+   "visible": true
+  },
+  {
+   "id": "9965cc5c-7394-4d0c-a70b-fe093d547dc8",
+   "category_id": "736aa7ef-18f3-4ce6-a116-01eb9f11c827",
+   "name": {
+    "en": "Grilled octopus",
+    "el": "Χταπόδι σχάρας",
+    "ro": "Caracatiță la grătar",
+    "tr": "Izgara ahtapot"
+   },
+   "description": {
+    "en": "Octopus*, virgin olive oil, vinegar.",
+    "el": "Χταπόδι*, παρθένο ελαιόλαδο, ξύδι.",
+    "ro": "Caracatiță*, ulei de măsline virgin, oțet.",
+    "tr": "Ahtapot*, sızma zeytinyağı, sirke."
+   },
+   "allergens": [
+    "molluscs",
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 76,
+   "visible": true
+  },
+  {
+   "id": "668cb7f0-e4eb-4ba4-ae09-25d37bf8fd39",
+   "category_id": "736aa7ef-18f3-4ce6-a116-01eb9f11c827",
+   "name": {
+    "en": "Fried shrimps",
+    "el": "Γαρίδες τηγανητές",
+    "ro": "Creveți prăjiți",
+    "tr": "Karides tava"
+   },
+   "description": {
+    "en": "Shrimps*, wheat flour, sunflower oil.",
+    "el": "Γαρίδες*, αλεύρι σίτου, ηλιέλαιο.",
+    "ro": "Creveți*, făină de grâu, ulei de floarea-soarelui.",
+    "tr": "Karides*, buğday unu, ayçiçek yağı."
+   },
+   "allergens": [
+    "crustaceans",
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 77,
+   "visible": true
+  },
+  {
+   "id": "a2ce5e53-fb67-4fe7-a860-3589da8e5ff2",
+   "category_id": "736aa7ef-18f3-4ce6-a116-01eb9f11c827",
+   "name": {
+    "en": "Grilled shrimps",
+    "el": "Γαρίδες σχάρας",
+    "ro": "Creveți la grătar",
+    "tr": "Izgara karides"
+   },
+   "description": {
+    "en": "Shrimps*, virgin olive oil, lemon.",
+    "el": "Γαρίδες*, παρθένο ελαιόλαδο, λεμόνι.",
+    "ro": "Creveți*, ulei de măsline virgin, lămâie.",
+    "tr": "Karides*, sızma zeytinyağı, limon."
+   },
+   "allergens": [
+    "crustaceans"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 78,
+   "visible": true
+  },
+  {
+   "id": "fb456fb9-fd76-4c4f-a6b9-8368c5a17667",
+   "category_id": "736aa7ef-18f3-4ce6-a116-01eb9f11c827",
+   "name": {
+    "en": "Shrimp saganaki",
+    "el": "Γαρίδες σαγανάκι",
+    "ro": "Creveți saganaki",
+    "tr": "Karides saganaki"
+   },
+   "description": {
+    "en": "Shrimps*, feta cheese, virgin olive oil, green pepper, ouzo, oregano, parsley.",
+    "el": "Γαρίδες*, τυρί φέτα, παρθένο ελαιόλαδο, πράσινη πιπεριά, ούζο, ρίγανη, μαϊντανός.",
+    "ro": "Creveți*, brânză feta, ulei de măsline virgin, ardei verde, ouzo, oregano, pătrunjel.",
+    "tr": "Karides*, feta peyniri, sızma zeytinyağı, yeşil biber, uzo, kekik, maydanoz."
+   },
+   "allergens": [
+    "crustaceans",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 79,
+   "visible": true
+  },
+  {
+   "id": "53f764c1-2db4-4e32-ab7f-26f214124f59",
+   "category_id": "736aa7ef-18f3-4ce6-a116-01eb9f11c827",
+   "name": {
+    "en": "Mussels saganaki",
+    "el": "Μύδια σαγανάκι",
+    "ro": "Midii saganaki",
+    "tr": "Midye saganaki"
+   },
+   "description": {
+    "en": "Mussels, virgin olive oil, tomato, ouzo, feta cheese, tomato sauce.",
+    "el": "Μύδια, παρθένο ελαιόλαδο, ντομάτα, ούζο, τυρί φέτα, σάλτσα ντομάτας.",
+    "ro": "Midii, ulei de măsline virgin, roșii, ouzo, brânză feta, sos de roșii.",
+    "tr": "Midye, sızma zeytinyağı, domates, uzo, feta peyniri, domates sosu."
+   },
+   "allergens": [
+    "molluscs",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 80,
+   "visible": true
+  },
+  {
+   "id": "829b74de-d2e6-477d-a350-d80eef44c515",
+   "category_id": "736aa7ef-18f3-4ce6-a116-01eb9f11c827",
+   "name": {
+    "en": "Steamed mussels",
+    "el": "Μύδια αχνιστά",
+    "ro": "Midii la abur",
+    "tr": "Buharda midye"
+   },
+   "description": {
+    "en": "Mussels, white wine, green and red peppers, virgin olive oil, lemon, parsley.",
+    "el": "Μύδια, λευκό κρασί, πράσινη και κόκκινη πιπεριά, παρθένο ελαιόλαδο, λεμόνι, μαϊντανός.",
+    "ro": "Midii, vin alb, ardei verde și roșu, ulei de măsline virgin, lămâie, pătrunjel.",
+    "tr": "Midye, beyaz şarap, yeşil ve kırmızı biber, sızma zeytinyağı, limon, maydanoz."
+   },
+   "allergens": [
+    "molluscs",
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 81,
+   "visible": true
+  },
+  {
+   "id": "e2d07660-55b1-4355-a136-a3dc102f6b55",
+   "category_id": "736aa7ef-18f3-4ce6-a116-01eb9f11c827",
+   "name": {
+    "en": "Mussels with rice",
+    "el": "Μυδοπίλαφο",
+    "ro": "Pilaf cu midii",
+    "tr": "Midyeli pilav"
+   },
+   "description": {
+    "en": "Mussels, rice, dill, onion, mint, parsley, virgin olive oil.",
+    "el": "Μύδια, ρύζι, άνηθος, κρεμμύδι, δυόσμος, μαϊντανός, παρθένο ελαιόλαδο.",
+    "ro": "Midii, orez, mărar, ceapă, mentă, pătrunjel, ulei de măsline virgin.",
+    "tr": "Midye, pirinç, dereotu, soğan, nane, maydanoz, sızma zeytinyağı."
+   },
+   "allergens": [
+    "molluscs"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 82,
+   "visible": true
+  },
+  {
+   "id": "73508c7c-42a5-473a-ac21-15cb26226d9f",
+   "category_id": "510cad3d-3048-46d1-ab2c-7d5ad9d6ff23",
+   "name": {
+    "en": "Fried cod",
+    "el": "Μπακαλιάρος τηγανητός",
+    "ro": "Cod prăjit",
+    "tr": "Morina tava"
+   },
+   "description": {
+    "en": "Wheat flour, sunflower oil, beer, soda, served with garlic dip.",
+    "el": "Αλεύρι σίτου, ηλιέλαιο, μπύρα, σόδα, σερβίρεται με σκορδαλιά.",
+    "ro": "Făină de grâu, ulei de floarea-soarelui, bere, sifon, servit cu sos de usturoi.",
+    "tr": "Buğday unu, ayçiçek yağı, bira, soda, sarımsak sosu ile servis edilir."
+   },
+   "allergens": [
+    "fish",
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 83,
+   "visible": true
+  },
+  {
+   "id": "2ba43cb0-c546-47ce-a598-c80768fef65d",
+   "category_id": "510cad3d-3048-46d1-ab2c-7d5ad9d6ff23",
+   "name": {
+    "en": "Grilled swordfish*",
+    "el": "Ξιφίας ψητός",
+    "ro": "Pește-spadă la grătar*",
+    "tr": "Izgara kılıç balığı*"
+   },
+   "description": {
+    "en": "Virgin olive oil, lemon.",
+    "el": "Παρθένο ελαιόλαδο, λεμόνι.",
+    "ro": "Ulei de măsline virgin, lămâie.",
+    "tr": "Sızma zeytinyağı, limon."
+   },
+   "allergens": [
+    "fish"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 84,
+   "visible": true
+  },
+  {
+   "id": "5fff23f0-c601-48eb-a7d3-b53159f98daf",
+   "category_id": "510cad3d-3048-46d1-ab2c-7d5ad9d6ff23",
+   "name": {
+    "en": "Grilled sea bream (400-500 g)",
+    "el": "Τσιπούρα σχάρας (400-500 γρ)",
+    "ro": "Doradă la grătar (400-500 g)",
+    "tr": "Izgara çipura (400-500 g)"
+   },
+   "description": {
+    "en": "Virgin olive oil, lemon.",
+    "el": "Παρθένο ελαιόλαδο, λεμόνι.",
+    "ro": "Ulei de măsline virgin, lămâie.",
+    "tr": "Sızma zeytinyağı, limon."
+   },
+   "allergens": [
+    "fish"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 85,
+   "visible": true
+  },
+  {
+   "id": "c596f489-6e1d-458b-acac-9eeecabfc834",
+   "category_id": "510cad3d-3048-46d1-ab2c-7d5ad9d6ff23",
+   "name": {
+    "en": "Grilled sea bass (400-500 g)",
+    "el": "Λαβράκι σχάρας (400-500 γρ)",
+    "ro": "Lavrac la grătar (400-500 g)",
+    "tr": "Izgara levrek (400-500 g)"
+   },
+   "description": {
+    "en": "Virgin olive oil, lemon.",
+    "el": "Παρθένο ελαιόλαδο, λεμόνι.",
+    "ro": "Ulei de măsline virgin, lămâie.",
+    "tr": "Sızma zeytinyağı, limon."
+   },
+   "allergens": [
+    "fish"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 86,
+   "visible": true
+  },
+  {
+   "id": "61462b2e-d418-4947-a255-b4dc5a5439d2",
+   "category_id": "510cad3d-3048-46d1-ab2c-7d5ad9d6ff23",
+   "name": {
+    "en": "Seafood mix",
+    "el": "Μιξ θαλασσινών",
+    "ro": "Platou de fructe de mare",
+    "tr": "Karışık deniz ürünleri"
+   },
+   "description": {
+    "en": "Fresh sardines, anchovies, squid*, shrimps*, mussels, wheat flour, served with garlic dip.",
+    "el": "Νωπή σαρδέλα, αντζούγιες, καλαμάρι*, γαρίδες*, μύδια, αλεύρι σίτου, σερβίρεται με σκορδαλιά.",
+    "ro": "Sardine proaspete, anșoa, calamar*, creveți*, midii, făină de grâu, servit cu sos de usturoi.",
+    "tr": "Taze sardalya, ançüez, kalamar*, karides*, midye, buğday unu, sarımsak sosu ile servis edilir."
+   },
+   "allergens": [
+    "fish",
+    "molluscs",
+    "crustaceans",
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 87,
+   "visible": true
+  },
+  {
+   "id": "33a83d9e-2801-44f2-ac09-63655074e9d0",
+   "category_id": "510cad3d-3048-46d1-ab2c-7d5ad9d6ff23",
+   "name": {
+    "en": "Grilled red porgy (fagri), per kg",
+    "el": "Φαγκρί σχάρας (κιλό)",
+    "ro": "Fagri la grătar, la kg",
+    "tr": "Izgara mercan, kg"
+   },
+   "description": {
+    "en": "Virgin olive oil, lemon.",
+    "el": "Παρθένο ελαιόλαδο, λεμόνι.",
+    "ro": "Ulei de măsline virgin, lămâie.",
+    "tr": "Sızma zeytinyağı, limon."
+   },
+   "allergens": [
+    "fish"
+   ],
+   "price": null,
+   "ask_price": true,
+   "sort": 88,
+   "visible": true
+  },
+  {
+   "id": "12c102d0-967f-4cb0-aa58-28d5f1cfc23a",
+   "category_id": "510cad3d-3048-46d1-ab2c-7d5ad9d6ff23",
+   "name": {
+    "en": "Premium fish of the day, per kg",
+    "el": "Ψάρια Α΄ κατηγορίας (κιλό)",
+    "ro": "Pește de categoria I, la kg",
+    "tr": "Birinci sınıf balık, kg"
+   },
+   "description": {
+    "en": "Pargus, plaice, white seabream, striped red mullet. Ask us what came in today.",
+    "el": "Φαγκρί, γλώσσα, σαργός, μπαρμπούνια. Ρωτήστε μας τι ήρθε σήμερα.",
+    "ro": "Pagru, cambulă, sargo, barbun. Întrebați-ne ce avem azi.",
+    "tr": "Mercan, dil balığı, karagöz, tekir. Bugün ne geldiğini bize sorun."
+   },
+   "allergens": [
+    "fish"
+   ],
+   "price": null,
+   "ask_price": true,
+   "sort": 89,
+   "visible": true
+  },
+  {
+   "id": "feb95c93-55d3-4bf5-a712-d966ea24d73b",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Rump steak (bon filet)",
+    "el": "Μπον φιλέ",
+    "ro": "Bon filet",
+    "tr": "Bonfile"
+   },
+   "description": {
+    "en": "Virgin olive oil.",
+    "el": "Παρθένο ελαιόλαδο.",
+    "ro": "Ulei de măsline virgin.",
+    "tr": "Sızma zeytinyağı."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 90,
+   "visible": true
+  },
+  {
+   "id": "fe2d50ce-a42f-46c4-a121-089bc0531b02",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Pork tenderloin",
+    "el": "Ψαρονέφρι",
+    "ro": "Mușchiuleț de porc",
+    "tr": "Domuz bonfile"
+   },
+   "description": {
+    "en": "Virgin olive oil.",
+    "el": "Παρθένο ελαιόλαδο.",
+    "ro": "Ulei de măsline virgin.",
+    "tr": "Sızma zeytinyağı."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 91,
+   "visible": true
+  },
+  {
+   "id": "c9880bdd-9391-4764-a400-e4121afe0e8e",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Pork tenderloin à la crème",
+    "el": "Ψαρονέφρι αλά κρεμ",
+    "ro": "Mușchiuleț de porc cu smântână",
+    "tr": "Kremalı domuz bonfile"
+   },
+   "description": {
+    "en": "Virgin olive oil, milk cream, mushrooms.",
+    "el": "Παρθένο ελαιόλαδο, κρέμα γάλακτος, μανιτάρια.",
+    "ro": "Ulei de măsline virgin, smântână, ciuperci.",
+    "tr": "Sızma zeytinyağı, krema, mantar."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 92,
+   "visible": true
+  },
+  {
+   "id": "73fd8602-a75f-4dd1-a4bc-22396d1936ca",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Veal steak",
+    "el": "Μπριζόλα μοσχαρίσια",
+    "ro": "Cotlet de vițel",
+    "tr": "Dana pirzola"
+   },
+   "description": {
+    "en": "Virgin olive oil.",
+    "el": "Παρθένο ελαιόλαδο.",
+    "ro": "Ulei de măsline virgin.",
+    "tr": "Sızma zeytinyağı."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 93,
+   "visible": true
+  },
+  {
+   "id": "3321e187-2ce0-49fa-a0e6-d04cb5c5b617",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Pork steak",
+    "el": "Μπριζόλα χοιρινή",
+    "ro": "Cotlet de porc",
+    "tr": "Domuz pirzola"
+   },
+   "description": {
+    "en": "Virgin olive oil.",
+    "el": "Παρθένο ελαιόλαδο.",
+    "ro": "Ulei de măsline virgin.",
+    "tr": "Sızma zeytinyağı."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 94,
+   "visible": true
+  },
+  {
+   "id": "34c41c57-360b-4817-a6fe-25247db9b9f7",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Pork pancetta",
+    "el": "Πανσέτα",
+    "ro": "Pancetta de porc",
+    "tr": "Domuz pançeta"
+   },
+   "description": {
+    "en": "Virgin olive oil.",
+    "el": "Παρθένο ελαιόλαδο.",
+    "ro": "Ulei de măsline virgin.",
+    "tr": "Sızma zeytinyağı."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 95,
+   "visible": true
+  },
+  {
+   "id": "3b740305-3e7a-4153-a681-cfc8696423ac",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Pork souvlaki",
+    "el": "Σουβλάκι χοιρινό",
+    "ro": "Frigărui de porc",
+    "tr": "Domuz şiş"
+   },
+   "description": {
+    "en": "Virgin olive oil.",
+    "el": "Παρθένο ελαιόλαδο.",
+    "ro": "Ulei de măsline virgin.",
+    "tr": "Sızma zeytinyağı."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 96,
+   "visible": true
+  },
+  {
+   "id": "052a974a-b924-4744-a2c7-aecde3bf561a",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Chicken souvlaki",
+    "el": "Σουβλάκι κοτόπουλο",
+    "ro": "Frigărui de pui",
+    "tr": "Tavuk şiş"
+   },
+   "description": {
+    "en": "Virgin olive oil.",
+    "el": "Παρθένο ελαιόλαδο.",
+    "ro": "Ulei de măsline virgin.",
+    "tr": "Sızma zeytinyağı."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 97,
+   "visible": true
+  },
+  {
+   "id": "bfbcd1d8-a928-4d5b-a472-d739e8eae668",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Lamb souvlaki",
+    "el": "Σουβλάκι αρνίσιο",
+    "ro": "Frigărui de miel",
+    "tr": "Kuzu şiş"
+   },
+   "description": {
+    "en": "Virgin olive oil.",
+    "el": "Παρθένο ελαιόλαδο.",
+    "ro": "Ulei de măsline virgin.",
+    "tr": "Sızma zeytinyağı."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 98,
+   "visible": true
+  },
+  {
+   "id": "45ea304c-a9a3-4c2e-a67e-7025f69aef51",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Mom's soutzoukakia",
+    "el": "Σουτζουκάκια της μαμάς",
+    "ro": "Soutzoukakia mamei",
+    "tr": "Annemin İzmir köftesi"
+   },
+   "description": {
+    "en": "100% fresh ground beef, bread, virgin olive oil, spices, cumin.",
+    "el": "100% νωπός μοσχαρίσιος κιμάς, ψωμί, παρθένο ελαιόλαδο, μπαχαρικά, κύμινο.",
+    "ro": "100% carne tocată de vită, pâine, ulei de măsline virgin, condimente, chimen.",
+    "tr": "%100 taze dana kıyma, ekmek, sızma zeytinyağı, baharatlar, kimyon."
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 99,
+   "visible": true
+  },
+  {
+   "id": "239e8678-4deb-4c63-aee2-47fe865ca40d",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Bifteki",
+    "el": "Μπιφτέκι",
+    "ro": "Bifteki",
+    "tr": "Köfte (bifteki)"
+   },
+   "description": {
+    "en": "100% fresh ground beef, bread, virgin olive oil, spices.",
+    "el": "100% νωπός μοσχαρίσιος κιμάς, ψωμί, παρθένο ελαιόλαδο, μπαχαρικά.",
+    "ro": "100% carne tocată de vită, pâine, ulei de măsline virgin, condimente.",
+    "tr": "%100 taze dana kıyma, ekmek, sızma zeytinyağı, baharatlar."
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 100,
+   "visible": true
+  },
+  {
+   "id": "204c9842-5f47-4df8-aec5-8889df5aec8f",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Bifteki stuffed with feta and gouda",
+    "el": "Μπιφτέκι γεμιστό",
+    "ro": "Bifteki umplut cu feta și gouda",
+    "tr": "Feta ve gouda dolgulu köfte"
+   },
+   "description": {
+    "en": "100% fresh ground beef, bread, virgin olive oil, spices, gouda cheese, feta cheese.",
+    "el": "100% νωπός μοσχαρίσιος κιμάς, ψωμί, παρθένο ελαιόλαδο, μπαχαρικά, γκούντα, τυρί φέτα.",
+    "ro": "100% carne tocată de vită, pâine, ulei de măsline virgin, condimente, brânză gouda, brânză feta.",
+    "tr": "%100 taze dana kıyma, ekmek, sızma zeytinyağı, baharatlar, gouda peyniri, feta peyniri."
+   },
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 101,
+   "visible": true
+  },
+  {
+   "id": "38508899-347d-40d9-a280-d06840dd8731",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Beef sausage",
+    "el": "Λουκάνικο Πέταλο μοσχαρίσιο",
+    "ro": "Cârnat de vită",
+    "tr": "Dana sucuk"
+   },
+   "description": {
+    "en": "Virgin olive oil.",
+    "el": "Παρθένο ελαιόλαδο.",
+    "ro": "Ulei de măsline virgin.",
+    "tr": "Sızma zeytinyağı."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 102,
+   "visible": true
+  },
+  {
+   "id": "030333f1-bb12-4428-a56b-d32e12f56c17",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Chicken fillet à la crème",
+    "el": "Φιλέτο κοτόπουλο αλά κρεμ",
+    "ro": "File de pui cu smântână",
+    "tr": "Kremalı tavuk fileto"
+   },
+   "description": {
+    "en": "Virgin olive oil, milk cream.",
+    "el": "Παρθένο ελαιόλαδο, κρέμα γάλακτος.",
+    "ro": "Ulei de măsline virgin, smântână.",
+    "tr": "Sızma zeytinyağı, krema."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 103,
+   "visible": true
+  },
+  {
+   "id": "9eed3142-9308-4732-aa3d-979b11f49bbe",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Lamb chops",
+    "el": "Παϊδάκια αρνίσια",
+    "ro": "Cotlete de miel",
+    "tr": "Kuzu pirzola"
+   },
+   "description": {
+    "en": "Virgin olive oil.",
+    "el": "Παρθένο ελαιόλαδο.",
+    "ro": "Ulei de măsline virgin.",
+    "tr": "Sızma zeytinyağı."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 104,
+   "visible": true
+  },
+  {
+   "id": "3ca17e8d-7040-42b6-ab36-92022cdefc85",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Chicken gyros*",
+    "el": "Γύρος κοτόπουλο",
+    "ro": "Gyros de pui*",
+    "tr": "Tavuk döner*"
+   },
+   "description": {
+    "en": "Served with pitta, tzatziki and green salad.",
+    "el": "Με πίτα, τζατζίκι και πράσινη σαλάτα.",
+    "ro": "Servit cu pita, tzatziki și salată verde.",
+    "tr": "Pide, cacık ve yeşil salata ile."
+   },
+   "allergens": [
+    "milk",
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 105,
+   "visible": true
+  },
+  {
+   "id": "3c3de02e-f653-4e4f-a7ce-dfe547181058",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Pork gyros*",
+    "el": "Γύρος χοιρινός",
+    "ro": "Gyros de porc*",
+    "tr": "Domuz döner*"
+   },
+   "description": {
+    "en": "Served with pitta, tzatziki and green salad.",
+    "el": "Με πίτα, τζατζίκι και πράσινη σαλάτα.",
+    "ro": "Servit cu pita, tzatziki și salată verde.",
+    "tr": "Pide, cacık ve yeşil salata ile."
+   },
+   "allergens": [
+    "milk",
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 106,
+   "visible": true
+  },
+  {
+   "id": "7f6621b7-f653-415e-a2d0-e1457654b7f4",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Veal gyros*",
+    "el": "Γύρος μοσχαρίσιος",
+    "ro": "Gyros de vițel*",
+    "tr": "Dana döner*"
+   },
+   "description": {
+    "en": "Served with pitta, tzatziki and green salad.",
+    "el": "Με πίτα, τζατζίκι και πράσινη σαλάτα.",
+    "ro": "Servit cu pita, tzatziki și salată verde.",
+    "tr": "Pide, cacık ve yeşil salata ile."
+   },
+   "allergens": [
+    "milk",
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 107,
+   "visible": true
+  },
+  {
+   "id": "f40a5763-a7c4-48c9-a695-6491e6ae40c4",
+   "category_id": "518fc41c-c94d-41c1-a5cf-e346668f2d33",
+   "name": {
+    "en": "Mixed grill",
+    "el": "Μιξ κρεατικών",
+    "ro": "Platou mixt la grătar",
+    "tr": "Karışık ızgara"
+   },
+   "description": {
+    "en": "Pork souvlaki, pancetta, chicken fillet, soutzoukakia, sausage stuffed with gouda.",
+    "el": "Σουβλάκι χοιρινό, πανσέτα, κοτόπουλο φιλέτο, σουτζουκάκια, λουκάνικο γεμιστό με γκούντα.",
+    "ro": "Frigărui de porc, pancetta, file de pui, soutzoukakia, cârnat umplut cu gouda.",
+    "tr": "Domuz şiş, pançeta, tavuk fileto, köfte, gouda dolgulu sucuk."
+   },
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 108,
+   "visible": true
+  },
+  {
+   "id": "46a0a913-0039-4bfc-a1c0-868c7d69031e",
+   "category_id": "b54006fa-d7fb-41d7-a31d-eb20f0bf1a9c",
+   "name": {
+    "en": "Rustic pork tigania",
+    "el": "Τηγανιά χοιρινή χωριάτικη",
+    "ro": "Tigania rustică de porc",
+    "tr": "Köy usulü domuz tava"
+   },
+   "description": {
+    "en": "Pork, mushrooms, peppers, feta cheese, lemon, virgin olive oil, parsley.",
+    "el": "Χοιρινό, μανιτάρια, πιπεριές, τυρί φέτα, λεμόνι, παρθένο ελαιόλαδο, μαϊντανός.",
+    "ro": "Porc, ciuperci, ardei, brânză feta, lămâie, ulei de măsline virgin, pătrunjel.",
+    "tr": "Domuz eti, mantar, biber, feta peyniri, limon, sızma zeytinyağı, maydanoz."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 109,
+   "visible": true
+  },
+  {
+   "id": "00c4f074-0bfb-489f-a9c6-38c9704c6046",
+   "category_id": "b54006fa-d7fb-41d7-a31d-eb20f0bf1a9c",
+   "name": {
+    "en": "Pork tigania",
+    "el": "Τηγανιά χοιρινή",
+    "ro": "Tigania de porc",
+    "tr": "Domuz tava"
+   },
+   "description": {
+    "en": "Pork, oregano, lemon, virgin olive oil.",
+    "el": "Χοιρινό, ρίγανη, λεμόνι, παρθένο ελαιόλαδο.",
+    "ro": "Porc, oregano, lămâie, ulei de măsline virgin.",
+    "tr": "Domuz eti, kekik, limon, sızma zeytinyağı."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 110,
+   "visible": true
+  },
+  {
+   "id": "b4705fe3-1a07-4e90-a74a-918ffc641e46",
+   "category_id": "b54006fa-d7fb-41d7-a31d-eb20f0bf1a9c",
+   "name": {
+    "en": "Rustic chicken tigania",
+    "el": "Τηγανιά κοτόπουλο χωριάτικη",
+    "ro": "Tigania rustică de pui",
+    "tr": "Köy usulü tavuk tava"
+   },
+   "description": {
+    "en": "Chicken, mushrooms, peppers, feta cheese, lemon, virgin olive oil, parsley.",
+    "el": "Κοτόπουλο, μανιτάρια, πιπεριές, τυρί φέτα, λεμόνι, παρθένο ελαιόλαδο, μαϊντανός.",
+    "ro": "Pui, ciuperci, ardei, brânză feta, lămâie, ulei de măsline virgin, pătrunjel.",
+    "tr": "Tavuk, mantar, biber, feta peyniri, limon, sızma zeytinyağı, maydanoz."
+   },
+   "allergens": [
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 111,
+   "visible": true
+  },
+  {
+   "id": "6fc5a62a-754e-4715-a779-61c30e583390",
+   "category_id": "b54006fa-d7fb-41d7-a31d-eb20f0bf1a9c",
+   "name": {
+    "en": "Chicken with oregano",
+    "el": "Κοτοριγανάτο",
+    "ro": "Pui cu oregano",
+    "tr": "Kekikli tavuk"
+   },
+   "description": {
+    "en": "Chicken, oregano, lemon, virgin olive oil.",
+    "el": "Κοτόπουλο, ρίγανη, λεμόνι, παρθένο ελαιόλαδο.",
+    "ro": "Pui, oregano, lămâie, ulei de măsline virgin.",
+    "tr": "Tavuk, kekik, limon, sızma zeytinyağı."
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 112,
+   "visible": true
+  },
+  {
+   "id": "5c4660aa-5b46-4013-a4ec-d2d60073fb7d",
+   "category_id": "b54006fa-d7fb-41d7-a31d-eb20f0bf1a9c",
+   "name": {
+    "en": "Pork schnitzel",
+    "el": "Σνίτσελ χοιρινό",
+    "ro": "Șnițel de porc",
+    "tr": "Domuz şnitzel"
+   },
+   "description": {
+    "en": "Wheat flour, sunflower oil, breadcrumbs, egg, milk.",
+    "el": "Αλεύρι σίτου, ηλιέλαιο, φρυγανιά, αυγό, γάλα.",
+    "ro": "Făină de grâu, ulei de floarea-soarelui, pesmet, ou, lapte.",
+    "tr": "Buğday unu, ayçiçek yağı, galeta unu, yumurta, süt."
+   },
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 113,
+   "visible": true
+  },
+  {
+   "id": "bc28e045-c913-4c79-a191-66b1b36d0882",
+   "category_id": "b54006fa-d7fb-41d7-a31d-eb20f0bf1a9c",
+   "name": {
+    "en": "Pork schnitzel à la crème",
+    "el": "Σνίτσελ χοιρινό αλά κρεμ",
+    "ro": "Șnițel de porc cu sos de smântână",
+    "tr": "Kremalı domuz şnitzel"
+   },
+   "description": {
+    "en": "Wheat flour, sunflower oil, breadcrumbs, egg, milk, milk cream, mushrooms.",
+    "el": "Αλεύρι σίτου, ηλιέλαιο, φρυγανιά, αυγό, γάλα, κρέμα γάλακτος, μανιτάρια.",
+    "ro": "Făină de grâu, ulei de floarea-soarelui, pesmet, ou, lapte, smântână, ciuperci.",
+    "tr": "Buğday unu, ayçiçek yağı, galeta unu, yumurta, süt, krema, mantar."
+   },
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 114,
+   "visible": true
+  },
+  {
+   "id": "42061352-56cd-4051-a6f7-2371a8254cf0",
+   "category_id": "b54006fa-d7fb-41d7-a31d-eb20f0bf1a9c",
+   "name": {
+    "en": "Chicken schnitzel",
+    "el": "Σνίτσελ κοτόπουλο",
+    "ro": "Șnițel de pui",
+    "tr": "Tavuk şnitzel"
+   },
+   "description": {
+    "en": "Wheat flour, sunflower oil, breadcrumbs, egg, milk.",
+    "el": "Αλεύρι σίτου, ηλιέλαιο, φρυγανιά, αυγό, γάλα.",
+    "ro": "Făină de grâu, ulei de floarea-soarelui, pesmet, ou, lapte.",
+    "tr": "Buğday unu, ayçiçek yağı, galeta unu, yumurta, süt."
+   },
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 115,
+   "visible": true
+  },
+  {
+   "id": "8d772186-f78b-4a64-a502-e6e88b9983f4",
+   "category_id": "b54006fa-d7fb-41d7-a31d-eb20f0bf1a9c",
+   "name": {
+    "en": "Chicken schnitzel à la crème",
+    "el": "Σνίτσελ κοτόπουλο αλά κρεμ",
+    "ro": "Șnițel de pui cu sos de smântână",
+    "tr": "Kremalı tavuk şnitzel"
+   },
+   "description": {
+    "en": "Wheat flour, sunflower oil, breadcrumbs, egg, milk, milk cream, mushrooms.",
+    "el": "Αλεύρι σίτου, ηλιέλαιο, φρυγανιά, αυγό, γάλα, κρέμα γάλακτος, μανιτάρια.",
+    "ro": "Făină de grâu, ulei de floarea-soarelui, pesmet, ou, lapte, smântână, ciuperci.",
+    "tr": "Buğday unu, ayçiçek yağı, galeta unu, yumurta, süt, krema, mantar."
+   },
+   "allergens": [
+    "gluten",
+    "eggs",
+    "milk"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 116,
+   "visible": true
+  },
+  {
+   "id": "74a669dc-07a0-4d6a-ac2f-58ac450422b6",
+   "category_id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "name": {
+    "en": "Karas wine, white 750 ml",
+    "el": "Karas wine, white 750 ml",
+    "ro": "Karas wine, white 750 ml",
+    "tr": "Karas wine, white 750 ml"
+   },
+   "description": {
+    "en": "Asyrtiko, Sauvignon Blanc",
+    "el": "Asyrtiko, Sauvignon Blanc",
+    "ro": "Asyrtiko, Sauvignon Blanc",
+    "tr": "Asyrtiko, Sauvignon Blanc"
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 117,
+   "visible": true
+  },
+  {
+   "id": "32da800b-44cb-4914-ae47-e09b65afdbc4",
+   "category_id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "name": {
+    "en": "Gerovasiliou Malagouzia 750 ml",
+    "el": "Gerovasiliou Malagouzia 750 ml",
+    "ro": "Gerovasiliou Malagouzia 750 ml",
+    "tr": "Gerovasiliou Malagouzia 750 ml"
+   },
+   "description": {
+    "en": "Malagouzia",
+    "el": "Malagouzia",
+    "ro": "Malagouzia",
+    "tr": "Malagouzia"
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 118,
+   "visible": true
+  },
+  {
+   "id": "4d8b48bd-89ab-4895-ad2c-f564c6d28e3c",
+   "category_id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "name": {
+    "en": "Thema Pavlidis, white 750 ml",
+    "el": "Thema Pavlidis, white 750 ml",
+    "ro": "Thema Pavlidis, white 750 ml",
+    "tr": "Thema Pavlidis, white 750 ml"
+   },
+   "description": {
+    "en": "Asyrtiko, Sauvignon Blanc",
+    "el": "Asyrtiko, Sauvignon Blanc",
+    "ro": "Asyrtiko, Sauvignon Blanc",
+    "tr": "Asyrtiko, Sauvignon Blanc"
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 119,
+   "visible": true
+  },
+  {
+   "id": "7828f5ee-b9e7-410e-a752-9658075c8e10",
+   "category_id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "name": {
+    "en": "Vivlia Chora, white 750 ml",
+    "el": "Vivlia Chora, white 750 ml",
+    "ro": "Vivlia Chora, white 750 ml",
+    "tr": "Vivlia Chora, white 750 ml"
+   },
+   "description": {
+    "en": "Asyrtiko, Sauvignon Blanc",
+    "el": "Asyrtiko, Sauvignon Blanc",
+    "ro": "Asyrtiko, Sauvignon Blanc",
+    "tr": "Asyrtiko, Sauvignon Blanc"
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 120,
+   "visible": true
+  },
+  {
+   "id": "258bd903-9735-4c7a-ab5b-3fbf4634f765",
+   "category_id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "name": {
+    "en": "Boutari Moschofilero 750 ml",
+    "el": "Boutari Moschofilero 750 ml",
+    "ro": "Boutari Moschofilero 750 ml",
+    "tr": "Boutari Moschofilero 750 ml"
+   },
+   "description": {
+    "en": "Moschofilero",
+    "el": "Moschofilero",
+    "ro": "Moschofilero",
+    "tr": "Moschofilero"
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 121,
+   "visible": true
+  },
+  {
+   "id": "5adcbc63-2d72-444d-a51b-b5acdc07337b",
+   "category_id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "name": {
+    "en": "Karas wine, rosé dry 750 ml",
+    "el": "Karas wine, rosé dry 750 ml",
+    "ro": "Karas wine, rosé dry 750 ml",
+    "tr": "Karas wine, rosé dry 750 ml"
+   },
+   "description": {
+    "en": "Mavroudi, Syrah",
+    "el": "Mavroudi, Syrah",
+    "ro": "Mavroudi, Syrah",
+    "tr": "Mavroudi, Syrah"
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 122,
+   "visible": true
+  },
+  {
+   "id": "445b6f44-eeab-4df1-a487-921da073aab5",
+   "category_id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "name": {
+    "en": "Karas wine, rosé semi-sweet 750 ml",
+    "el": "Karas wine, rosé semi-sweet 750 ml",
+    "ro": "Karas wine, rosé semi-sweet 750 ml",
+    "tr": "Karas wine, rosé semi-sweet 750 ml"
+   },
+   "description": {
+    "en": "Mavroudi, Syrah",
+    "el": "Mavroudi, Syrah",
+    "ro": "Mavroudi, Syrah",
+    "tr": "Mavroudi, Syrah"
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 123,
+   "visible": true
+  },
+  {
+   "id": "6f74266a-58d8-492e-aecf-94691ccfc52f",
+   "category_id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "name": {
+    "en": "Domaine Costa Lazaridi, rosé 750 ml",
+    "el": "Domaine Costa Lazaridi, rosé 750 ml",
+    "ro": "Domaine Costa Lazaridi, rosé 750 ml",
+    "tr": "Domaine Costa Lazaridi, rosé 750 ml"
+   },
+   "description": {
+    "en": "Merlot, Agiorgitiko, Grenache",
+    "el": "Merlot, Agiorgitiko, Grenache",
+    "ro": "Merlot, Agiorgitiko, Grenache",
+    "tr": "Merlot, Agiorgitiko, Grenache"
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 124,
+   "visible": true
+  },
+  {
+   "id": "f837d81c-786e-41d4-ab6a-ad5e90fdc078",
+   "category_id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "name": {
+    "en": "Thema Pavlidis, rosé 750 ml",
+    "el": "Thema Pavlidis, rosé 750 ml",
+    "ro": "Thema Pavlidis, rosé 750 ml",
+    "tr": "Thema Pavlidis, rosé 750 ml"
+   },
+   "description": {
+    "en": "Tempranillo",
+    "el": "Tempranillo",
+    "ro": "Tempranillo",
+    "tr": "Tempranillo"
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 125,
+   "visible": true
+  },
+  {
+   "id": "2bc1e29e-2a42-4c95-a7a1-9db06422d391",
+   "category_id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "name": {
+    "en": "Lalikos Variete, rosé 750 ml",
+    "el": "Lalikos Variete, rosé 750 ml",
+    "ro": "Lalikos Variete, rosé 750 ml",
+    "tr": "Lalikos Variete, rosé 750 ml"
+   },
+   "description": {
+    "en": "Grenache Rouge",
+    "el": "Grenache Rouge",
+    "ro": "Grenache Rouge",
+    "tr": "Grenache Rouge"
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 126,
+   "visible": true
+  },
+  {
+   "id": "582fd07a-e1ff-46ac-af61-73a11d611e93",
+   "category_id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "name": {
+    "en": "Tris Magisses Barafakas, rosé semi-sweet 750 ml",
+    "el": "Tris Magisses Barafakas, rosé semi-sweet 750 ml",
+    "ro": "Tris Magisses Barafakas, rosé semi-sweet 750 ml",
+    "tr": "Tris Magisses Barafakas, rosé semi-sweet 750 ml"
+   },
+   "description": {
+    "en": "Agiorgitiko, Syrah, Moschofilero",
+    "el": "Agiorgitiko, Syrah, Moschofilero",
+    "ro": "Agiorgitiko, Syrah, Moschofilero",
+    "tr": "Agiorgitiko, Syrah, Moschofilero"
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 127,
+   "visible": true
+  },
+  {
+   "id": "c1f3af2c-d46c-40ff-a132-ddcc6aa9c6d3",
+   "category_id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "name": {
+    "en": "Thema Pavlidis, red 750 ml",
+    "el": "Thema Pavlidis, red 750 ml",
+    "ro": "Thema Pavlidis, red 750 ml",
+    "tr": "Thema Pavlidis, red 750 ml"
+   },
+   "description": {
+    "en": "Agiorgitiko, Syrah",
+    "el": "Agiorgitiko, Syrah",
+    "ro": "Agiorgitiko, Syrah",
+    "tr": "Agiorgitiko, Syrah"
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 128,
+   "visible": true
+  },
+  {
+   "id": "33b53cfd-91fd-4bba-a458-276b780c7147",
+   "category_id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "name": {
+    "en": "Boutari Naoussa, red 750 ml",
+    "el": "Boutari Naoussa, red 750 ml",
+    "ro": "Boutari Naoussa, red 750 ml",
+    "tr": "Boutari Naoussa, red 750 ml"
+   },
+   "description": {
+    "en": "Xinomavro",
+    "el": "Xinomavro",
+    "ro": "Xinomavro",
+    "tr": "Xinomavro"
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 129,
+   "visible": true
+  },
+  {
+   "id": "4aec5dda-2eb9-4306-ae20-bfca54e75d5b",
+   "category_id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "name": {
+    "en": "House wine (Ampelourgimata) 500 ml / 1 L",
+    "el": "House wine (Ampelourgimata) 500 ml / 1 L",
+    "ro": "House wine (Ampelourgimata) 500 ml / 1 L",
+    "tr": "House wine (Ampelourgimata) 500 ml / 1 L"
+   },
+   "description": {
+    "en": "White dry, white semi-sweet, rosé semi-sweet, red dry, red semi-sweet",
+    "el": "White dry, white semi-sweet, rosé semi-sweet, red dry, red semi-sweet",
+    "ro": "White dry, white semi-sweet, rosé semi-sweet, red dry, red semi-sweet",
+    "tr": "White dry, white semi-sweet, rosé semi-sweet, red dry, red semi-sweet"
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 130,
+   "visible": true
+  },
+  {
+   "id": "8c71d686-67e6-4d12-a58e-72b8d0d9b6e6",
+   "category_id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "name": {
+    "en": "Sangria 500 ml / 1 L",
+    "el": "Sangria 500 ml / 1 L",
+    "ro": "Sangria 500 ml / 1 L",
+    "tr": "Sangria 500 ml / 1 L"
+   },
+   "description": null,
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 131,
+   "visible": true
+  },
+  {
+   "id": "1d357697-2b48-4bff-ac17-9fb17bc3b307",
+   "category_id": "2034f945-ffb2-4a89-a16a-04b534276486",
+   "name": {
+    "en": "Retsina 500 ml",
+    "el": "Retsina 500 ml",
+    "ro": "Retsina 500 ml",
+    "tr": "Retsina 500 ml"
+   },
+   "description": {
+    "en": "Malamatina, Golden Retsina, Kechribari, Evritika Kelaria, Basiliki",
+    "el": "Malamatina, Golden Retsina, Kechribari, Evritika Kelaria, Basiliki",
+    "ro": "Malamatina, Golden Retsina, Kechribari, Evritika Kelaria, Basiliki",
+    "tr": "Malamatina, Golden Retsina, Kechribari, Evritika Kelaria, Basiliki"
+   },
+   "allergens": [
+    "sulphites"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 132,
+   "visible": true
+  },
+  {
+   "id": "63bd7336-54d8-49ab-a0b3-567a32243e11",
+   "category_id": "5aa18917-8979-42cf-a660-38de0ace0cd5",
+   "name": {
+    "en": "Tsipouro 200 ml",
+    "el": "Tsipouro 200 ml",
+    "ro": "Tsipouro 200 ml",
+    "tr": "Tsipouro 200 ml"
+   },
+   "description": {
+    "en": "Idoniko with or without anise, Apostolakis, Evritiko, Dekaraki, Isalos, Babajim",
+    "el": "Idoniko with or without anise, Apostolakis, Evritiko, Dekaraki, Isalos, Babajim",
+    "ro": "Idoniko with or without anise, Apostolakis, Evritiko, Dekaraki, Isalos, Babajim",
+    "tr": "Idoniko with or without anise, Apostolakis, Evritiko, Dekaraki, Isalos, Babajim"
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 133,
+   "visible": true
+  },
+  {
+   "id": "1af5c534-5411-4aff-aeb5-a8f6f2835c83",
+   "category_id": "5aa18917-8979-42cf-a660-38de0ace0cd5",
+   "name": {
+    "en": "Ouzo 200 ml",
+    "el": "Ouzo 200 ml",
+    "ro": "Ouzo 200 ml",
+    "tr": "Ouzo 200 ml"
+   },
+   "description": {
+    "en": "Varvagiannis green, Varvagiannis blue, Plomari, Mini, Isalos distilled 100%, Isalos, Babajim",
+    "el": "Varvagiannis green, Varvagiannis blue, Plomari, Mini, Isalos distilled 100%, Isalos, Babajim",
+    "ro": "Varvagiannis green, Varvagiannis blue, Plomari, Mini, Isalos distilled 100%, Isalos, Babajim",
+    "tr": "Varvagiannis green, Varvagiannis blue, Plomari, Mini, Isalos distilled 100%, Isalos, Babajim"
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 134,
+   "visible": true
+  },
+  {
+   "id": "36c1caa4-6893-40a3-a1a4-410e083067ef",
+   "category_id": "5aa18917-8979-42cf-a660-38de0ace0cd5",
+   "name": {
+    "en": "Drinks, glass 60 ml",
+    "el": "Drinks, glass 60 ml",
+    "ro": "Drinks, glass 60 ml",
+    "tr": "Drinks, glass 60 ml"
+   },
+   "description": {
+    "en": "Havana Club, Dewar's, Grant's, Bombay, Stolichnaya, Grey Goose, Martini, Ursus, Sierra tequila",
+    "el": "Havana Club, Dewar's, Grant's, Bombay, Stolichnaya, Grey Goose, Martini, Ursus, Sierra tequila",
+    "ro": "Havana Club, Dewar's, Grant's, Bombay, Stolichnaya, Grey Goose, Martini, Ursus, Sierra tequila",
+    "tr": "Havana Club, Dewar's, Grant's, Bombay, Stolichnaya, Grey Goose, Martini, Ursus, Sierra tequila"
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 135,
+   "visible": true
+  },
+  {
+   "id": "04f9d0da-aad6-4380-ab51-c7fca181764b",
+   "category_id": "509a9cd7-0853-4cb5-ae0e-0367fc5db803",
+   "name": {
+    "en": "Beers 500 ml",
+    "el": "Beers 500 ml",
+    "ro": "Beers 500 ml",
+    "tr": "Beers 500 ml"
+   },
+   "description": {
+    "en": "Heineken, Mythos, Fix, Vergina, Kaiser, Amstel, Amstel Radler",
+    "el": "Heineken, Mythos, Fix, Vergina, Kaiser, Amstel, Amstel Radler",
+    "ro": "Heineken, Mythos, Fix, Vergina, Kaiser, Amstel, Amstel Radler",
+    "tr": "Heineken, Mythos, Fix, Vergina, Kaiser, Amstel, Amstel Radler"
+   },
+   "allergens": [
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 136,
+   "visible": true
+  },
+  {
+   "id": "91d1f882-ce5a-4fbd-aa8f-3da999579c1f",
+   "category_id": "509a9cd7-0853-4cb5-ae0e-0367fc5db803",
+   "name": {
+    "en": "Draught Vergina 250 ml / 400 ml",
+    "el": "Draught Vergina 250 ml / 400 ml",
+    "ro": "Draught Vergina 250 ml / 400 ml",
+    "tr": "Draught Vergina 250 ml / 400 ml"
+   },
+   "description": null,
+   "allergens": [
+    "gluten"
+   ],
+   "price": null,
+   "ask_price": false,
+   "sort": 137,
+   "visible": true
+  },
+  {
+   "id": "ffd17bf1-d573-44b1-aaaa-b8be0878f20a",
+   "category_id": "05d6a592-59c5-4ad9-a21a-cdb472c3bd0b",
+   "name": {
+    "en": "Soft drinks 250 ml",
+    "el": "Soft drinks 250 ml",
+    "ro": "Soft drinks 250 ml",
+    "tr": "Soft drinks 250 ml"
+   },
+   "description": {
+    "en": "Coca-Cola, Coca-Cola Zero, orange soda, lemonade, Sprite, Schweppes soda, Schweppes tonic",
+    "el": "Coca-Cola, Coca-Cola Zero, orange soda, lemonade, Sprite, Schweppes soda, Schweppes tonic",
+    "ro": "Coca-Cola, Coca-Cola Zero, orange soda, lemonade, Sprite, Schweppes soda, Schweppes tonic",
+    "tr": "Coca-Cola, Coca-Cola Zero, orange soda, lemonade, Sprite, Schweppes soda, Schweppes tonic"
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 138,
+   "visible": true
+  },
+  {
+   "id": "ee84fc50-4734-48f7-a07b-03b34190d926",
+   "category_id": "05d6a592-59c5-4ad9-a21a-cdb472c3bd0b",
+   "name": {
+    "en": "Souroti 250 ml",
+    "el": "Souroti 250 ml",
+    "ro": "Souroti 250 ml",
+    "tr": "Souroti 250 ml"
+   },
+   "description": {
+    "en": "Carbonated natural mineral water",
+    "el": "Carbonated natural mineral water",
+    "ro": "Carbonated natural mineral water",
+    "tr": "Carbonated natural mineral water"
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 139,
+   "visible": true
+  },
+  {
+   "id": "05d2f4c0-818e-4ce3-a203-4bff4f45e799",
+   "category_id": "05d6a592-59c5-4ad9-a21a-cdb472c3bd0b",
+   "name": {
+    "en": "Water AVRA 1 L",
+    "el": "Water AVRA 1 L",
+    "ro": "Water AVRA 1 L",
+    "tr": "Water AVRA 1 L"
+   },
+   "description": null,
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 140,
+   "visible": true
+  },
+  {
+   "id": "4c49f8d4-e5a8-43e2-a440-9f4945aae0d8",
+   "category_id": "05d6a592-59c5-4ad9-a21a-cdb472c3bd0b",
+   "name": {
+    "en": "Sparkling water ZAGORI 1 L",
+    "el": "Sparkling water ZAGORI 1 L",
+    "ro": "Sparkling water ZAGORI 1 L",
+    "tr": "Sparkling water ZAGORI 1 L"
+   },
+   "description": null,
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 141,
+   "visible": true
+  },
+  {
+   "id": "c5696aa7-1061-4853-a6cb-43e29b45a65d",
+   "category_id": "05d6a592-59c5-4ad9-a21a-cdb472c3bd0b",
+   "name": {
+    "en": "Natural orange juice 250 ml",
+    "el": "Natural orange juice 250 ml",
+    "ro": "Natural orange juice 250 ml",
+    "tr": "Natural orange juice 250 ml"
+   },
+   "description": null,
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 142,
+   "visible": true
+  },
+  {
+   "id": "53ef3438-849e-4bc2-a013-46d169bfe8bd",
+   "category_id": "05d6a592-59c5-4ad9-a21a-cdb472c3bd0b",
+   "name": {
+    "en": "Natural lemonade 250 ml",
+    "el": "Natural lemonade 250 ml",
+    "ro": "Natural lemonade 250 ml",
+    "tr": "Natural lemonade 250 ml"
+   },
+   "description": null,
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 143,
+   "visible": true
+  },
+  {
+   "id": "38965e65-4a3b-41cf-a2f2-dbcad4ea3a6e",
+   "category_id": "05d6a592-59c5-4ad9-a21a-cdb472c3bd0b",
+   "name": {
+    "en": "AMITA juices 250 ml",
+    "el": "AMITA juices 250 ml",
+    "ro": "AMITA juices 250 ml",
+    "tr": "AMITA juices 250 ml"
+   },
+   "description": {
+    "en": "Peach, apple, orange, cherry, mixed fruit",
+    "el": "Peach, apple, orange, cherry, mixed fruit",
+    "ro": "Peach, apple, orange, cherry, mixed fruit",
+    "tr": "Peach, apple, orange, cherry, mixed fruit"
+   },
+   "allergens": [],
+   "price": null,
+   "ask_price": false,
+   "sort": 144,
+   "visible": true
+  }
+ ],
+ "areas": [
+  {
+   "id": "59be2952-d842-4666-a5c0-7282fc0f87af",
+   "name": {
+    "en": "Seafront",
+    "el": "Δίπλα στη θάλασσα",
+    "ro": "La malul mării",
+    "tr": "Deniz kenarı"
+   },
+   "sort": 0,
+   "width": 1000,
+   "height": 600
+  },
+  {
+   "id": "97bc9581-aa21-4341-a944-5cbafee5fd5a",
+   "name": {
+    "en": "Under the reeds",
+    "el": "Κάτω από τα καλάμια",
+    "ro": "Sub umbrele de stuf",
+    "tr": "Hasır şemsiyeler altında"
+   },
+   "sort": 1,
+   "width": 1000,
+   "height": 600
+  },
+  {
+   "id": "da26176c-fece-4625-a04c-977a91291a0c",
+   "name": {
+    "en": "Inside",
+    "el": "Μέσα",
+    "ro": "Înăuntru",
+    "tr": "İçeride"
+   },
+   "sort": 2,
+   "width": 1000,
+   "height": 600
+  }
+ ],
+ "tables": [
+  {
+   "id": "f3835e77-c678-4a60-a7f9-5e0e38bce353",
+   "area_id": "59be2952-d842-4666-a5c0-7282fc0f87af",
+   "label": "S1",
+   "seats": 2,
+   "shape": "rect",
+   "x": 40,
+   "y": 70,
+   "w": 70,
+   "h": 80,
+   "rotation": 0,
+   "active": true,
+   "sort": 0
+  },
+  {
+   "id": "a70bc5f9-2209-4de0-a349-caa2de12a2a0",
+   "area_id": "59be2952-d842-4666-a5c0-7282fc0f87af",
+   "label": "S2",
+   "seats": 4,
+   "shape": "rect",
+   "x": 158,
+   "y": 70,
+   "w": 90,
+   "h": 80,
+   "rotation": 0,
+   "active": true,
+   "sort": 1
+  },
+  {
+   "id": "215c4905-6708-4422-a3b6-3f84c859dc14",
+   "area_id": "59be2952-d842-4666-a5c0-7282fc0f87af",
+   "label": "S3",
+   "seats": 4,
+   "shape": "rect",
+   "x": 276,
+   "y": 70,
+   "w": 90,
+   "h": 80,
+   "rotation": 0,
+   "active": true,
+   "sort": 2
+  },
+  {
+   "id": "6d8b1ec4-f2dc-4624-ab26-00a750602bd6",
+   "area_id": "59be2952-d842-4666-a5c0-7282fc0f87af",
+   "label": "S4",
+   "seats": 4,
+   "shape": "rect",
+   "x": 394,
+   "y": 70,
+   "w": 90,
+   "h": 80,
+   "rotation": 0,
+   "active": true,
+   "sort": 3
+  },
+  {
+   "id": "139d5f2a-9008-44a1-a88c-527d73ad4b56",
+   "area_id": "59be2952-d842-4666-a5c0-7282fc0f87af",
+   "label": "S5",
+   "seats": 2,
+   "shape": "rect",
+   "x": 512,
+   "y": 70,
+   "w": 70,
+   "h": 80,
+   "rotation": 0,
+   "active": true,
+   "sort": 4
+  },
+  {
+   "id": "8dc658cf-4e93-41a4-af92-06e0037bd8ff",
+   "area_id": "59be2952-d842-4666-a5c0-7282fc0f87af",
+   "label": "S6",
+   "seats": 4,
+   "shape": "rect",
+   "x": 630,
+   "y": 70,
+   "w": 90,
+   "h": 80,
+   "rotation": 0,
+   "active": true,
+   "sort": 5
+  },
+  {
+   "id": "5f15e211-edf3-4ab4-a30f-5e5cded1d20a",
+   "area_id": "59be2952-d842-4666-a5c0-7282fc0f87af",
+   "label": "S7",
+   "seats": 4,
+   "shape": "rect",
+   "x": 748,
+   "y": 70,
+   "w": 90,
+   "h": 80,
+   "rotation": 0,
+   "active": true,
+   "sort": 6
+  },
+  {
+   "id": "ab46ab64-0493-40e6-ae47-1d63a87705dc",
+   "area_id": "59be2952-d842-4666-a5c0-7282fc0f87af",
+   "label": "S8",
+   "seats": 6,
+   "shape": "rect",
+   "x": 866,
+   "y": 70,
+   "w": 140,
+   "h": 90,
+   "rotation": 0,
+   "active": true,
+   "sort": 7
+  },
+  {
+   "id": "b6d0e40d-7229-4037-a1d8-2226d2853866",
+   "area_id": "59be2952-d842-4666-a5c0-7282fc0f87af",
+   "label": "S9",
+   "seats": 4,
+   "shape": "rect",
+   "x": 40,
+   "y": 250,
+   "w": 90,
+   "h": 80,
+   "rotation": 0,
+   "active": true,
+   "sort": 8
+  },
+  {
+   "id": "a9d4d893-f1d3-4df7-a4fb-639d039c69e1",
+   "area_id": "59be2952-d842-4666-a5c0-7282fc0f87af",
+   "label": "S10",
+   "seats": 4,
+   "shape": "rect",
+   "x": 190,
+   "y": 250,
+   "w": 90,
+   "h": 80,
+   "rotation": 0,
+   "active": true,
+   "sort": 9
+  },
+  {
+   "id": "8ae20ef1-9078-4eee-a6b8-58ba7be6144b",
+   "area_id": "59be2952-d842-4666-a5c0-7282fc0f87af",
+   "label": "S11",
+   "seats": 6,
+   "shape": "rect",
+   "x": 340,
+   "y": 250,
+   "w": 140,
+   "h": 90,
+   "rotation": 0,
+   "active": true,
+   "sort": 10
+  },
+  {
+   "id": "969e3957-6186-4431-a15f-3dd4c49c6e39",
+   "area_id": "59be2952-d842-4666-a5c0-7282fc0f87af",
+   "label": "S12",
+   "seats": 4,
+   "shape": "rect",
+   "x": 490,
+   "y": 250,
+   "w": 90,
+   "h": 80,
+   "rotation": 0,
+   "active": true,
+   "sort": 11
+  },
+  {
+   "id": "8ff67a85-dfe3-488e-a8ca-a9970dd3cb5f",
+   "area_id": "59be2952-d842-4666-a5c0-7282fc0f87af",
+   "label": "S13",
+   "seats": 4,
+   "shape": "rect",
+   "x": 640,
+   "y": 250,
+   "w": 90,
+   "h": 80,
+   "rotation": 0,
+   "active": true,
+   "sort": 12
+  },
+  {
+   "id": "591be0ff-7d1d-4493-a8b4-7406e8620d09",
+   "area_id": "59be2952-d842-4666-a5c0-7282fc0f87af",
+   "label": "S14",
+   "seats": 8,
+   "shape": "rect",
+   "x": 790,
+   "y": 250,
+   "w": 200,
+   "h": 90,
+   "rotation": 0,
+   "active": true,
+   "sort": 13
+  },
+  {
+   "id": "c1dd0df4-98cf-4c01-afd9-c869bbe62502",
+   "area_id": "59be2952-d842-4666-a5c0-7282fc0f87af",
+   "label": "S15",
+   "seats": 12,
+   "shape": "rect",
+   "x": 300,
+   "y": 430,
+   "w": 400,
+   "h": 100,
+   "rotation": 0,
+   "active": true,
+   "sort": 14
+  },
+  {
+   "id": "e767dd25-ea77-4039-a19a-739cb7994502",
+   "area_id": "97bc9581-aa21-4341-a944-5cbafee5fd5a",
+   "label": "R1",
+   "seats": 4,
+   "shape": "round",
+   "x": 60,
+   "y": 80,
+   "w": 86,
+   "h": 86,
+   "rotation": 0,
+   "active": true,
+   "sort": 15
+  },
+  {
+   "id": "daef6660-3a5c-434c-a988-54acf07a1101",
+   "area_id": "97bc9581-aa21-4341-a944-5cbafee5fd5a",
+   "label": "R2",
+   "seats": 4,
+   "shape": "round",
+   "x": 290,
+   "y": 80,
+   "w": 86,
+   "h": 86,
+   "rotation": 0,
+   "active": true,
+   "sort": 16
+  },
+  {
+   "id": "5fa9e6f9-177b-4515-a2ab-644f23e96618",
+   "area_id": "97bc9581-aa21-4341-a944-5cbafee5fd5a",
+   "label": "R3",
+   "seats": 6,
+   "shape": "round",
+   "x": 520,
+   "y": 80,
+   "w": 94,
+   "h": 94,
+   "rotation": 0,
+   "active": true,
+   "sort": 17
+  },
+  {
+   "id": "b235f226-ac01-4f9f-a333-2dad8e53ddc6",
+   "area_id": "97bc9581-aa21-4341-a944-5cbafee5fd5a",
+   "label": "R4",
+   "seats": 4,
+   "shape": "round",
+   "x": 750,
+   "y": 80,
+   "w": 86,
+   "h": 86,
+   "rotation": 0,
+   "active": true,
+   "sort": 18
+  },
+  {
+   "id": "5a2eaf15-82b6-4f45-a9b9-5ffd473eaa16",
+   "area_id": "97bc9581-aa21-4341-a944-5cbafee5fd5a",
+   "label": "R5",
+   "seats": 4,
+   "shape": "round",
+   "x": 60,
+   "y": 310,
+   "w": 86,
+   "h": 86,
+   "rotation": 0,
+   "active": true,
+   "sort": 19
+  },
+  {
+   "id": "da5d96fd-39d9-47ae-a674-a8c71c008d70",
+   "area_id": "97bc9581-aa21-4341-a944-5cbafee5fd5a",
+   "label": "R6",
+   "seats": 6,
+   "shape": "round",
+   "x": 290,
+   "y": 310,
+   "w": 94,
+   "h": 94,
+   "rotation": 0,
+   "active": true,
+   "sort": 20
+  },
+  {
+   "id": "de32ebcd-3d65-4205-a3c4-15d0c028a573",
+   "area_id": "97bc9581-aa21-4341-a944-5cbafee5fd5a",
+   "label": "R7",
+   "seats": 4,
+   "shape": "round",
+   "x": 520,
+   "y": 310,
+   "w": 86,
+   "h": 86,
+   "rotation": 0,
+   "active": true,
+   "sort": 21
+  },
+  {
+   "id": "d41e1bed-422e-4b10-a6c5-ad0ee4f0c0ea",
+   "area_id": "97bc9581-aa21-4341-a944-5cbafee5fd5a",
+   "label": "R8",
+   "seats": 2,
+   "shape": "round",
+   "x": 750,
+   "y": 310,
+   "w": 78,
+   "h": 78,
+   "rotation": 0,
+   "active": true,
+   "sort": 22
+  },
+  {
+   "id": "cab072b7-85b0-4b94-a721-7984b7389a83",
+   "area_id": "97bc9581-aa21-4341-a944-5cbafee5fd5a",
+   "label": "R9",
+   "seats": 10,
+   "shape": "rect",
+   "x": 300,
+   "y": 470,
+   "w": 360,
+   "h": 90,
+   "rotation": 0,
+   "active": true,
+   "sort": 23
+  },
+  {
+   "id": "f260769e-d96d-4e8a-abe5-1e002cde1352",
+   "area_id": "da26176c-fece-4625-a04c-977a91291a0c",
+   "label": "I1",
+   "seats": 4,
+   "shape": "rect",
+   "x": 80,
+   "y": 100,
+   "w": 90,
+   "h": 80,
+   "rotation": 0,
+   "active": true,
+   "sort": 24
+  },
+  {
+   "id": "be36f666-3500-404c-a489-79406b406825",
+   "area_id": "da26176c-fece-4625-a04c-977a91291a0c",
+   "label": "I2",
+   "seats": 4,
+   "shape": "rect",
+   "x": 380,
+   "y": 100,
+   "w": 90,
+   "h": 80,
+   "rotation": 0,
+   "active": true,
+   "sort": 25
+  },
+  {
+   "id": "0b28c714-8304-4c87-abf9-f358338ca135",
+   "area_id": "da26176c-fece-4625-a04c-977a91291a0c",
+   "label": "I3",
+   "seats": 4,
+   "shape": "rect",
+   "x": 680,
+   "y": 100,
+   "w": 90,
+   "h": 80,
+   "rotation": 0,
+   "active": true,
+   "sort": 26
+  },
+  {
+   "id": "0a823f8f-42b9-4d5f-a243-511a4a7d0d27",
+   "area_id": "da26176c-fece-4625-a04c-977a91291a0c",
+   "label": "I4",
+   "seats": 6,
+   "shape": "rect",
+   "x": 80,
+   "y": 350,
+   "w": 140,
+   "h": 90,
+   "rotation": 0,
+   "active": true,
+   "sort": 27
+  },
+  {
+   "id": "e93e0780-8146-4209-a4c5-978b77df93f5",
+   "area_id": "da26176c-fece-4625-a04c-977a91291a0c",
+   "label": "I5",
+   "seats": 6,
+   "shape": "rect",
+   "x": 380,
+   "y": 350,
+   "w": 140,
+   "h": 90,
+   "rotation": 0,
+   "active": true,
+   "sort": 28
+  },
+  {
+   "id": "4741023d-cdd1-43d0-a460-97dbb4e60032",
+   "area_id": "da26176c-fece-4625-a04c-977a91291a0c",
+   "label": "I6",
+   "seats": 8,
+   "shape": "rect",
+   "x": 680,
+   "y": 350,
+   "w": 200,
+   "h": 90,
+   "rotation": 0,
+   "active": true,
+   "sort": 29
+  }
+ ],
+ "media": [
+  {
+   "id": "f9bc8103-bb2d-4ab4-ae29-f6bb488be7e4",
+   "kind": "video",
+   "url": "https://framerusercontent.com/assets/9GkS1eL7IYiBrUDm89HSzK7mv8.mp4",
+   "caption": null,
+   "sort": 0,
+   "visible": true,
+   "featured": true
+  },
+  {
+   "id": "ba3e120c-fce8-497f-a636-0f8f444430ed",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/eL2tPTyyDgqO4uzPBcP33JVoFvA.jpeg",
+   "caption": null,
+   "sort": 1,
+   "visible": true,
+   "featured": true
+  },
+  {
+   "id": "0d285165-0edb-4a0a-a9c7-3df86731e3ec",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/r1TAkRDqc86bXnsOp118z93PUs.jpeg",
+   "caption": null,
+   "sort": 2,
+   "visible": true,
+   "featured": true
+  },
+  {
+   "id": "5e40d631-60be-466f-af08-b2b9e9946115",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/hL6M3ILEIo1My4nfp8OM84gF8.jpeg",
+   "caption": null,
+   "sort": 3,
+   "visible": true,
+   "featured": true
+  },
+  {
+   "id": "91b60473-aa84-4b60-a13f-39de1171d498",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/c5S6RGlrPh9VsHOIJU03weWPnA.jpeg",
+   "caption": null,
+   "sort": 4,
+   "visible": true,
+   "featured": true
+  },
+  {
+   "id": "e549abea-8c3e-4760-a161-0b72e063330a",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/5GaEn59nV47heJ7XiHnadFH1uu4.jpeg",
+   "caption": null,
+   "sort": 5,
+   "visible": true,
+   "featured": true
+  },
+  {
+   "id": "39ba9262-bb85-4280-af8c-ee7aadbfb7d3",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/7MjkYdFxg24O9XCX70ohyVGhk8.jpeg",
+   "caption": null,
+   "sort": 6,
+   "visible": true,
+   "featured": true
+  },
+  {
+   "id": "10fa76bb-e529-41c0-ae20-fd647bbf8a3e",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/r30bhE89HerpIFDyv6oKZj11Q.jpeg",
+   "caption": null,
+   "sort": 7,
+   "visible": true,
+   "featured": true
+  },
+  {
+   "id": "1a598292-3be1-4624-ab8a-495d05321ae7",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/e2eJwT9aMAOliyh0gaWR2HJkpM.jpeg",
+   "caption": null,
+   "sort": 8,
+   "visible": true,
+   "featured": true
+  },
+  {
+   "id": "c449a082-8a6b-4570-a624-6c504fb64b61",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/y7V4cBRSZUtXIyi8qQzVj6M4HZQ.jpeg",
+   "caption": null,
+   "sort": 9,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "44971b51-8f5a-4502-a24e-c5747b4bd1d4",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/b0e46Mhl8nvIwnVIkAmRty5Akc.jpeg",
+   "caption": null,
+   "sort": 10,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "4ca13dd9-b846-4a5f-a86d-ddfb28e46168",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/2yupUym3fFM4peBKenqn5V5K3Y4.jpeg",
+   "caption": null,
+   "sort": 11,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "9098de78-702e-46d1-a650-c37c6834d4d9",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/Paipk4ePFkT7TBqaBcAOleVAVQ.jpeg",
+   "caption": null,
+   "sort": 12,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "13fb254a-6379-48ed-ab48-4cf534f53a35",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/wM5dKzJOrEqLHCxrhXDcAPOw.jpeg",
+   "caption": null,
+   "sort": 13,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "d69dcc97-9adc-4918-a4b0-72b4231f812c",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/JQBdCN3YGZjbqDEfyQhs04ljFQs.jpeg",
+   "caption": null,
+   "sort": 14,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "f0efb44a-a173-41c1-ada6-96a1769254ff",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/feIZvAyouLPKgSG03Misecwuf9U.jpeg",
+   "caption": null,
+   "sort": 15,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "d791c516-2d25-4483-a3e8-8e582f64e3f5",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/hJCSsGzNMdnwcleWTPzPe3lJU3M.jpeg",
+   "caption": null,
+   "sort": 16,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "0abef629-3fb2-49e1-aa04-a0ad61a6a661",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/nLT9EDJyN8iJMHTYeqRyAtYOpQ.jpeg",
+   "caption": null,
+   "sort": 17,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "1db3a9b0-fb35-4f3c-adaf-aa7c8f74e735",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/dM2gM8gDbYZ21iP1HZ3bDimD0Cw.jpeg",
+   "caption": null,
+   "sort": 18,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "566ae9a2-3be3-46a6-abfd-9ad8d8d98dcb",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/2hN3phuSMRfSwUuXbWIyrNXQM8.jpeg",
+   "caption": null,
+   "sort": 19,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "e7bca3bc-a7bd-4f9b-ade2-d6e6bc589c15",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/bJjFtY4fnSF0fKWfFqYArF9o.jpeg",
+   "caption": null,
+   "sort": 20,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "7ebb8a0b-eee8-42b8-ada6-946605f7bb02",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/QC3IfxM9TtemnjILldSEYBFQ6A.jpeg",
+   "caption": null,
+   "sort": 21,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "dec25fda-8d81-42af-a696-44766a90101a",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/UffTDqV6jYIOMMoJEQAmMaPdYY.jpeg",
+   "caption": null,
+   "sort": 22,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "f85f8c75-b8a9-4f60-aaaa-254d3171caf5",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/9pY5fEGBHPWT3FfKkX9eBTkjo.jpeg",
+   "caption": null,
+   "sort": 23,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "df67246f-d5cd-4a49-a109-6cfad5bb9cda",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/lgnAsdg28l2z4XmqmzNvuWN1A.jpeg",
+   "caption": null,
+   "sort": 24,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "7c9a3768-6b0d-4fc5-ac1a-970f0d5075c4",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/iazQ7kJDkdjBlBaK4pB8oAIGE.jpeg",
+   "caption": null,
+   "sort": 25,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "a5df1d43-bb28-4a30-a39a-d8eb61179cfc",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/IhfheKG93fgnN1zKB4EWfZM0SYg.jpeg",
+   "caption": null,
+   "sort": 26,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "d3e84488-e330-4ba6-a279-7b99e832ce7b",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/l8kYYApnVJmhPIhDRQYpXXohos.jpeg",
+   "caption": null,
+   "sort": 27,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "466077ac-0615-4804-aa25-37bdd535d3ea",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/WsdOBBYL6WzmsyzVCQbJmpG7Sc.jpeg",
+   "caption": null,
+   "sort": 28,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "f878c0ca-89f6-4378-a56a-831e11988d95",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/qREcgkuJ6JfKS4cAfMSFJCaDuSU.jpeg",
+   "caption": null,
+   "sort": 29,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "fc53140d-5ac8-42c1-ac0b-4e7ad99e01fb",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/yFRxmziT4hB3MS0z3sQ3GRFcbyo.jpeg",
+   "caption": null,
+   "sort": 30,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "ecc741d8-2c3d-437e-a81e-77e4163d0672",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/Jw1m5YFO3OPc56efj3xuI7nwOY.jpeg",
+   "caption": null,
+   "sort": 31,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "30f20429-dfe9-4655-afd6-e5a737a6cd5f",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/jpaEkKBbHZAY9QArQ9vwXOIBWI.jpeg",
+   "caption": null,
+   "sort": 32,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "a310c1c5-c7c1-4a2f-a8b2-72c950970df0",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/VOdW5ERQ5cJfsYD8E1gJ1WNyNt4.jpeg",
+   "caption": null,
+   "sort": 33,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "b150dc20-7f32-4621-ad1e-34640e723bdb",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/ouVbSFrJYNvZ9pv22pziAfacWgA.jpeg",
+   "caption": null,
+   "sort": 34,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "82077360-786f-4619-ab3d-85b15dd55550",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/cmLfDbJjLSTJACYGNy6Izvaudrc.jpeg",
+   "caption": null,
+   "sort": 35,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "292adbb1-3fbb-4f8a-a9ee-e15cd4c125c6",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/CsZAcYY25UHQ1XEtldjNeeRs9QI.jpeg",
+   "caption": null,
+   "sort": 36,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "a76a0b21-8d18-444c-a513-3b57e9dadf87",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/exbRTaiM3AlJICrf6ShCDfLI1eE.jpeg",
+   "caption": null,
+   "sort": 37,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "26017814-73e9-4936-aabe-cebf54571b35",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/JPqb2WFbNUTgBsdOcvBOvKBj4.jpeg",
+   "caption": null,
+   "sort": 38,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "719cae38-c4e7-469d-a075-91f415786fba",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/d3GlumE3wvn3zm2QkT7DoOJBE.jpeg",
+   "caption": null,
+   "sort": 39,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "9da2a77f-4837-4a6e-a634-eb53945d5eda",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/sl4ifJ4nfoDEPVMVHeNbt4rdyf8.jpeg",
+   "caption": null,
+   "sort": 40,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "1c03b504-0824-4a37-a7b6-c42a2eecca6c",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/2lX30UkEdFqM2LX8x4Eq7jbJdP0.jpeg",
+   "caption": null,
+   "sort": 41,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "9ad7239c-8f44-4138-a2d6-33651f87c560",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/K2b7Au940Iscr7dRrVuO790aXbg.jpeg",
+   "caption": null,
+   "sort": 42,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "eec54732-e2aa-419b-a370-afbdcf2d5c6f",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/VJMZTL2wqjCGGKnOXY7vMjUsws.jpeg",
+   "caption": null,
+   "sort": 43,
+   "visible": true,
+   "featured": false
+  },
+  {
+   "id": "fec1fcb0-ff11-4790-aa0a-f4dde411a6de",
+   "kind": "photo",
+   "url": "https://framerusercontent.com/images/1opvoZXYcrPSTsDs53lnsUYQoxo.jpeg",
+   "caption": null,
+   "sort": 44,
+   "visible": true,
+   "featured": false
+  }
+ ],
+ "settings": {
+  "booking": {
+   "enabled": true,
+   "seatings": [
+    "19:00",
+    "21:30"
+   ],
+   "whatsapp": "306948832409",
+   "max_days_ahead": 120,
+   "max_party_online": 12
+  },
+  "live": {
+   "enabled": true,
+   "popup": true,
+   "days": [
+    2,
+    5
+   ],
+   "time": "20:00",
+   "place": "New Port, Limenas",
+   "title": {
+    "en": "Live Greek music",
+    "el": "Ζωντανή ελληνική μουσική",
+    "ro": "Muzică grecească live",
+    "tr": "Canlı Yunan müziği"
+   },
+   "text": {
+    "en": "Every Tuesday and Friday from 20:00, by the sea.",
+    "el": "Κάθε Τρίτη και Παρασκευή από τις 20:00, δίπλα στη θάλασσα.",
+    "ro": "În fiecare marți și vineri de la 20:00, lângă mare.",
+    "tr": "Her salı ve cuma saat 20:00'den itibaren, deniz kenarında."
+   },
+   "poster_url": null
+  },
+  "reviews": {
+   "rating": 4.6,
+   "count": 2126,
+   "shapo_id": "e384192f9b46f8a8d4ae",
+   "google_url": "https://www.google.com/maps/search/?api=1&query=Karas+restaurant+Limenas+Thassos"
+  },
+  "contact": {
+   "phone": "+30 694 883 2409",
+   "lat": 40.77886,
+   "lng": 24.702475,
+   "facebook": "https://www.facebook.com/p/Karas-restaurant-100089451566517/",
+   "instagram": "https://www.instagram.com/karas._.restaurant/",
+   "tiktok": "https://www.tiktok.com/@karas.restaurant"
+  },
+  "menu_pages": {
+   "el-en": [
+    "https://framerusercontent.com/images/Nyo2Ns18Mfynzsqs7J3Iq2SjSL4.png",
+    "https://framerusercontent.com/images/eR2Zodfj9BPokh8532MQnya1m2Y.png",
+    "https://framerusercontent.com/images/S5YJFrpu0GckEIWNQ85rpNX7V0.png",
+    "https://framerusercontent.com/images/Qr5i2he2Y6QXnwMSK4eI7X3Uuw.png",
+    "https://framerusercontent.com/images/r0POM8R9b25omScFpoK53kbQ.png",
+    "https://framerusercontent.com/images/JrTbrbPPqyhu4JQiJHJjOgHSyM.png",
+    "https://framerusercontent.com/images/TacMq7FGwGkgno0r4ZiPNvG5dSE.png",
+    "https://framerusercontent.com/images/KWzk0Ofy6qbdz7cjFdV9VWvKiv4.png",
+    "https://framerusercontent.com/images/7Z5wub9z5d8y1cLN5Ta09NNDGFk.png",
+    "https://framerusercontent.com/images/KxN1B7ZMLBO5iH06m4PCbf5VaA.png",
+    "https://framerusercontent.com/images/QS3QMd8RRBh33PvGo7Wwrs.png",
+    "https://framerusercontent.com/images/Hvu8ZGQiU9YAqKTGsbyGgeweEwk.png",
+    "https://framerusercontent.com/images/PMOa7yI3kIHqDdpznSXBiS8aX7c.png"
+   ],
+   "ro-tr": [
+    "https://framerusercontent.com/images/QYWJwqnX8c9pQrDBFz22usdc3M.png",
+    "https://framerusercontent.com/images/eTxJmwHMLSFGdYvVOsF1widei8.png",
+    "https://framerusercontent.com/images/5aPhCNXeP0ogW7QSy7apyxtfFZk.png",
+    "https://framerusercontent.com/images/0TyHsh2oO42TOwyzlJ6hVISYdU.png",
+    "https://framerusercontent.com/images/wtAu9MtQMoXKSr94SRKwb2YSI6w.png",
+    "https://framerusercontent.com/images/u6n3m4wVWuHmEsKVXP0q1NlKk.png",
+    "https://framerusercontent.com/images/cVBetduDaT2rLbZrt7qrwgjUD6U.png",
+    "https://framerusercontent.com/images/7Ac4DdYonApZykRND6QcP4E.png",
+    "https://framerusercontent.com/images/5lfK3Dx9FyW5OAxVTW0pHDqGK5o.png",
+    "https://framerusercontent.com/images/YKysc3HwzUIKxiKGNAmiEMfngE.png"
+   ]
+  }
+ }
+}

@@ -1,0 +1,62 @@
+'use client';
+import { useEffect, useState } from 'react';
+import type { Lang, Media } from '@/lib/types';
+import { DICT } from '@/lib/i18n';
+
+/** Instagram reel or post link -> its official embed page. */
+export function igEmbed(url: string) {
+  const m = url.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/);
+  return m ? `https://www.instagram.com/${m[1] === 'reels' ? 'reel' : m[1]}/${m[2]}/embed` : null;
+}
+
+export function Gallery({ lang, media }: { lang: Lang; media: Media[] }) {
+  const t = DICT[lang].gallery;
+  const [shown, setShown] = useState(12);
+  const [open, setOpen] = useState<number | null>(null);
+  const items = media;
+  const list = items.slice(0, shown);
+  useEffect(() => {
+    if (open === null) return;
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(null);
+      if (e.key === 'ArrowRight') setOpen((o) => (o === null ? o : (o + 1) % items.length));
+      if (e.key === 'ArrowLeft') setOpen((o) => (o === null ? o : (o - 1 + items.length) % items.length));
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, [open, items.length]);
+  const shape = (i: number) => (i % 9 === 0 ? 'big' : i % 9 === 5 ? 'tall' : '');
+  const cur = open !== null ? items[open] : null;
+  return (
+    <section className="sec" id="gallery">
+      <div className="wrap">
+        <div className="sec-head"><h2 data-reveal>{t.title}</h2><p data-reveal>{t.sub}</p></div>
+        <div className="gal">
+          {list.map((m, i) => (
+            <button key={m.id} className={m.kind === 'instagram' ? 'tall' : shape(i)} onClick={() => setOpen(i)} aria-label={m.kind === 'photo' ? `Photo ${i + 1}` : m.kind === 'video' ? t.video : t.reel}>
+              {m.kind === 'photo' && <img src={m.url} alt="" loading="lazy" />}
+              {m.kind === 'video' && <video src={m.url} muted loop playsInline autoPlay preload="metadata" />}
+              {m.kind === 'instagram' && (igEmbed(m.url)
+                ? <iframe className="reel" src={igEmbed(m.url)!} loading="lazy" title={t.reel} style={{ pointerEvents: 'none' }} />
+                : <span className="chip tag">{t.reel}</span>)}
+              {m.kind !== 'photo' && <span className="chip tag">{m.kind === 'video' ? '▶ ' + t.video : '◎ ' + t.reel}</span>}
+            </button>
+          ))}
+        </div>
+        {shown < items.length && <div className="gal-more"><button className="btn btn-ghost" onClick={() => setShown((s) => s + 12)}>{t.more}</button></div>}
+      </div>
+      {cur && (
+        <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
+          <button aria-label="Previous" onClick={(e) => { e.stopPropagation(); setOpen((o) => (o! - 1 + items.length) % items.length); }}>‹</button>
+          <figure onClick={(e) => e.stopPropagation()}>
+            {cur.kind === 'photo' && <img src={cur.url} alt="" />}
+            {cur.kind === 'video' && <video src={cur.url} controls autoPlay playsInline />}
+            {cur.kind === 'instagram' && (igEmbed(cur.url) ? <iframe src={igEmbed(cur.url)!} title={t.reel} allow="encrypted-media" /> : <a className="btn btn-sea" href={cur.url} target="_blank" rel="noopener noreferrer">{t.reel}</a>)}
+          </figure>
+          <button aria-label="Next" onClick={(e) => { e.stopPropagation(); setOpen((o) => (o! + 1) % items.length); }}>›</button>
+          <button className="lx" aria-label="Close" onClick={() => setOpen(null)}>✕</button>
+        </div>
+      )}
+    </section>
+  );
+}
