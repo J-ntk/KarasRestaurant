@@ -6,7 +6,7 @@ import { SCHEMA_SQL } from '@/lib/server/schemaSql';
 
 export const dynamic = 'force-dynamic';
 
-const NEEDED = ['settings', 'areas', 'dining_tables', 'bookings', 'booking_tables', 'menu_categories', 'menu_items', 'media', 'reviews', 'login_failures'];
+const NEEDED = ['settings', 'areas', 'dining_tables', 'bookings', 'booking_tables', 'menu_categories', 'menu_items', 'media', 'reviews', 'login_failures', 'secrets'];
 
 async function missingTables() {
   const rows = await db()`select table_name from information_schema.tables where table_schema = current_schema()`;

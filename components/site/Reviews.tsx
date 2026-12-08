@@ -72,7 +72,13 @@ export function Reviews({ lang, rating, reviews }: { lang: Lang; rating: Setting
               </div>
               <p lang={r.lang}>{r.text}</p>
               <div className="pc-who">
-                <b>{r.name}</b>
+                {r.google ? (
+                  <a className="g-author" href={r.google.author_url || r.google.url || rating.google_url} target="_blank" rel="noopener noreferrer">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {r.google.photo && <img src={r.google.photo} alt="" width={28} height={28} referrerPolicy="no-referrer" loading="lazy" />}
+                    <b>{r.name}</b><small>Google</small>
+                  </a>
+                ) : <b>{r.name}</b>}
                 <span>{FLAG[r.lang] && <span className="flag">{FLAG[r.lang]}</span>}{r.date}</span>
               </div>
             </article>

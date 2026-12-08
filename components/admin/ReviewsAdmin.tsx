@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Review, Settings } from '@/lib/types';
 import { useAdmin, Sheet } from './ui';
+import { GoogleReviews } from './GoogleReviews';
 
 const LANGS: [string, string][] = [['en', 'English'], ['el', 'Greek'], ['ro', 'Romanian'], ['tr', 'Turkish'], ['de', 'German'], ['bg', 'Bulgarian'], ['sr', 'Serbian'], ['pl', 'Polish'], ['it', 'Italian'], ['fr', 'French']];
 
@@ -60,8 +61,10 @@ export function ReviewsAdmin({ settings, reload }: { settings: Partial<Settings>
 
   return (
     <>
+      <GoogleReviews />
       <div className="card">
         <h2 style={{ marginTop: 0 }}>Google score</h2>
+        <p className="muted" style={{ marginTop: 0 }}>Used only when the automatic Google reviews above are not set up. Then the live score from Google is shown instead.</p>
         <div className="grid2">
           <label className="f">Rating (e.g. 4.6)<input className="in" type="number" step="0.1" min={0} max={5} value={score.rating} onChange={(e) => setScore({ ...score, rating: Number(e.target.value) })} /></label>
           <label className="f">Number of reviews<input className="in" type="number" min={0} value={score.count} onChange={(e) => setScore({ ...score, count: Number(e.target.value) })} /></label>

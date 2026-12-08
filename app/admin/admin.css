@@ -114,3 +114,5 @@ label.f { font-size: 14px; }
 .req .meta { color: var(--ink); font-weight: 600; }
 .ad-top .b.sm { min-height: 38px; padding: 4px 10px; font-size: 13px; }
 @media (max-width: 420px) { .ad-top h1 { font-size: 22px; } .ad-top { gap: 8px; flex-wrap: nowrap; } }
+.steps { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 6px; font-size: 15px; background: #f7f3ec; border-radius: 12px; padding: 12px 12px 12px 34px; }
+button.lrow { width: 100%; font: inherit; color: inherit; }

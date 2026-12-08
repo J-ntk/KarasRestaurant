@@ -191,3 +191,10 @@ create table if not exists login_failures (
   at timestamptz not null default now()
 );
 create index if not exists login_failures_ip on login_failures (ip, at);
+
+-- Private values the public site never reads (for example the Google API key). Not reachable through /api/admin/db.
+create table if not exists secrets (
+  key text primary key,
+  value text not null,
+  updated_at timestamptz not null default now()
+);

@@ -17,7 +17,9 @@ export type Settings = {
   menu_pages: Record<string, string[]>;
 };
 
-export type Review = { id: string; name: string; lang: string; stars: number; text: string; date: string | null; sort: number; visible: boolean };
+export type Review = { id: string; name: string; lang: string; stars: number; text: string; date: string | null; sort: number; visible: boolean;
+  /** Set for reviews that come live from Google: author link and photo must be shown (Google's rules). */
+  google?: { author_url: string | null; photo: string | null; url: string | null } };
 export type SiteData = { categories: Category[]; items: MenuItem[]; areas: Area[]; tables: DiningTable[]; media: Media[]; reviews: Review[]; settings: Settings; live: boolean };
 
 export const tr = (v: L10n | null | undefined, lang: Lang) => (v ? v[lang] || v.en || Object.values(v)[0] || '' : '');
